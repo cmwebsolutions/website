@@ -109,6 +109,13 @@ import { interests, budgets } from '../data/enquiry';
                                 <input class="form-input" type="text" id="source" name="source" />
                                 <span data-fs-error="source"></span>
                             </div>
+                            <div class="form-row form-consent">
+                                <label class="checkbox-label" for="consent">
+                                    <input type="checkbox" id="consent" name="consent" value="Yes" required />
+                                    <span>I'm happy for Ellveren to use my details to reply to my enquiry.</span>
+                                </label>
+                                <span data-fs-error="consent"></span>
+                            </div>
                             <button class="btn btn-accent form-submit" type="submit">Send enquiry</button>
                             <p class="form-privacy">We'll only use your details to reply to your enquiry. See the <a href="/privacy">privacy policy</a>.</p>
                         </form>
@@ -275,6 +282,11 @@ import { interests, budgets } from '../data/enquiry';
 
     .radio-list .checkbox-label {
         font-size: 0.92rem;
+        color: var(--text);
+    }
+
+    .form-consent .checkbox-label {
+        font-size: 0.9rem;
         color: var(--text);
     }
 

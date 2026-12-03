@@ -1,5 +1,6 @@
 ---
 import Plus from '@lucide/astro/icons/plus';
+import { gbp, managedPlan } from '../data/plans';
 
 interface FAQItem {
     question: string;
@@ -31,7 +32,7 @@ const {
         },
         {
             question: "How long does a website project take?",
-            answer: "It depends on the scope. A single landing page typically takes 1-2 weeks, a 5-page site around 2-3 weeks, and a larger 10-page project with integrations can take 3-5 weeks. Software and integration projects are scoped separately. We'll give you a clear timeline before we start."
+            answer: "Most Business websites take 2–4 weeks from agreed designs to launch, depending on content. Larger and integrated sites are scheduled in the proposal."
         },
         {
             question: "Do I need to provide content and images?",
@@ -43,15 +44,15 @@ const {
         },
         {
             question: "Can I edit the content myself?",
-            answer: "Our website packages use a static build without a built-in editor. If you'd like the ability to make edits yourself, we can add a content management system for a one-off fee. If you'd prefer us to handle updates for you, we offer ongoing support and maintenance packages."
+            answer: "Yes. WordPress gives you a familiar editor, or we can set up a simple page editor for static sites so you can edit your own pages and blog. We'll recommend what suits how you'll use the site."
         },
         {
             question: "What if I'm not happy with the design?",
             answer: "We include rounds of revisions in every package to make sure you're happy with the result. We work closely with you throughout the process, so there are no surprises at the end."
         },
         {
-            question: "Do you offer a managed website subscription?",
-            answer: "Yes. Our managed website plan is £249/month with a £499 one-off setup fee. It includes design, development, premium hosting, SSL certificate, backups, monitoring, security, ongoing content updates and technical support. After the 12-month minimum term, ownership of the website transfers to you."
+            question: "Do you offer a managed website plan?",
+            answer: `Yes. The Managed Website Plan is ${gbp(managedPlan.setup)} setup and ${gbp(managedPlan.monthly)}/month, with a ${managedPlan.minimumMonths}-month minimum term. It includes a custom-designed website of up to 5 pages, hosting, security, backups and 1 hour of edits every month. After 12 months, the site is yours.`
         },
         {
             question: "What's the process for a website project?",

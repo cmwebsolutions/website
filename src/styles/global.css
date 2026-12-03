@@ -152,7 +152,6 @@ p {
     cursor: pointer;
     transition:
         transform 180ms ease,
-        box-shadow 180ms ease,
         background 180ms ease,
         border-color 180ms ease,
         color 180ms ease;
@@ -165,7 +164,6 @@ p {
 .btn-primary {
     color: var(--white);
     background: var(--primary);
-    box-shadow: var(--shadow-primary);
 }
 
 .btn-primary:hover {
@@ -175,13 +173,11 @@ p {
 .btn-accent {
     color: var(--black);
     background: var(--accent);
-    box-shadow: 0 18px 44px rgba(15, 210, 187, 0.22);
 }
 
 .btn-dark {
     color: var(--white);
     background: var(--black);
-    box-shadow: 0 18px 44px rgba(29, 33, 42, 0.18);
 }
 
 .btn-ghost {
