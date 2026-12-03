@@ -53,6 +53,15 @@ export default defineConfig({
   redirects: {
     '/services/managed-website-plan': '/managed-website-plan',
   },
+  vite: {
+    resolve: {
+      alias: [
+        // @formspree/ajax's "browser" field points at a global IIFE with no exports.
+        // Resolve the ESM build so `import { initForm }` keeps working.
+        { find: /^@formspree\/ajax$/, replacement: '@formspree/ajax/dist/index.mjs' },
+      ],
+    },
+  },
   integrations: [
     mdx(),
     sitemap({
