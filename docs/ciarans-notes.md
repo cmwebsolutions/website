@@ -60,6 +60,9 @@ Annual billing (10% off) is for Care and Static only.
 - 15-minute steps (no 30-min minimum on included hours)
 - Alert at 80%: they choose pause, defer, or approve overage at £80/hr
 - **No rollover.** Hours belong to the calendar month
+- Hours can be used for any work, including new pages and landing pages
+- Larger work: quote before starting, with the month's hours taken into account, or schedule across more than one month
+- No work beyond the included hours without written approval
 - Change plan with one month's notice
 - Monthly report: hours included, used, what was done
 ---
@@ -80,7 +83,7 @@ If fixes regularly take over ~30 min/month: talk about why, suggest Care + Suppo
 ## Managed Website Plan
 - **£499 setup + £249/mo, 12-month minimum** (£3,487 year one)
 - Static only, up to 5 pages, 2 design revision rounds; they supply copy and images
-- 1 hour of edits a month (no rollover); care as on Static
+- 1 hour of edits a month (no rollover), minor edits only; new pages, new components and larger changes quoted separately
 - They own it after 12 months → Static £45, Care + Support £235, or take it elsewhere
 - Leave early = rest of the 12 months still payable
 - Secondary market (small established firms). Not the headline offer

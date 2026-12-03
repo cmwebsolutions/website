@@ -31,15 +31,20 @@ export interface Plan {
     priceFrom?: boolean;
     for: string;
     hours: string;
+    changes: string;
     turnaround: string;
     minimumTerm: string;
 }
+
+const quotedHourly = `Quoted at ${gbp(rates.hourly)}/hour`;
+const useIncludedHours = (hours: string) => `Use your ${hours}, then ${gbp(rates.hourly)}/hour`;
 
 export const staticPlan: Plan = {
     name: 'Static',
     price: 45,
     for: 'Static websites',
     hours: 'None',
+    changes: quotedHourly,
     turnaround: '3 working days',
     minimumTerm: 'None',
 };
@@ -49,6 +54,7 @@ export const carePlan: Plan = {
     price: 85,
     for: 'WordPress websites',
     hours: 'None',
+    changes: quotedHourly,
     turnaround: '3 working days',
     minimumTerm: 'None',
 };
@@ -56,8 +62,9 @@ export const carePlan: Plan = {
 export const careSupportPlan: Plan = {
     name: 'Care + Support',
     price: 235,
-    for: 'WordPress + regular changes',
+    for: 'WordPress sites with regular changes',
     hours: '2 hours',
+    changes: useIncludedHours('2 hours'),
     turnaround: '2 working days',
     minimumTerm: '3 months',
 };
@@ -65,8 +72,9 @@ export const careSupportPlan: Plan = {
 export const careGrowthPlan: Plan = {
     name: 'Care + Growth',
     price: 385,
-    for: 'WordPress + ongoing improvements',
+    for: 'WordPress sites with ongoing improvements',
     hours: '4 hours',
+    changes: useIncludedHours('4 hours'),
     turnaround: '2 working days',
     minimumTerm: '3 months',
 };
@@ -83,6 +91,7 @@ export const retainerPlan: Plan = {
     priceFrom: true,
     for: 'Ongoing development and planned work',
     hours: '6+ hours',
+    changes: useIncludedHours('6+ hours'),
     turnaround: 'Next working day',
     minimumTerm: '3 months',
 };
@@ -142,8 +151,9 @@ export const planComparisonColumns = ['', ...plans.map((plan) => plan.name)];
 
 export const planComparisonRows = [
     { label: 'Price', cells: plans.map(planPrice) },
-    { label: 'For', cells: plans.map((plan) => plan.for) },
+    { label: 'Best for', cells: plans.map((plan) => plan.for) },
     { label: 'Included hours', cells: plans.map((plan) => plan.hours) },
+    { label: 'Changes, new pages and landing pages', cells: plans.map((plan) => plan.changes) },
     { label: 'Small requests done within', cells: plans.map((plan) => plan.turnaround) },
     { label: 'Minimum term', cells: plans.map((plan) => plan.minimumTerm) },
 ];

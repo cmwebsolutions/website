@@ -7,7 +7,6 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import FAQ from '../components/FAQ.astro';
 import PlanTable from '../components/PlanTable.astro';
-import PlanTabs from '../components/PlanTabs.astro';
 import Photo from '../components/Photo.astro';
 import CircleCheckBig from '@lucide/astro/icons/circle-check-big';
 import CircleMinus from '@lucide/astro/icons/circle-minus';
@@ -37,12 +36,17 @@ import {
     staticPlan,
     carePlan,
     careSupportPlan,
+    retainerTiers,
+    planComparisonColumns,
+    planComparisonRows,
     addOns,
     websiteBuilds,
 } from '../data/plans';
 import { photos } from '../data/images';
 
 const addOnRows = addOns.map((addOn) => ({ label: addOn.name, cells: [addOn.price, addOn.description] }));
+
+const retainerLine = retainerTiers.map((tier) => `${tier.hours} hours ${gbp(tier.price)}`).join(' · ');
 
 const careIncludes = [
     {
@@ -58,7 +62,7 @@ const careIncludes = [
         items: [
             'If something on your site that was working stops working, and the cause is within our care (WordPress, the plugins and theme we manage, or the hosting), we fix it at no extra cost',
             'That includes anything an update breaks',
-            "Changes, new content and new features aren't fixes, so they're quoted separately (see below)",
+            `Changes, new content and new features aren't fixes. On plans with hours, they come out of your included time. On Care and Static, they're quoted at ${gbp(rates.hourly)}/hour.`,
         ],
     },
     {
@@ -119,12 +123,12 @@ const hoursPoints = [
     { icon: CalendarDays, title: 'Hours are for each calendar month', body: "and don't carry over. Near the end of a quiet month, we'll suggest useful ways to spend any time left." },
     { icon: ShieldCheck, title: 'Your plan always includes the care.', body: 'Updates, security, backups, monitoring and fixing anything that stops working are covered every month, whether or not you use your hours.' },
     { icon: FileText, title: 'Your monthly report', body: 'shows the hours included, the hours used and what the work was.' },
-    { icon: Hammer, title: 'New websites, rebuilds and large features', body: 'are quoted separately, so your monthly hours stay for ongoing work.' },
+    { icon: Hammer, title: 'New pages, landing pages and larger features', body: 'can come out of your included hours. Bigger jobs are quoted before we start, with the included hours taken into account, or scheduled across more than one month.' },
     { icon: ArrowUpDown, title: 'Change plan', body: "up or down with one month's notice. If you regularly need more time, we'll suggest the plan that fits." },
 ];
 
 const notIncluded = [
-    "Content edits, new pages and new features on Care and Static plans, however small (we'll happily explain how to make simple changes yourself)",
+    "Content edits, new pages and new features on Care and Static plans, however small (on plans with hours, these come out of your included time; we'll happily explain how to make simple changes yourself)",
     'Domain names, DNS and email hosting (mailboxes)',
     'Third-party services, including fixing problems when a third-party service changes or stops working (for example booking tools, embeds, CRMs or external APIs)',
     "Plugins or tools you've added yourself",
@@ -141,7 +145,7 @@ const faqs = [
     },
     {
         question: 'What counts as a fix, and what counts as a change?',
-        answer: `A fix is when something that was working has stopped working, and the cause is within our care: an update, a plugin or theme we manage, or the hosting. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. Changes are ${gbp(rates.hourly)}/hour, or come out of your hours on a plan that includes them. Problems caused by a third-party service, by changes made on your side, or that were there before we took over the site are quoted separately. If fixes ever start taking more than about 30 minutes a month, we'll talk to you about why.`,
+        answer: `A fix is when something that was working has stopped working, and the cause is within our care: an update, a plugin or theme we manage, or the hosting. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. On Care and Static, changes are ${gbp(rates.hourly)}/hour. On plans with hours, they come out of your included time. Problems caused by a third-party service, by changes made on your side, or that were there before we took over the site are quoted separately. If fixes ever start taking more than about 30 minutes a month, we'll talk to you about why.`,
     },
     {
         question: 'Can I ask how to do things on my site?',
@@ -170,11 +174,11 @@ const faqs = [
     },
     {
         question: 'What happens if I go over my hours?',
-        answer: `Nothing happens without your say-so. You'll get a heads-up at 80%, and extra time is only done if you approve it, at ${gbp(rates.hourly)}/hour.`,
+        answer: `Nothing happens without your say-so. You'll get a heads-up at 80%. If a job needs more than the month's hours, we'll quote before we start, and extra hours are only worked with your approval at ${gbp(rates.hourly)}/hour. You can also spread the work over more than one month and use each month's hours.`,
     },
     {
         question: 'Do unused hours carry over?',
-        answer: "No. Hours are for each calendar month. Your plan pays for your site to be looked after every month, and for us to be there when something goes wrong; the included hours are on top of that. Near the end of a quiet month we'll suggest useful ways to spend any time left, and if your needs change, you can move plans with one month's notice.",
+        answer: "No. Hours are for each calendar month. Your plan pays for your site to be looked after every month, and for us to be there when something goes wrong; the included hours are on top of that. Near the end of a quiet month we'll suggest useful ways to spend any time left. For a bigger job, we can plan the work across more than one month, and if your needs change, you can move plans with one month's notice.",
     },
     {
         question: 'I have more than one website. Do I need a plan for each?',
@@ -237,9 +241,16 @@ const faqs = [
             <div class="container">
                 <div class="section-head">
                     <h2>Plan comparison</h2>
+                    <p>Every plan includes security, backups, monitoring and fixes. Here's what's different.</p>
                 </div>
 
-                <PlanTabs />
+                <PlanTable
+                    caption="Plan comparison"
+                    columns={planComparisonColumns}
+                    rows={planComparisonRows}
+                />
+                <p class="table-note">Retainer: {retainerLine}. Planned work scheduled monthly.</p>
+                <p class="table-note"><strong>Not on WordPress?</strong> The same plans cover Statamic, Laravel and other platforms, with the care adapted to your site. Ask us and we'll confirm the price.</p>
 
                 <div class="plans-detail-grid">
                     <div class="card">
@@ -254,8 +265,9 @@ const faqs = [
                     </div>
 
                     <div class="card plans-callout">
-                        <h3>Care and Static plans don't include development or content time.</h3>
-                        <p>They keep your website secure, updated and backed up, and we fix anything that stops working. If you need regular changes, <strong>Care + Support</strong> includes 2 hours every month. One-off changes are {gbp(rates.hourly)}/hour.</p>
+                        <h3>How changes work</h3>
+                        <p>Care and Static cover care only. Changes, new pages and landing pages are quoted at {gbp(rates.hourly)}/hour. On plans with hours, use your included time for whatever you need.</p>
+                        <p>If a job is bigger than the month's hours, we'll quote before we start. The quote shows the total hours, what your plan covers, and any extra hours at {gbp(rates.hourly)}/hour. You can use this month's hours and pay the difference, spread the work over more than one month and use each month's hours, or ask for a fixed quote that takes the included hours into account. Extra hours are only worked with your approval. Hours are for each calendar month and don't carry over.</p>
                     </div>
                 </div>
             </div>
@@ -265,6 +277,7 @@ const faqs = [
             <div class="container">
                 <div class="section-head">
                     <h2>What every Care plan includes (WordPress)</h2>
+                    <p>These are the WordPress details. For Statamic, Laravel or another platform, we adapt the same care to your site.</p>
                 </div>
                 <div class="care-photo">
                     <Photo photo={photos.plansCare} aspect="21 / 9" sizes="(max-width: 1200px) 100vw, 1160px" />
@@ -305,7 +318,7 @@ const faqs = [
             <div class="container">
                 <div class="section-head">
                     <h2>How included hours work</h2>
-                    <p>Care + Support, Care + Growth and Retainer plans include hours each month. Use them for content edits, small features, SEO tasks, advice: whatever is most useful.</p>
+                    <p>Care + Support, Care + Growth and Retainer plans include hours each month. Use them for content edits, new pages, landing pages, small features, SEO tasks or advice: whatever is most useful.</p>
                 </div>
                 <ul class="hours-grid">
                     {hoursPoints.map((point) => (
@@ -360,8 +373,8 @@ const faqs = [
                     <HeroGrid />
                     <div class="excluded-content">
                         <div class="section-head">
-                            <h2>Not included in any plan</h2>
-                            <p>These are quoted separately at {gbp(rates.hourly)}/hour (or a fixed price):</p>
+                            <h2>Not included, or charged separately</h2>
+                            <p>These are not included. Where we do the work, it's quoted separately at {gbp(rates.hourly)}/hour (or a fixed price):</p>
                         </div>
                         <ul class="check-list two-col-list">
                             {notIncluded.map((item) => (
@@ -398,7 +411,7 @@ const faqs = [
                             <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Hourly work:</strong> {gbp(rates.hourly)}/hour, tracked in 15-minute steps, 30-minute minimum per request. Batching small requests together keeps costs down.</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Training:</strong> one-to-one help getting comfortable with your site, at {gbp(rates.hourly)}/hour.</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Day rate:</strong> {gbp(rates.day)} (7.5 hours), half day {gbp(rates.halfDay)}, booked and paid in advance.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Defined projects</strong> (landing pages, features): fixed price, agreed before work starts.</span></li>
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Larger defined projects</strong> (new websites, rebuilds, large features): fixed price, agreed before work starts, with any included hours taken into account.</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Rush or out-of-hours work you request:</strong> {gbp(rates.rush)}/hour. Never charged when the problem was caused by our hosting, updates or mistakes.</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Standard turnaround for one-off work:</strong> small requests within 3 working days; larger work scheduled.</span></li>
                         </ul>
