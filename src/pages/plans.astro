@@ -107,7 +107,7 @@ const staticIncludes = [
     { icon: Globe, text: 'Hosting on a global network, with SSL' },
     { icon: Activity, text: 'Uptime monitoring, with a response within 4 working hours if your site goes down' },
     { icon: Mail, text: 'Contact forms with spam protection and reliable email delivery' },
-    { icon: Cookie, text: 'A cookie consent banner (where your site needs one), privacy policy and terms set up and kept up to date' },
+    { icon: Cookie, text: 'A cookie consent banner (where your site needs one), privacy policy, cookie policy and terms set up and kept up to date' },
     { icon: History, text: 'Full version history: every version of your site is stored and can be restored' },
     { icon: ShieldCheck, text: 'Quarterly security and dependency check, with a rebuild if needed' },
     { icon: Wrench, text: 'If hosting or an update breaks something, we fix it free of charge' },
@@ -162,7 +162,7 @@ const faqs = [
     },
     {
         question: "Do you look after sites that aren't on WordPress?",
-        answer: "Yes. Sites built on Statamic, Laravel or other platforms can go on the same plans, with the care adapted to the platform (for example, package updates and licences instead of WordPress plugins). We'll confirm the price after a quick look at the site.",
+        answer: "Yes. Sites built on other platforms can go on the same plans, with the care adapted to the platform (for example, package updates and licences instead of WordPress plugins). We'll confirm the price after a quick look at the site.",
     },
     {
         question: 'Can you just host my site, without the care plan?',
@@ -250,7 +250,7 @@ const faqs = [
                     rows={planComparisonRows}
                 />
                 <p class="table-note">Retainer: {retainerLine}. Planned work scheduled monthly.</p>
-                <p class="table-note"><strong>Not on WordPress?</strong> The same plans cover Statamic, Laravel and other platforms, with the care adapted to your site. Ask us and we'll confirm the price.</p>
+                <p class="table-note"><strong>Not on WordPress?</strong> The same plans cover other platforms too, with the care adapted to your site. Ask us and we'll confirm the price.</p>
 
                 <div class="plans-detail-grid">
                     <div class="card">
@@ -261,7 +261,7 @@ const faqs = [
                             <li><span class="check"><CircleCheckBig size={20} /></span><span>Each extra static website: <strong class="nowrap">+{gbp(extraSite.static)}/month</strong></span></li>
                         </ul>
                         <p>If you have both, the plan is based on a WordPress site. On plans with hours, the hours are shared across all your sites.</p>
-                        <p>Same price whether we host your site or it runs on your own server.</p>
+                        <p>Same price whether we host a WordPress site or it runs on your own server. Static sites are hosted on the global network as part of the plan.</p>
                     </div>
 
                     <div class="card plans-callout">
@@ -277,7 +277,7 @@ const faqs = [
             <div class="container">
                 <div class="section-head">
                     <h2>What every Care plan includes (WordPress)</h2>
-                    <p>These are the WordPress details. For Statamic, Laravel or another platform, we adapt the same care to your site.</p>
+                    <p>These are the WordPress details. For another platform, we adapt the same care to your site.</p>
                 </div>
                 <div class="care-photo">
                     <Photo photo={photos.plansCare} aspect="21 / 9" sizes="(max-width: 1200px) 100vw, 1160px" />

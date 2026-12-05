@@ -1,6 +1,6 @@
 ---
 import Photo from './Photo.astro';
-import { gbp, carePlan, websiteBuilds } from '../data/plans';
+import { gbp, staticPlan, websiteBuilds } from '../data/plans';
 import { photos } from '../data/images';
 
 const photoSizes = '(max-width: 980px) 100vw, 380px';
@@ -13,7 +13,7 @@ const photoSizes = '(max-width: 980px) 100vw, 380px';
                 <Photo photo={photos.routeExisting} rounded={false} sizes={photoSizes} />
                 <div class="route-body">
                     <h3>Already have a website?</h3>
-                    <p>Keep it secure, updated and backed up with a Care plan, from {gbp(carePlan.price)}/month.{/* Health check hidden for now: " Start with a free health check." */}</p>
+                    <p>Keep it secure, updated and backed up with a plan, from {gbp(staticPlan.price)}/month.{/* Health check hidden for now: " Start with a free health check." */}</p>
                     <a href="/plans" class="route-link">Care plans</a>
                 </div>
             </article>
@@ -29,7 +29,7 @@ const photoSizes = '(max-width: 980px) 100vw, 380px';
                 <Photo photo={photos.routeMore} rounded={false} sizes={photoSizes} />
                 <div class="route-body">
                     <h3>Need more than a website?</h3>
-                    <p>Sites connected to your other systems, client portals and web apps.</p>
+                    <p>Web apps connected to your other systems, such as client portals and dashboards.</p>
                     <a href="/websites#integrated" class="route-link">Integrated websites</a>
                 </div>
             </article>

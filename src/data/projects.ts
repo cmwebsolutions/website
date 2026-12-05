@@ -182,7 +182,7 @@ export const projects: Project[] = [
     },
     {
         title: "DJ Carr",
-        description: "Custom-designed website for DJ Carr, a Bedfordshire-based wedding and events DJ, showcasing packages, optional extras, and a modern live-mixing service across London and the South of England. ",
+        description: "Custom-designed website for DJ Carr, a Bedfordshire-based wedding and events DJ, showcasing packages, optional extras, and a modern live-mixing service across London and the South of England.",
         label: "DJ Services",
         gradient: 1,
         image: "/projects/djcarr.webp",
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     },
     {
         title: "Brightgen",
-        description: "Rebult Brightgen's London-based Salesforce consultancy site with  a fresh redesign, improved UX and CTAs, and a Gutenberg-first WordPress implementation that empowers the marketing team to update pages without developer support.",
+        description: "Rebuilt Brightgen's London-based Salesforce consultancy site with a fresh redesign, improved UX and CTAs, and a Gutenberg-first WordPress implementation that empowers the marketing team to update pages without developer support.",
         label: "Business Advisory",
         gradient: 6,
         image: "/projects/brightgen.webp",

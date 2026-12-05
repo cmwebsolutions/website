@@ -1,19 +1,19 @@
 # Ellveren
-> Ellveren designs, builds and looks after websites for established UK businesses. Clear monthly plans, and no surprises.
+> Ellveren designs, builds and looks after websites for UK businesses of any size, and clients further afield. Clear monthly plans, and no surprises.
 
 ## Pages
 
-- [Home](https://www.ellveren.com/) — Your website, in safe hands.
-- [Services](https://www.ellveren.com/services) — Website design, web applications, hosting and maintenance, SEO, and paid advertising.
-- [Websites](https://www.ellveren.com/websites) — Fixed-price websites from £3,500. Brochure, business, integrated and portal sites.
-- [Plans](https://www.ellveren.com/plans) — Monthly website care plans: Static £45/mo, Care £85/mo, Care + Support £235/mo, Care + Growth £385/mo.
-- [Managed Website Plan](https://www.ellveren.com/managed-website-plan) — Full-service website at £249/mo + £499 setup. Design, build, hosting, care, and support.
-- [Work](https://www.ellveren.com/work) — Recent projects.
-- [About](https://www.ellveren.com/about) — Who runs Ellveren and how it works.
-- [Contact](https://www.ellveren.com/contact) — Enquiry form.
-- [Blog](https://www.ellveren.com/blog) — Tips on web design, SEO, and growing your business online.
-- [Terms](https://www.ellveren.com/terms) — Terms of service.
-- [Privacy](https://www.ellveren.com/privacy) — Privacy policy.
+- [Home](https://www.ellveren.com/) - Your website, in safe hands.
+- [Services](https://www.ellveren.com/services) - Websites, care plans, and web apps and integrations.
+- [Websites](https://www.ellveren.com/websites) - Fixed-price websites from £3,500. Business websites, integrated websites and web apps.
+- [Plans](https://www.ellveren.com/plans) - Monthly website care plans: Static £45/mo, Care £85/mo, Care + Support £235/mo, Care + Growth £385/mo, Retainer from £535/mo.
+- [Managed Website Plan](https://www.ellveren.com/managed-website-plan) - Full-service website at £249/mo + £499 setup. Design, build, hosting, care and support.
+- [Work](https://www.ellveren.com/work) - Recent projects.
+- [About](https://www.ellveren.com/about) - Who we are and how we work.
+- [Contact](https://www.ellveren.com/contact) - Enquiry form.
+- [Blog](https://www.ellveren.com/blog) - Tips on web design, SEO and growing your business online.
+- [Terms](https://www.ellveren.com/terms) - Terms of service.
+- [Privacy](https://www.ellveren.com/privacy) - Privacy policy.
 
 ## Pricing
 
@@ -23,13 +23,15 @@
 - **Care + Growth plan:** £385/month
 - **Retainer:** from £535/month
 - **Managed Website Plan:** £249/month + £499 setup
+- **Landing pages:** from £1,200
 - **Fixed-price websites:** from £3,500
 - **Hourly rate:** £80
 - **No VAT: Ellveren isn't VAT registered, so the prices shown are what you pay.**
 
 ## Key facts
 
-- Based in the UK — serves established UK businesses.
+- Based in the UK, serving UK businesses of any size and clients further afield.
 - Weekly updates, same-day security patches, daily off-site backups.
-- No long lock-ins — your site and content always belong to you.
+- No long lock-ins. Your site and content always belong to you.
 - WordPress and static sites supported.
+- SEO and AI-search work is available as a plan add-on.

@@ -134,6 +134,7 @@ export const addOns = [
 ];
 
 export const websiteBuilds = {
+    landingFrom: 1200,
     businessFrom: 3500,
     integratedFrom: 6000,
     stagedPaymentsOver: 8000,
@@ -158,7 +159,7 @@ export const planComparisonRows = [
     { label: 'Minimum term', cells: plans.map((plan) => plan.minimumTerm) },
 ];
 
-export const websiteComparisonColumns = ['', 'Business website', 'Integrated website', 'Portals and web apps'];
+export const websiteComparisonColumns = ['', 'Business website', 'Integrated website', 'Web apps'];
 
 export const websiteComparisonRows = [
     { label: 'From', cells: [gbp(websiteBuilds.businessFrom), gbp(websiteBuilds.integratedFrom), 'Quoted after scoping'] },

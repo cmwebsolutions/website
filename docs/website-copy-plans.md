@@ -17,6 +17,8 @@ Notes before publishing:
 - Updated 12 Nov 2026: **VAT removed everywhere** (not registered). Care now lists a **premium form builder** and **website email delivery** (Postmark, or the client's own email provider connected at setup). Backups are live, so the sample report and restore line can go on `/plans` now.
 - Updated 20 Nov 2026: **"we" instead of "I"** in all Ellveren body copy, including the Terms ("Ellveren", "we", "us"). **"One point of contact" removed** (Why Ellveren bullet, positioning sentence, homepage hero line), so the business doesn't read as too small for larger projects.
 - Updated 3 Dec 2026: **plans comparison is now a side-by-side table**; included hours can be used for any work, including new pages and landing pages; larger work is quoted with the month's hours taken into account; the Managed Website Plan's 1 hour stays for minor edits only.
+- Updated 5 Dec 2026: **content consistency pass.** Websites first, with bespoke web apps as a capability (portals are examples of web apps, not a separate category); paid advertising is no longer a headline service (SEO stays as a plan add-on). Audience line: "UK businesses of any size, and clients further afield". The Care plan is optional with builds (hosting still requires a plan). Copywriting and stock imagery are quoted separately. All plans include a cookie policy. `/services` is a short hub page. Brand names removed except WordPress. Client names in `/work` and testimonials are an approved exception. Landing pages are published from £1,200 on `/websites`.
+- Updated 5 Dec 2026: **homepage longevity claim softened.** "Some clients have been with us for over 10 years" became "Some of our clients have trusted us with their websites for years", pending a fuller team story on About.
 Pages:
 0. Brand lines and homepage hero
 1. Plans & what's included (`/plans`)
@@ -58,7 +60,7 @@ Sites connected to your other systems, client portals and web apps. [Integrated 
  
 - **Clear plans, honest prices.** Stated inclusions, stated hours and fixed-price projects. No overselling.
 - **Looked after properly.** Weekly updates, same-day security patches, and daily off-site backups with a separate provider.
-- **Built to last.** Some clients have been with us for over 10 years.
+- **Built to last.** Some of our clients have trusted us with their websites for years.
 - **Yours to keep.** No long lock-ins, and your site and content always belong to you.
 Clients include accountancy, insurance, recruitment and hospitality businesses. _(Replace with named case studies once approved: UK Credit, Haleybridge, SAS.)_
  
@@ -337,6 +339,7 @@ For client areas, dashboards and custom tools.
 ### Prices and payment
  
 - **Fixed prices,** agreed before work starts. No surprise bills.
+- **Single landing pages** start at £1,200, quoted after a short brief.
 - **50% to book, 50% at launch.** Projects over £8,000 are paid in three stages (40% / 40% / 20%).
 - **Care plan from £85/month** once your site is live (or the Static plan at £45/month for static sites). See [Plans](/plans).
 - You supply your text and images, or we can quote for copywriting.
@@ -355,6 +358,9 @@ _(Add once approved: UK Credit portal, Haleybridge's Recruiterflow job integrati
  
 **How long does a website take?**
 Most Business websites take 2–4 weeks from agreed designs to launch, depending on content. Larger and integrated sites are scheduled in the proposal.
+
+**How much does a landing page cost?**
+Single landing pages start at £1,200, quoted after a short brief. That covers one custom-designed page, 2 rounds of revisions, a contact form with spam protection, and basic on-page SEO and analytics. You supply the text and images, or we can quote for copywriting. Integrations and ad campaigns are quoted separately.
  
 **WordPress or static?**
 WordPress if you want lots of plugins or a familiar editor; static if you want the fastest, most secure site with the least maintenance. We'll recommend what suits you.

@@ -26,13 +26,17 @@ const steps = [
     { heading: 'We send a proposal.', icon: FileText, description: "Within 3 working days: the scope, what's not included, a timeline and a fixed price." },
     { heading: 'Design.', icon: PenTool, description: 'We design your site, with 2 rounds of revisions.' },
     { heading: 'Build and launch.', icon: Rocket, description: "We build, test and launch your site, and move everything across if you're replacing an old one." },
-    { heading: 'We look after it.', icon: ShieldCheck, description: 'Every website comes with a Care plan, so it stays secure, updated and backed up.' },
+    { heading: 'We look after it.', icon: ShieldCheck, description: "If you'd like us to, a Care plan keeps it secure, updated and backed up." },
 ];
 
 const faqs = [
     {
         question: 'How long does a website take?',
         answer: 'Most Business websites take 2–4 weeks from agreed designs to launch, depending on content. Larger and integrated sites are scheduled in the proposal.',
+    },
+    {
+        question: 'How much does a landing page cost?',
+        answer: `Single landing pages start at ${gbp(websiteBuilds.landingFrom)}, quoted after a short brief. That covers one custom-designed page, 2 rounds of revisions, a contact form with spam protection, and basic on-page SEO and analytics. You supply the text and images, or we can quote for copywriting. Integrations and ad campaigns are quoted separately.`,
     },
     {
         question: 'WordPress or static?',
@@ -44,14 +48,14 @@ const faqs = [
     },
     {
         question: 'Do I have to take a Care plan?',
-        answer: "It's included in every proposal because websites need looking after. If you'd rather maintain it yourself, just say so.",
+        answer: "No. Every proposal includes one because websites need looking after, but you can decline and maintain it yourself. If we host your site, it stays on a plan that keeps it updated and secure.",
     },
 ];
 ---
 
 <Layout
     title="Website Design & Development for UK Businesses | Ellveren"
-    description={`Fixed-price websites for established UK businesses, from ${businessFrom}. Business websites, integrated websites connected to your other systems, and client portals.`}
+    description={`Fixed-price websites for UK businesses of any size, and clients further afield, from ${businessFrom}. Business websites, integrated websites connected to your other systems, and web apps.`}
     openGraph={{
         basic: {
             title: "Website Design & Development for UK Businesses | Ellveren",
@@ -114,6 +118,7 @@ const faqs = [
                         <h3>Prices and payment</h3>
                         <ul class="check-list">
                             <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Fixed prices,</strong> agreed before work starts. No surprise bills.</span></li>
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Single landing pages from {gbp(websiteBuilds.landingFrom)},</strong> quoted after a short brief.</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>50% to book, 50% at launch.</strong> Projects over {gbp(websiteBuilds.stagedPaymentsOver)} are paid in three stages (40% / 40% / 20%).</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Care plan from {gbp(carePlan.price)}/month</strong> once your site is live (or the Static plan at {gbp(staticPlan.price)}/month for static sites). See <a href="/plans">Plans</a>.</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span>You supply your text and images, or we can quote for copywriting.</span></li>
@@ -125,8 +130,8 @@ const faqs = [
                     <div class="card">
                         <h3>What to expect</h3>
                         <ul class="check-list">
-                            <li><span class="check"><CircleMinus size={20} /></span><span>Online shops on WooCommerce are something we build, but they're scoped and quoted separately from our standard websites, not part of the fixed-price range.</span></li>
-                            <li><span class="check"><CircleMinus size={20} /></span><span>Very low-budget sites. We don't compete with DIY site builders. If you want to manage everything yourself on a template, Squarespace or Wix may suit you better.</span></li>
+                            <li><span class="check"><CircleMinus size={20} /></span><span>Online shops are something we build, but they're scoped and quoted separately from our standard websites, not part of the fixed-price range.</span></li>
+                            <li><span class="check"><CircleMinus size={20} /></span><span>Very low-budget sites. We don't compete with DIY site builders. If you want to manage everything yourself on a template, a DIY site builder may suit you better.</span></li>
                         </ul>
                     </div>
                 </div>

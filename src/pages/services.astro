@@ -6,23 +6,10 @@ import Header from '../components/Header.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import CTA from '../components/CTA.astro';
-import PlanTable from '../components/PlanTable.astro';
-import RouteCards from '../components/RouteCards.astro';
-import WhyEllveren from '../components/WhyEllveren.astro';
-import Testimonials from '../components/Testimonials.astro';
-import { testimonials } from '../data/testimonials';
-import Photo from '../components/Photo.astro';
-import { photos } from '../data/images';
-import {
-    gbp,
-    managedPlan,
-    planComparisonColumns,
-    planComparisonRows,
-    websiteComparisonColumns,
-    websiteComparisonRows,
-} from '../data/plans';
+import CircleCheckBig from '@lucide/astro/icons/circle-check-big';
+import { gbp, staticPlan, websiteBuilds } from '../data/plans';
 
-const description = 'Ellveren designs, builds and looks after websites for established UK businesses, with clear monthly plans.';
+const description = 'Ellveren designs, builds and looks after websites for UK businesses of any size, and clients further afield, with clear monthly plans.';
 ---
 
 <Layout
@@ -61,51 +48,51 @@ const description = 'Ellveren designs, builds and looks after websites for estab
             </div>
         </section>
 
-        <RouteCards />
-
-        <section class="section section-soft" id="care-plans">
+        <section class="section">
             <div class="container">
                 <div class="section-head">
-                    <h2>Care plans</h2>
+                    <h2>Three ways we help</h2>
+                    <p>Most projects start with a new website, a plan to look after the one you have, or a system that needs building.</p>
                 </div>
-                <div class="section-photo">
-                    <Photo photo={photos.servicesCare} aspect="21 / 9" sizes="(max-width: 1200px) 100vw, 1160px" />
+
+                <div class="offer-grid">
+                    <article class="card offer-card">
+                        <h3>Websites</h3>
+                        <p>Fixed-price websites designed and built for your business, from {gbp(websiteBuilds.businessFrom)}.</p>
+                        <ul class="check-list">
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Business websites that bring in enquiries</span></li>
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Integrated websites connected to your systems</span></li>
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Web apps, such as client portals and dashboards</span></li>
+                        </ul>
+                        <a href="/websites" class="btn btn-primary offer-btn">See the websites</a>
+                    </article>
+
+                    <article class="card offer-card">
+                        <h3>Care plans</h3>
+                        <p>Keep your site secure, updated, backed up and monitored, from {gbp(staticPlan.price)}/month.</p>
+                        <ul class="check-list">
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Static, Care, Care + Support, Care + Growth and Retainer</span></li>
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Weekly updates, same-day security patches and daily off-site backups</span></li>
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Included hours on the plans for regular changes</span></li>
+                        </ul>
+                        <a href="/plans" class="btn btn-primary offer-btn">See the plans</a>
+                    </article>
+
+                    <article class="card offer-card">
+                        <h3>Web apps and integrations</h3>
+                        <p>Web apps and connections to the systems you already use.</p>
+                        <ul class="check-list">
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Client portals, dashboards and staff tools</span></li>
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Job, CRM, booking and finance integrations</span></li>
+                            <li><span class="check"><CircleCheckBig size={20} /></span><span>External APIs and AI features</span></li>
+                        </ul>
+                        <a href="/websites#integrated" class="btn btn-primary offer-btn">Integrated websites</a>
+                    </article>
                 </div>
-                <PlanTable caption="Care plans" columns={planComparisonColumns} rows={planComparisonRows} />
-                <p class="table-note">Same price whether we host your site or it runs on your own server.</p>
-                <a href="/plans" class="btn btn-primary section-btn">See the plans</a>
+
+                <p class="offer-note">SEO and AI-search work is available as a plan add-on. <a href="/plans#add-ons">See the add-ons</a>.</p>
             </div>
         </section>
-
-        <section class="section" id="websites">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Websites</h2>
-                </div>
-                <div class="section-photo">
-                    <Photo photo={photos.servicesWebsites} aspect="21 / 9" sizes="(max-width: 1200px) 100vw, 1160px" />
-                </div>
-                <PlanTable caption="Websites" columns={websiteComparisonColumns} rows={websiteComparisonRows} />
-                <p class="table-note">Smaller business? The <a href="/managed-website-plan">Managed Website Plan</a> gets you a new 5-page website for {gbp(managedPlan.setup)} setup and {gbp(managedPlan.monthly)}/month.</p>
-                <a href="/websites" class="btn btn-primary section-btn">Websites</a>
-            </div>
-        </section>
-
-        <WhyEllveren />
-
-        <Testimonials
-            heading="Trusted by businesses we've built for."
-            description="See what our clients say about working with us on their websites."
-            layout="featured"
-            testimonials={[
-                testimonials[5],
-                testimonials[3],
-                testimonials[4],
-                testimonials[9],
-                testimonials[8],
-                testimonials[11],
-            ]}
-        />
 
         <CTA />
     </main>
@@ -167,27 +154,41 @@ const description = 'Ellveren designs, builds and looks after websites for estab
         margin-top: 32px;
     }
 
-    .section-photo {
-        margin-bottom: 28px;
+    .offer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        align-items: stretch;
+        margin-top: 28px;
     }
 
-    @media (max-width: 640px) {
-        .section-photo {
-            --photo-aspect: 16 / 9;
-        }
+    .offer-card {
+        display: flex;
+        flex-direction: column;
     }
 
-    .table-note {
-        margin-top: 20px;
+    .offer-card .check-list {
+        flex: 1;
+    }
+
+    .offer-btn {
+        align-self: flex-start;
+        margin-top: 24px;
+    }
+
+    .offer-note {
+        margin-top: 24px;
         font-size: 0.94rem;
     }
 
-    .table-note a {
+    .offer-note a {
         color: var(--primary);
         text-decoration: underline;
     }
 
-    .section-btn {
-        margin-top: 28px;
+    @media (max-width: 980px) {
+        .offer-grid {
+            grid-template-columns: 1fr;
+        }
     }
 </style>

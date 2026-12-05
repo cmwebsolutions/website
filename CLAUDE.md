@@ -10,9 +10,10 @@
 - Prices: Static £45/mo, Care £85/mo, Care + Support £235/mo, Care + Growth £385/mo, Retainer from £535/mo, Managed Website Plan £249/mo + £499 setup. Hourly rate £80.
 - Never use the words "unlimited" or "rolls over". Unused hours do not carry over.
 - Name categories, not brands, in client-facing copy ("form builder", "spam protection", "cookie consent"), not plugin or supplier names.
+- Say "web apps" (or "web applications" in body prose), not "software" as a category. Portals are examples of web apps, not a separate category.
 - No hosting-only plan exists. Don't mention one.
 - Don't name competitors.
-- No client names anywhere unless the copy doc includes them.
+- No client names anywhere unless the copy doc includes them. The portfolio (`/work`) and attributed testimonials are the approved exception.
 
 ### Design (the rebrand is finished)
 - Don't change the existing design: colours, fonts, logo, spacing, header, footer, global styles, theme/config files or existing components.

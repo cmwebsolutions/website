@@ -12,7 +12,7 @@ interface Props extends Omit<SEOProps, 'title' | 'description'> {
 }
 
 const { title, description, openGraph, twitter, canonical, ...seoProps } = Astro.props;
-const resolvedDescription = description ?? "Websites, bespoke software, ongoing technical support and digital growth. Ellveren is a technology partner for growing businesses.";
+const resolvedDescription = description ?? "Website design, care plans and bespoke web apps for UK businesses of any size, and clients further afield. Clear monthly plans, with no surprises.";
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
 const socialImage = new URL(openGraph?.basic.image ?? '/og-image.png', Astro.site).href;
 const resolvedOpenGraph = {
@@ -32,7 +32,7 @@ const resolvedOpenGraph = {
     },
     image: {
         ...openGraph?.image,
-        alt: 'Ellveren: Technology for growing businesses.',
+        alt: 'Ellveren: Your website, in safe hands.',
     },
 };
 ---
@@ -54,7 +54,7 @@ const resolvedOpenGraph = {
             title,
             description: resolvedDescription,
             image: socialImage,
-            imageAlt: 'Ellveren: Technology for growing businesses.',
+            imageAlt: 'Ellveren: Your website, in safe hands.',
         }}
     />
 
@@ -76,7 +76,7 @@ const resolvedOpenGraph = {
             "@type": "Organization",
             "name": "Ellveren",
             "legalName": "Ellveren Ltd",
-            "description": "Websites, bespoke software, technical support and digital growth for growing businesses.",
+            "description": "Website design, care plans and bespoke web apps for UK businesses of any size, and clients further afield.",
             "email": "hello@ellveren.com",
             "url": "https://www.ellveren.com",
             "logo": "https://www.ellveren.com/Logo.svg",
