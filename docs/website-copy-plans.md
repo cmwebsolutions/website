@@ -18,6 +18,8 @@ Notes before publishing:
 - Updated 20 Nov 2026: **"we" instead of "I"** in all Ellveren body copy, including the Terms ("Ellveren", "we", "us"). **"One point of contact" removed** (Why Ellveren bullet, positioning sentence, homepage hero line), so the business doesn't read as too small for larger projects.
 - Updated 3 Dec 2026: **plans comparison is now a side-by-side table**; included hours can be used for any work, including new pages and landing pages; larger work is quoted with the month's hours taken into account; the Managed Website Plan's 1 hour stays for minor edits only.
 - Updated 5 Dec 2026: **content consistency pass.** Websites first, with bespoke web apps as a capability (portals are examples of web apps, not a separate category); paid advertising is no longer a headline service (SEO stays as a plan add-on). Audience line: "UK businesses of any size, and clients further afield". The Care plan is optional with builds (hosting still requires a plan). Copywriting and stock imagery are quoted separately. All plans include a cookie policy. `/services` is a short hub page. Brand names removed except WordPress. Client names in `/work` and testimonials are an approved exception. Landing pages are published from £1,200 on `/websites`.
+- Updated 6 Dec 2026: **content editor for static sites is a paid extra.** A content editor for a static site's blog is from £250 one-off; fuller page editing (adding pages, rearranging content) is quoted to suit, or we suggest WordPress. Shown in the Business website card and "Prices and payment" on `/websites`, the homepage FAQ ("Can I edit the content myself?"), and the Static page's facts, FAQ and "If you leave". The tool is never named, so we can pick the right one per site. The Managed Website Plan's page editor stays included in that plan.
+- Updated 6 Dec 2026: **spam protection and email delivery are plan features, not build features.** `/websites` no longer says a build includes them: the Business website card says they come with our plans, and the landing page FAQ just says "a contact form".
 - Updated 6 Dec 2026 (later): **`/plans` split into three pages.** `/plans` now covers Care, Care + Support and Care + Growth only, with a "Need a different plan?" card linking to the new **`/plans/static`** (section 1a) and **`/plans/retainer`** (section 1b) pages. The Retainer page compares the 6, 8 and 10 hour sizes, with 8 hours as the usual starting point, and adds a monthly planning call. The "Most UK businesses… start on Care + Support" line is replaced on `/plans` by the plan links; the Retainer page says most start on 8 hours. The Static page has no site takeover section, and points to the Managed Website Plan for clients who need a static site built.
 - Updated 6 Dec 2026: **`/plans` redesign (from the Paraframe design review).** Comparison table has a "Most popular" Care + Support column and a button for each plan; Retainer tiers sit under its price. "How changes work" callout removed (the table and the hours section cover it). "Not on WordPress?" is now a card with a plan suggestion. Hours section leads with "£75 per included hour" and has six shorter cards. Third "Fixes included" bullet, the care photo and the extra-site rows in the add-ons table removed (extra sites stay in the "More than one website?" card and FAQ). New intro for "Not included".
 - Updated 5 Dec 2026: **homepage longevity claim softened.** "Some clients have been with us for over 10 years" became "Some of our clients have trusted us with their websites for years", pending a fuller team story on About.
@@ -299,7 +301,7 @@ Or **£486/year** paid annually (Save 10%)
 For static websites, hosted on our global network as part of the plan.
 [Choose Static] [What's included]
  
-- **No included hours.** Edits you make yourself in the page editor are always free.
+- **No included hours.** If your site has a content editor, edits you make yourself are free.
 - **Changes and new pages quoted at £80/hour.** We agree the price with you before any work starts.
 - **Small requests done within 3 working days.** Larger work is scheduled with you.
 - **No minimum term.** Cancel with one calendar month's notice.
@@ -317,7 +319,7 @@ Static sites are fast, secure and low maintenance because there's no WordPress o
 - Quarterly security and dependency check, with a rebuild if needed
 - If hosting or an update breaks something, we fix it free of charge
 - Quarterly summary report
-- Edit your own pages and blog through a simple page editor, where it's set up for your site (edits you make yourself are free)
+- Edit your own pages and blog through a content editor, where it's set up for your site (edits you make yourself are free)
 - Quick how-to help by email
 ### Other plans
  
@@ -330,7 +332,7 @@ Static sites are fast, secure and low maintenance because there's no WordPress o
 ### Not included, or charged separately
  
 Where we can help with these, we'll quote first, at £80/hour or a fixed price.
-- Content edits, new pages and new features, however small. We're happy to explain how to make simple changes yourself in the page editor
+- Content edits, new pages and new features, however small. If your site has a content editor, we're happy to explain how to make simple changes yourself
 - Domain names, DNS and email hosting (mailboxes)
 - Third-party services, including fixing problems when one changes or stops working (for example booking tools, embeds, CRMs or external APIs)
 - Fixing problems caused on your side, such as changes you've made, leaked passwords or access you've given to others
@@ -361,7 +363,7 @@ Full terms: [Terms of service](/terms)
 ### If you leave
  
 There's no minimum term, so you're never locked in.
-- You get your site's full code repository and instructions for pointing your domain at your new host, free of charge.
+- You get your site's full code repository (and your content editor account, if your site has one) and instructions for pointing your domain at your new host, free of charge.
 - Prefer us to move it for you? An assisted move to your new host is **£120 per site**, fixed.
 - The cookie banner, policies and contact form service provided under the plan are removed, so you'd set up your own.
 - Your content, images and brand assets are always yours.
@@ -375,7 +377,7 @@ A static site has no WordPress, plugins or database to keep patched, so there's 
 A fix is when something that was working has stopped working, and the cause is within our care: the hosting, a build or an update we made. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. Changes are quoted at £80/hour before we start.
  
 **Can I edit my site myself?**
-Yes, where a page editor is set up for your site you can update your own pages and blog at any time, and edits you make yourself are free.
+Yes, where a content editor is set up for your site you can update your own pages and blog at any time, and edits you make yourself are free. If your site doesn't have one, we can add a content editor for your blog from £250 one-off, and quote for fuller page editing.
  
 **Can I ask how to do things on my site?**
 Yes. Send us your "how do I…" questions and we'll reply with clear written steps. If questions regularly take more than about 30 minutes a month, we'll suggest a training session (£80/hour).
@@ -585,9 +587,9 @@ From £3,500
 - Custom design for your business, with 2 rounds of revisions
 - 5–10 pages, mobile-friendly and fast-loading
 - Built on WordPress or as a static site, whichever suits how you'll use it
-- Contact forms with spam protection and reliable email delivery
+- Contact forms, with spam protection and reliable email delivery when you're on one of our plans
 - Search-engine basics set up from day one
-- Edit your own pages, if you'd like to
+- On a static site, a content editor for your blog from £250, with fuller page editing quoted to suit
 **Integrated website**
 From £6,000
 Everything in a Business website, plus your site connected to the systems you already use, for example:
@@ -615,6 +617,7 @@ For client areas, dashboards and custom tools.
 - **Single landing pages** start at £1,200, quoted after a short brief.
 - **50% to book, 50% at launch.** Projects over £8,000 are paid in three stages (40% / 40% / 20%).
 - **Care plan from £85/month** once your site is live (or the Static plan at £45/month for static sites). See [Plans](/plans).
+- **Content editor for a static site from £250,** one-off, so you can publish your own blog posts. If you'd like to add pages or rearrange content yourself, we'll quote for a fuller editor or suggest WordPress.
 - You supply your text and images, or we can quote for copywriting.
 - No VAT is added: Ellveren isn't VAT registered.
 Smaller business? The [Managed Website Plan](/managed-website-plan) gets you a new 5-page website for £499 setup and £249/month.
@@ -633,7 +636,7 @@ _(Add once approved: UK Credit portal, Haleybridge's Recruiterflow job integrati
 Most Business websites take 2–4 weeks from agreed designs to launch, depending on content. Larger and integrated sites are scheduled in the proposal.
 
 **How much does a landing page cost?**
-Single landing pages start at £1,200, quoted after a short brief. That covers one custom-designed page, 2 rounds of revisions, a contact form with spam protection, and basic on-page SEO and analytics. You supply the text and images, or we can quote for copywriting. Integrations and ad campaigns are quoted separately.
+Single landing pages start at £1,200, quoted after a short brief. That covers one custom-designed page, 2 rounds of revisions, a contact form, and basic on-page SEO and analytics. You supply the text and images, or we can quote for copywriting. Integrations and ad campaigns are quoted separately.
  
 **WordPress or static?**
 WordPress if you want lots of plugins or a familiar editor; static if you want the fastest, most secure site with the least maintenance. We'll recommend what suits you.

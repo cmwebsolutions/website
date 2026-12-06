@@ -1,6 +1,6 @@
 ---
 import Plus from '@lucide/astro/icons/plus';
-import { gbp, managedPlan } from '../data/plans';
+import { gbp, managedPlan, websiteBuilds } from '../data/plans';
 
 interface FAQItem {
     question: string;
@@ -40,7 +40,7 @@ const {
         },
         {
             question: "Can I edit the content myself?",
-            answer: "Yes. WordPress gives you a familiar editor, or we can set up a simple page editor for static sites so you can edit your own pages and blog. We'll recommend what suits how you'll use the site."
+            answer: `Yes. WordPress gives you a familiar editor. On a static site, we can add a content editor so you can publish your own blog posts, from ${gbp(websiteBuilds.contentEditorFrom)} one-off. If you'd like to add pages or rearrange content yourself, we'll quote for a fuller editor or suggest WordPress. We'll recommend what suits how you'll use the site.`
         },
         {
             question: "What if I'm not happy with the design?",

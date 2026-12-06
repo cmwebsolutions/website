@@ -148,6 +148,8 @@ export const websiteBuilds = {
     businessFrom: 3500,
     integratedFrom: 6000,
     stagedPaymentsOver: 8000,
+    // A content editor for a static site's blog, one-off. Fuller page editing is quoted to suit.
+    contentEditorFrom: 250,
 };
 
 export const managedPlan = {

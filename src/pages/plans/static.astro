@@ -39,7 +39,7 @@ import {
 const staticAnnual = gbp(annualPrice(staticPlan.price));
 
 const facts = [
-    { icon: Clock, title: 'No included hours', note: 'Edits you make yourself in the page editor are always free.' },
+    { icon: Clock, title: 'No included hours', note: 'If your site has a content editor, edits you make yourself are free.' },
     { icon: PencilRuler, title: `Changes and new pages quoted at ${gbp(rates.hourly)}/hour`, note: 'We agree the price with you before any work starts.' },
     { icon: Timer, title: `Small requests done within ${staticPlan.turnaround}`, note: 'Larger work is scheduled with you.' },
     { icon: CalendarCheck, title: 'No minimum term', note: "Cancel with one calendar month's notice." },
@@ -47,7 +47,7 @@ const facts = [
 ];
 
 const notIncluded = [
-    "Content edits, new pages and new features, however small. We're happy to explain how to make simple changes yourself in the page editor",
+    "Content edits, new pages and new features, however small. If your site has a content editor, we're happy to explain how to make simple changes yourself",
     'Domain names, DNS and email hosting (mailboxes)',
     'Third-party services, including fixing problems when one changes or stops working (for example booking tools, embeds, CRMs or external APIs)',
     "Fixing problems caused on your side, such as changes you've made, leaked passwords or access you've given to others",
@@ -64,7 +64,7 @@ const faqs = [
     },
     {
         question: 'Can I edit my site myself?',
-        answer: 'Yes, where a page editor is set up for your site you can update your own pages and blog at any time, and edits you make yourself are free.',
+        answer: `Yes, where a content editor is set up for your site you can update your own pages and blog at any time, and edits you make yourself are free. If your site doesn't have one, we can add a content editor for your blog from ${gbp(websiteBuilds.contentEditorFrom)} one-off, and quote for fuller page editing.`,
     },
     {
         question: 'Can I ask how to do things on my site?',
@@ -207,7 +207,7 @@ const faqs = [
         </section>
 
         <LeavingSection intro="There's no minimum term, so you're never locked in.">
-            <CheckItem>You get your site's full code repository and instructions for pointing your domain at your new host, free of charge.</CheckItem>
+            <CheckItem>You get your site's full code repository (and your content editor account, if your site has one) and instructions for pointing your domain at your new host, free of charge.</CheckItem>
             <CheckItem>Prefer us to move it for you? An assisted move to your new host is <strong>{gbp(oneOffs.assistedMove)} per site</strong>, fixed.</CheckItem>
             <CheckItem>The cookie banner, policies and contact form service provided under the plan are removed, so you'd set up your own.</CheckItem>
             <CheckItem>Your content, images and brand assets are always yours.</CheckItem>
