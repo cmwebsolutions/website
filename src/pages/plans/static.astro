@@ -33,6 +33,7 @@ import {
     planPages,
     planPrice,
     websiteBuilds,
+    managedPlan,
 } from '../../data/plans';
 
 const staticAnnual = gbp(annualPrice(staticPlan.price));
@@ -156,6 +157,13 @@ const faqs = [
                         cta={{ label: 'See Retainer', href: planPages.retainer.href }}
                     />
                 </CardGrid>
+                <div class="build-pointer">
+                    <PlanLinkCard
+                        title="Need a static website built?"
+                        text={`Our Managed Website Plan designs and builds a static site of up to 5 pages, with hosting and care included, for ${gbp(managedPlan.setup)} setup and ${gbp(managedPlan.monthly)}/month. After ${managedPlan.minimumMonths} months, it's yours.`}
+                        cta={{ label: 'See the Managed Website Plan', href: '/managed-website-plan' }}
+                    />
+                </div>
             </div>
         </section>
 
@@ -220,5 +228,9 @@ const faqs = [
     /* The pointers sit straight under the Static includes. */
     .other-plans {
         padding-top: 0;
+    }
+
+    .build-pointer {
+        margin-top: 14px;
     }
 </style>
