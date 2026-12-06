@@ -34,7 +34,12 @@ export interface Plan {
     changes: string;
     turnaround: string;
     minimumTerm: string;
+    // The plan most clients pick: highlighted in the comparison table.
+    featured?: boolean;
+    cta: { label: string; href: string };
 }
+
+const choosePlan = { label: 'Choose', href: '/contact?interest=care' };
 
 const quotedHourly = `Quoted at ${gbp(rates.hourly)}/hour`;
 const useIncludedHours = (hours: string) => `Use your ${hours}, then ${gbp(rates.hourly)}/hour`;
@@ -47,6 +52,7 @@ export const staticPlan: Plan = {
     changes: quotedHourly,
     turnaround: '3 working days',
     minimumTerm: 'None',
+    cta: choosePlan,
 };
 
 export const carePlan: Plan = {
@@ -57,6 +63,7 @@ export const carePlan: Plan = {
     changes: quotedHourly,
     turnaround: '3 working days',
     minimumTerm: 'None',
+    cta: choosePlan,
 };
 
 export const careSupportPlan: Plan = {
@@ -67,6 +74,8 @@ export const careSupportPlan: Plan = {
     changes: useIncludedHours('2 hours'),
     turnaround: '2 working days',
     minimumTerm: '3 months',
+    featured: true,
+    cta: choosePlan,
 };
 
 export const careGrowthPlan: Plan = {
@@ -77,6 +86,7 @@ export const careGrowthPlan: Plan = {
     changes: useIncludedHours('4 hours'),
     turnaround: '2 working days',
     minimumTerm: '3 months',
+    cta: choosePlan,
 };
 
 export const retainerTiers = [
@@ -94,7 +104,14 @@ export const retainerPlan: Plan = {
     changes: useIncludedHours('6+ hours'),
     turnaround: 'Next working day',
     minimumTerm: '3 months',
+    cta: { label: 'Book a call', href: '/contact' },
 };
+
+// "a, b or c"
+const orList = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items.join(''));
+
+// "6, 8 or 10 hours: £535, £685 or £835"
+export const retainerTierLine = `${orList(retainerTiers.map((tier) => String(tier.hours)))} hours: ${orList(retainerTiers.map((tier) => gbp(tier.price)))}`;
 
 export const plans = [staticPlan, carePlan, careSupportPlan, careGrowthPlan, retainerPlan];
 
@@ -121,16 +138,6 @@ export const addOns = [
         price: '£75/month',
         description: 'For sites on your own server: monthly operating system and control panel security updates, uptime and disk monitoring, and backup checks. You pay your hosting company directly',
     },
-    {
-        name: 'Extra WordPress site',
-        price: `${gbp(extraSite.wordpress)}/month`,
-        description: 'Each additional WordPress site for the same business',
-    },
-    {
-        name: 'Extra static site',
-        price: `${gbp(extraSite.static)}/month`,
-        description: 'Each additional static site for the same business, on the same plan',
-    },
 ];
 
 export const websiteBuilds = {
@@ -150,8 +157,17 @@ export const managedPlanFirstYear = managedPlan.setup + managedPlan.monthly * ma
 
 export const planComparisonColumns = ['', ...plans.map((plan) => plan.name)];
 
+export const planComparisonFeatured = plans.findIndex((plan) => plan.featured);
+
+export const planComparisonActions = plans.map((plan) => ({ ...plan.cta, primary: Boolean(plan.featured) }));
+
 export const planComparisonRows = [
-    { label: 'Price', cells: plans.map(planPrice) },
+    {
+        label: 'Price',
+        cells: plans.map(planPrice),
+        notes: plans.map((plan) => (plan === retainerPlan ? retainerTierLine : undefined)),
+        emphasis: true,
+    },
     { label: 'Best for', cells: plans.map((plan) => plan.for) },
     { label: 'Included hours', cells: plans.map((plan) => plan.hours) },
     { label: 'Changes, new pages and landing pages', cells: plans.map((plan) => plan.changes) },

@@ -2,6 +2,16 @@
 interface Row {
     label: string;
     cells: string[];
+    // Optional small print under a cell, by column.
+    notes?: (string | undefined)[];
+    // Bold, darker cells (e.g. prices).
+    emphasis?: boolean;
+}
+
+interface Action {
+    label: string;
+    href: string;
+    primary?: boolean;
 }
 
 interface Props {
@@ -9,13 +19,20 @@ interface Props {
     rows: Row[];
     caption?: string;
     stackBy?: 'column' | 'row';
+    // Index of a data column to highlight, with its badge.
+    featuredIndex?: number;
+    featuredLabel?: string;
+    // One button per data column, in a final row (stackBy 'column' only).
+    actions?: Action[];
 }
 
 // columns[0] heads the row labels; the rest head each data column.
 // On small screens the table becomes cards: one per column (e.g. one per plan)
 // or one per row (e.g. one per add-on).
-const { columns, rows, caption, stackBy = 'column' } = Astro.props;
+const { columns, rows, caption, stackBy = 'column', featuredIndex = -1, featuredLabel = 'Most popular', actions } = Astro.props;
 const [cornerLabel, ...headings] = columns;
+const isFeatured = (i: number) => i === featuredIndex;
+const btnClass = (action: Action) => `btn ${action.primary ? 'btn-primary' : 'btn-dark'} plan-btn`;
 ---
 
 <div class="plan-table-wrap">
@@ -24,33 +41,66 @@ const [cornerLabel, ...headings] = columns;
         <thead>
             <tr>
                 <th scope="col">{cornerLabel}</th>
-                {headings.map((heading) => <th scope="col">{heading}</th>)}
+                {headings.map((heading, i) => (
+                    <th scope="col" class:list={{ featured: isFeatured(i) }}>
+                        {heading}
+                        {isFeatured(i) && <span class="featured-badge">{featuredLabel}</span>}
+                    </th>
+                ))}
             </tr>
         </thead>
         <tbody>
             {rows.map((row) => (
-                <tr>
+                <tr class:list={{ emphasis: row.emphasis }}>
                     <th scope="row">{row.label}</th>
-                    {row.cells.map((cell) => <td>{cell}</td>)}
+                    {row.cells.map((cell, i) => (
+                        <td class:list={{ featured: isFeatured(i) }}>
+                            {cell}
+                            {row.notes?.[i] && <span class="cell-note">{row.notes[i]}</span>}
+                        </td>
+                    ))}
                 </tr>
             ))}
         </tbody>
+        {actions && (
+            <tfoot>
+                <tr>
+                    <td><span class="visually-hidden">Choose a plan</span></td>
+                    {actions.map((action, i) => (
+                        <td class:list={{ featured: isFeatured(i) }}>
+                            <a href={action.href} class={btnClass(action)} aria-label={`${action.label}: ${headings[i]}`}>{action.label}</a>
+                        </td>
+                    ))}
+                </tr>
+            </tfoot>
+        )}
     </table>
 </div>
 
 <div class="plan-cards">
     {stackBy === 'column'
         ? headings.map((heading, i) => (
-            <div class="plan-card">
-                <h3>{heading}</h3>
+            <div class:list={['plan-card', { featured: isFeatured(i) }]}>
+                <h3>
+                    {heading}
+                    {isFeatured(i) && <span class="featured-badge">{featuredLabel}</span>}
+                </h3>
                 <dl>
                     {rows.map((row) => (
                         <div>
                             <dt>{row.label}</dt>
-                            <dd>{row.cells[i]}</dd>
+                            <dd>
+                                {row.cells[i]}
+                                {row.notes?.[i] && <span class="cell-note">{row.notes[i]}</span>}
+                            </dd>
                         </div>
                     ))}
                 </dl>
+                {actions?.[i] && (
+                    <div class="plan-card-action">
+                        <a href={actions[i].href} class={btnClass(actions[i])} aria-label={`${actions[i].label}: ${heading}`}>{actions[i].label}</a>
+                    </div>
+                )}
             </div>
         ))
         : rows.map((row) => (
@@ -122,6 +172,60 @@ const [cornerLabel, ...headings] = columns;
         font-weight: 800;
     }
 
+    /* Emphasised row, e.g. prices. */
+    .emphasis td {
+        color: var(--black);
+        font-size: 1.06rem;
+        font-weight: 700;
+    }
+
+    .cell-note {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 400;
+    }
+
+    /* Featured column: coral edge and a light coral tint. */
+    td.featured {
+        background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+        box-shadow: inset 1px 0 0 var(--accent), inset -1px 0 0 var(--accent);
+    }
+
+    thead th.featured {
+        box-shadow: inset 0 3px 0 var(--accent);
+    }
+
+    .featured-badge {
+        display: block;
+        width: fit-content;
+        margin-top: 8px;
+        padding: 4px 10px;
+        color: var(--black);
+        background: var(--accent);
+        border-radius: 999px;
+        font-family: var(--font);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    tfoot td {
+        padding: 20px;
+        border-top: 1px solid var(--border);
+        border-bottom: 0;
+        vertical-align: middle;
+    }
+
+    .plan-btn {
+        width: 100%;
+        min-height: 42px;
+        padding-inline: 18px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
     .plan-cards {
         display: none;
         gap: 14px;
@@ -138,6 +242,18 @@ const [cornerLabel, ...headings] = columns;
         padding: 18px 22px;
         color: var(--white);
         background: var(--black);
+    }
+
+    .plan-card.featured {
+        border-color: var(--accent);
+    }
+
+    .plan-card.featured h3 {
+        box-shadow: inset 0 3px 0 var(--accent);
+    }
+
+    .plan-card-action {
+        padding: 4px 22px 22px;
     }
 
     .plan-card dl {

@@ -18,6 +18,7 @@ Notes before publishing:
 - Updated 20 Nov 2026: **"we" instead of "I"** in all Ellveren body copy, including the Terms ("Ellveren", "we", "us"). **"One point of contact" removed** (Why Ellveren bullet, positioning sentence, homepage hero line), so the business doesn't read as too small for larger projects.
 - Updated 3 Dec 2026: **plans comparison is now a side-by-side table**; included hours can be used for any work, including new pages and landing pages; larger work is quoted with the month's hours taken into account; the Managed Website Plan's 1 hour stays for minor edits only.
 - Updated 5 Dec 2026: **content consistency pass.** Websites first, with bespoke web apps as a capability (portals are examples of web apps, not a separate category); paid advertising is no longer a headline service (SEO stays as a plan add-on). Audience line: "UK businesses of any size, and clients further afield". The Care plan is optional with builds (hosting still requires a plan). Copywriting and stock imagery are quoted separately. All plans include a cookie policy. `/services` is a short hub page. Brand names removed except WordPress. Client names in `/work` and testimonials are an approved exception. Landing pages are published from £1,200 on `/websites`.
+- Updated 6 Dec 2026: **`/plans` redesign (from the Paraframe design review).** Comparison table has a "Most popular" Care + Support column and a button for each plan; Retainer tiers sit under its price. "How changes work" callout removed (the table and the hours section cover it). "Not on WordPress?" is now a card with a plan suggestion. Hours section leads with "£75 per included hour" and has six shorter cards. Third "Fixes included" bullet, the care photo and the extra-site rows in the add-ons table removed (extra sites stay in the "More than one website?" card and FAQ). New intro for "Not included".
 - Updated 5 Dec 2026: **homepage longevity claim softened.** "Some clients have been with us for over 10 years" became "Some of our clients have trusted us with their websites for years", pending a fuller team story on About.
 Pages:
 0. Brand lines and homepage hero
@@ -83,16 +84,14 @@ Every plan keeps your website secure, up to date, backed up and monitored, and i
  
 | | **Static** | **Care** | **Care + Support** | **Care + Growth** | **Retainer** |
 |---|---|---|---|---|---|
-| **Price** | £45/month | £85/month | £235/month | £385/month | from £535/month |
+| | | | **Most popular** | | |
+| **Price** | £45/month | £85/month | £235/month | £385/month | from £535/month<br>6, 8 or 10 hours: £535, £685 or £835 |
 | **Best for** | Static websites | WordPress websites | WordPress sites with regular changes | WordPress sites with ongoing improvements | Ongoing development and planned work |
 | **Included hours** | None | None | 2 hours | 4 hours | 6+ hours |
 | **Changes, new pages and landing pages** | Quoted at £80/hour | Quoted at £80/hour | Use your 2 hours, then £80/hour | Use your 4 hours, then £80/hour | Use your 6+ hours, then £80/hour |
 | **Small requests done within** | 3 working days | 3 working days | 2 working days | 2 working days | Next working day |
 | **Minimum term** | None | None | 3 months | 3 months | 3 months |
- 
-Retainer: 6 hours £535 · 8 hours £685 · 10 hours £835. Planned work scheduled monthly.
- 
-**Not on WordPress?** The same plans cover Statamic, Laravel and other platforms, with the care adapted to your site. Ask us and we'll confirm the price.
+| | [Choose] | [Choose] | [Choose] | [Choose] | [Book a call] |
 
 **More than one website?** One plan covers them all, with one monthly report and one Direct Debit. Your first site is on its normal plan, and each extra site for the same business is added on:
 - Each extra WordPress website: **+£65/month**
@@ -100,11 +99,13 @@ Retainer: 6 hours £535 · 8 hours £685 · 10 hours £835. Planned work schedul
 If you have both, the plan is based on a WordPress site. On plans with hours, the hours are shared across all your sites.
  
 Same price whether we host your site or it runs on your own server.
- 
-> **How changes work**
-> Care and Static cover care only. Changes, new pages and landing pages are quoted at £80/hour. On plans with hours, use your included time for whatever you need.
->
-> If a job is bigger than the month's hours, we'll quote before we start. The quote shows the total hours, what your plan covers, and any extra hours at £80/hour. You can use this month's hours and pay the difference, spread the work over more than one month and use each month's hours, or ask for a fixed quote that takes the included hours into account. Extra hours are only worked with your approval. Hours are for each calendar month and don't carry over.
+
+**Not on WordPress?**
+The same plans cover other platforms too, with the care adapted to your site. Tell us what your site runs on and we'll confirm the price.
+
+Not sure which plan fits? Most UK businesses that want small changes each month start on Care + Support, and you can move up or down with one month's notice.
+
+[Book a call]
  
 ### What every Care plan includes (WordPress)
  
@@ -117,7 +118,6 @@ These are the WordPress details. For Statamic, Laravel or another platform, we a
 **Fixes included**
 - If something on your site that was working stops working, and the cause is within our care (WordPress, the plugins and theme we manage, or the hosting), we fix it at no extra cost
 - That includes anything an update breaks
-- Changes, new content and new features aren't fixes. On plans with hours, they come out of your included time. On Care and Static, they're quoted at £80/hour.
 **Monitoring**
 - Uptime checked every 5 minutes
 - If your site goes down, we start on it within 4 working hours
@@ -151,15 +151,17 @@ Static sites are fast, secure and low maintenance because there's no WordPress o
 ### How included hours work
  
 Care + Support, Care + Growth and Retainer plans include hours each month. Use them for content edits, new pages, landing pages, small features, SEO tasks or advice: whatever is most useful.
- 
-- **Time is tracked in 15-minute steps.** Every request counts, including small edits.
-- **We'll let you know when you've used 80%** of the month's hours. You choose: pause, hold work until next month, or approve extra time at £80/hour.
-- **Hours are for each calendar month** and don't carry over. Near the end of a quiet month, we'll suggest useful ways to spend any time left.
-- **Your plan always includes the care.** Updates, security, backups, monitoring and fixing anything that stops working are covered every month, whether or not you use your hours.
-- **Your monthly report** shows the hours included, the hours used and what the work was.
-- **New pages, landing pages and larger features** can come out of your included hours. Bigger jobs are quoted before we start, with the included hours taken into account, or scheduled across more than one month.
-- **Change plan** up or down with one month's notice. If you regularly need more time, we'll suggest the plan that fits.
-Plans with hours cost £75 per included hour, compared with £80/hour for one-off work.
+
+**£75 per included hour**
+Plans with hours cost less than £80/hour one-off work, and the care is always included on top.
+[Compare plans with hours]
+
+- **Tracked in 15-minute steps.** Every request counts towards your hours, including small edits.
+- **A heads-up at 80%.** We tell you when you've used 80% of the month's hours. You choose: pause, hold work until next month, or approve extra time at £80/hour.
+- **Monthly hours.** Hours are for each calendar month and don't carry over. Near the end of a quiet month, we'll suggest useful ways to spend any time left.
+- **A monthly report.** Each month you see the hours included, the hours used and what the work was.
+- **Bigger jobs.** New pages, landing pages and larger features can come out of your included hours. Bigger jobs are quoted before we start, with the included hours taken into account, or scheduled across more than one month.
+- **Change plan any time.** Move up or down with one month's notice. If you regularly need more time, we'll suggest the plan that fits.
  
 ### ~~Free website health check~~
  
@@ -185,7 +187,7 @@ Then your Care plan runs as normal from the following month. Problems that were 
  
 ### Not included, or charged separately
 
-These are not included. Where we do the work, it's quoted separately at £80/hour (or a fixed price):
+Where we can help with these, we'll quote first, at £80/hour or a fixed price.
 - Content edits, new pages and new features on Care and Static plans, however small (on plans with hours, these come out of your included time; we'll happily explain how to make simple changes yourself)
 - Domain names, DNS and email hosting (mailboxes)
 - Third-party services, including fixing problems when a third-party service changes or stops working (for example booking tools, embeds, CRMs or external APIs)
@@ -202,8 +204,6 @@ These are not included. Where we do the work, it's quoted separately at £80/hou
 | **SEO & GEO audit** | £495 one-off | Technical crawl, keyword and backlink review, AI-search visibility check, and a prioritised fix list |
 | **SEO & GEO monthly** | from £250/month | 3 hours of ongoing SEO and AI-search work each month, plus tools and a monthly report. More time in 3-hour blocks. Added to a plan |
 | **Server care** | £75/month | For sites on your own server: monthly operating system and control panel security updates, uptime and disk monitoring, and backup checks. You pay your hosting company directly |
-| **Extra WordPress site** | £65/month | Each additional WordPress site for the same business |
-| **Extra static site** | £30/month | Each additional static site for the same business, on the same plan |
  
 Google Ads management is available for existing plan clients on request. Ask us for details.
  

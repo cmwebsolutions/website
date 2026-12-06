@@ -7,7 +7,6 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import FAQ from '../components/FAQ.astro';
 import PlanTable from '../components/PlanTable.astro';
-import Photo from '../components/Photo.astro';
 import CircleCheckBig from '@lucide/astro/icons/circle-check-big';
 import CircleMinus from '@lucide/astro/icons/circle-minus';
 import Globe from '@lucide/astro/icons/globe';
@@ -36,17 +35,16 @@ import {
     staticPlan,
     carePlan,
     careSupportPlan,
-    retainerTiers,
     planComparisonColumns,
     planComparisonRows,
+    planComparisonFeatured,
+    planComparisonActions,
     addOns,
     websiteBuilds,
 } from '../data/plans';
-import { photos } from '../data/images';
 
 const addOnRows = addOns.map((addOn) => ({ label: addOn.name, cells: [addOn.price, addOn.description] }));
 
-const retainerLine = retainerTiers.map((tier) => `${tier.hours} hours ${gbp(tier.price)}`).join(' · ');
 
 const careIncludes = [
     {
@@ -62,7 +60,6 @@ const careIncludes = [
         items: [
             'If something on your site that was working stops working, and the cause is within our care (WordPress, the plugins and theme we manage, or the hosting), we fix it at no extra cost',
             'That includes anything an update breaks',
-            `Changes, new content and new features aren't fixes. On plans with hours, they come out of your included time. On Care and Static, they're quoted at ${gbp(rates.hourly)}/hour.`,
         ],
     },
     {
@@ -116,15 +113,13 @@ const staticIncludes = [
     { icon: CircleQuestionMark, text: 'Quick how-to help by email' },
 ];
 
-// The bold lead of each point is the card title; the rest of the sentence is the body.
 const hoursPoints = [
-    { icon: Timer, title: 'Time is tracked in 15-minute steps.', body: 'Every request counts, including small edits.' },
-    { icon: Bell, title: "We'll let you know when you've used 80%", body: `of the month's hours. You choose: pause, hold work until next month, or approve extra time at ${gbp(rates.hourly)}/hour.` },
-    { icon: CalendarDays, title: 'Hours are for each calendar month', body: "and don't carry over. Near the end of a quiet month, we'll suggest useful ways to spend any time left." },
-    { icon: ShieldCheck, title: 'Your plan always includes the care.', body: 'Updates, security, backups, monitoring and fixing anything that stops working are covered every month, whether or not you use your hours.' },
-    { icon: FileText, title: 'Your monthly report', body: 'shows the hours included, the hours used and what the work was.' },
-    { icon: Hammer, title: 'New pages, landing pages and larger features', body: 'can come out of your included hours. Bigger jobs are quoted before we start, with the included hours taken into account, or scheduled across more than one month.' },
-    { icon: ArrowUpDown, title: 'Change plan', body: "up or down with one month's notice. If you regularly need more time, we'll suggest the plan that fits." },
+    { icon: Timer, title: 'Tracked in 15-minute steps', body: 'Every request counts towards your hours, including small edits.' },
+    { icon: Bell, title: 'A heads-up at 80%', body: `We tell you when you've used 80% of the month's hours. You choose: pause, hold work until next month, or approve extra time at ${gbp(rates.hourly)}/hour.` },
+    { icon: CalendarDays, title: 'Monthly hours', body: "Hours are for each calendar month and don't carry over. Near the end of a quiet month, we'll suggest useful ways to spend any time left." },
+    { icon: FileText, title: 'A monthly report', body: 'Each month you see the hours included, the hours used and what the work was.' },
+    { icon: Hammer, title: 'Bigger jobs', body: 'New pages, landing pages and larger features can come out of your included hours. Bigger jobs are quoted before we start, with the included hours taken into account, or scheduled across more than one month.' },
+    { icon: ArrowUpDown, title: 'Change plan any time', body: "Move up or down with one month's notice. If you regularly need more time, we'll suggest the plan that fits." },
 ];
 
 const notIncluded = [
@@ -248,9 +243,9 @@ const faqs = [
                     caption="Plan comparison"
                     columns={planComparisonColumns}
                     rows={planComparisonRows}
+                    featuredIndex={planComparisonFeatured}
+                    actions={planComparisonActions}
                 />
-                <p class="table-note">Retainer: {retainerLine}. Planned work scheduled monthly.</p>
-                <p class="table-note"><strong>Not on WordPress?</strong> The same plans cover other platforms too, with the care adapted to your site. Ask us and we'll confirm the price.</p>
 
                 <div class="plans-detail-grid">
                     <div class="card">
@@ -264,10 +259,11 @@ const faqs = [
                         <p>Same price whether we host a WordPress site or it runs on your own server. Static sites are hosted on the global network as part of the plan.</p>
                     </div>
 
-                    <div class="card plans-callout">
-                        <h3>How changes work</h3>
-                        <p>Care and Static cover care only. Changes, new pages and landing pages are quoted at {gbp(rates.hourly)}/hour. On plans with hours, use your included time for whatever you need.</p>
-                        <p>If a job is bigger than the month's hours, we'll quote before we start. The quote shows the total hours, what your plan covers, and any extra hours at {gbp(rates.hourly)}/hour. You can use this month's hours and pay the difference, spread the work over more than one month and use each month's hours, or ask for a fixed quote that takes the included hours into account. Extra hours are only worked with your approval. Hours are for each calendar month and don't carry over.</p>
+                    <div class="card">
+                        <h3>Not on WordPress?</h3>
+                        <p>The same plans cover other platforms too, with the care adapted to your site. Tell us what your site runs on and we'll confirm the price.</p>
+                        <p>Not sure which plan fits? Most UK businesses that want small changes each month start on Care + Support, and you can move up or down with one month's notice.</p>
+                        <a href="/contact" class="btn btn-dark card-btn">Book a call</a>
                     </div>
                 </div>
             </div>
@@ -278,9 +274,6 @@ const faqs = [
                 <div class="section-head">
                     <h2>What every Care plan includes (WordPress)</h2>
                     <p>These are the WordPress details. For another platform, we adapt the same care to your site.</p>
-                </div>
-                <div class="care-photo">
-                    <Photo photo={photos.plansCare} aspect="21 / 9" sizes="(max-width: 1200px) 100vw, 1160px" />
                 </div>
                 <div class="includes-grid">
                     {careIncludes.map((group) => (
@@ -303,14 +296,16 @@ const faqs = [
                     <h2>What every Static plan includes</h2>
                     <p>Static sites are fast, secure and low maintenance because there's no WordPress or database to keep patched.</p>
                 </div>
-                <ul class="static-grid">
-                    {staticIncludes.map((item) => (
-                        <li class="static-tile">
-                            <span class="tile-icon"><item.icon size={20} /></span>
-                            <span>{item.text}</span>
-                        </li>
-                    ))}
-                </ul>
+                <div class="card static-card">
+                    <ul class="static-list">
+                        {staticIncludes.map((item) => (
+                            <li>
+                                <span class="tile-icon"><item.icon size={17} /></span>
+                                <span>{item.text}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -320,6 +315,13 @@ const faqs = [
                     <h2>How included hours work</h2>
                     <p>Care + Support, Care + Growth and Retainer plans include hours each month. Use them for content edits, new pages, landing pages, small features, SEO tasks or advice: whatever is most useful.</p>
                 </div>
+                <div class="hours-banner">
+                    <div>
+                        <p class="hours-banner-price">{gbp(rates.perIncludedHour)} per included hour</p>
+                        <p>Plans with hours cost less than {gbp(rates.hourly)}/hour one-off work, and the care is always included on top.</p>
+                    </div>
+                    <a href="#plan-comparison" class="btn btn-primary">Compare plans with hours</a>
+                </div>
                 <ul class="hours-grid">
                     {hoursPoints.map((point) => (
                         <li class="hours-card">
@@ -328,9 +330,6 @@ const faqs = [
                             <p>{point.body}</p>
                         </li>
                     ))}
-                    <li class="hours-card hours-price">
-                        <p>Plans with hours cost <strong>{gbp(rates.perIncludedHour)} per included hour,</strong> compared with {gbp(rates.hourly)}/hour for one-off work.</p>
-                    </li>
                 </ul>
             </div>
         </section>
@@ -351,17 +350,19 @@ const faqs = [
                     </div>
                     */}
 
-                    <div class="card" id="takeover">
-                        <h3>Moving your site to us</h3>
-                        <p>If your website was built or hosted by someone else, we'll take it over properly before your plan starts.</p>
-                        <p class="card-subhead"><strong>Site takeover: {gbp(oneOffs.takeover)}, fixed, one-off</strong></p>
+                    <div class="card takeover-card" id="takeover">
+                        <div>
+                            <h3>Moving your site to us</h3>
+                            <p>If your website was built or hosted by someone else, we'll take it over properly before your plan starts.</p>
+                            <p class="card-subhead"><strong>Site takeover: {gbp(oneOffs.takeover)}, fixed, one-off</strong></p>
+                            <p>Then your Care plan runs as normal from the following month. Problems that were already there before the takeover are quoted separately.</p>
+                        </div>
                         <ul class="check-list">
                             <li><span class="check"><CircleCheckBig size={20} /></span><span>Move your site to our managed UK hosting (if we're hosting it)</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span>Review and tidy up plugins, and replace licences with the plan's premium tools where they fit</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span>Set up daily off-site backups, uptime monitoring and update routines</span></li>
                             <li><span class="check"><CircleCheckBig size={20} /></span><span>Check everything works before and after the move</span></li>
                         </ul>
-                        <p>Then your Care plan runs as normal from the following month. Problems that were already there before the takeover are quoted separately.</p>
                     </div>
                 </div>
             </div>
@@ -369,19 +370,16 @@ const faqs = [
 
         <section class="section section-soft" id="not-included">
             <div class="container">
-                <div class="excluded-panel">
-                    <HeroGrid />
-                    <div class="excluded-content">
-                        <div class="section-head">
-                            <h2>Not included, or charged separately</h2>
-                            <p>These are not included. Where we do the work, it's quoted separately at {gbp(rates.hourly)}/hour (or a fixed price):</p>
-                        </div>
-                        <ul class="check-list two-col-list">
-                            {notIncluded.map((item) => (
-                                <li><span class="check"><CircleMinus size={20} /></span><span>{item}</span></li>
-                            ))}
-                        </ul>
+                <div class="card excluded-card">
+                    <div class="section-head">
+                        <h2>Not included, or charged separately</h2>
+                        <p>Where we can help with these, we'll quote first, at {gbp(rates.hourly)}/hour or a fixed price.</p>
                     </div>
+                    <ul class="check-list two-col-list">
+                        {notIncluded.map((item) => (
+                            <li><span class="check"><CircleMinus size={20} /></span><span>{item}</span></li>
+                        ))}
+                    </ul>
                 </div>
             </div>
         </section>
@@ -523,8 +521,6 @@ const faqs = [
 
     .plans-detail-grid--single {
         grid-template-columns: minmax(0, 1fr);
-        max-width: 760px;
-        margin-inline: auto;
     }
 
     #health-check .plans-detail-grid,
@@ -537,26 +533,24 @@ const faqs = [
         margin-top: 14px;
     }
 
-    .plans-callout {
-        border-color: var(--accent);
-    }
-
     .card-subhead {
         color: var(--black);
     }
 
     .card-btn {
-        margin-top: 28px;
+        margin-top: 22px;
+    }
+
+    /* Takeover and exclusions follow straight on from the section above. */
+    #health-check,
+    #not-included {
+        padding-top: 0;
     }
 
     .card-link a,
     .check-list a {
         color: var(--primary);
         text-decoration: underline;
-    }
-
-    .care-photo {
-        margin-bottom: 28px;
     }
 
     .includes-grid {
@@ -573,34 +567,40 @@ const faqs = [
         white-space: nowrap;
     }
 
-    /* Static plan: icon tiles. */
-    .static-grid,
-    .hours-grid {
+    /* Static plan: one card, two columns of icon rows. */
+    .static-card {
+        padding: 8px 26px;
+    }
+
+    .static-list {
         display: grid;
-        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 40px;
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
-    .static-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .static-tile,
-    .hours-card {
-        padding: 22px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-    }
-
-    .static-tile {
+    .static-list li {
         display: flex;
-        flex-direction: column;
-        gap: 16px;
+        align-items: center;
+        gap: 14px;
+        padding-block: 16px;
         color: var(--muted-strong);
-        font-size: 0.92rem;
+        font-size: 0.94rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .static-list li:nth-last-child(-n + 2) {
+        border-bottom: 0;
+    }
+
+    .static-list .tile-icon {
+        flex: 0 0 auto;
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        box-shadow: none;
     }
 
     .tile-icon {
@@ -618,9 +618,50 @@ const faqs = [
         display: block;
     }
 
-    /* How included hours work: titled cards, with the price as the last card. */
+    /* How included hours work: the price leads, then titled cards. */
+    .hours-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 14px;
+        padding: 30px 34px;
+        background: var(--black);
+        border-radius: var(--radius-md);
+    }
+
+    .hours-banner p {
+        margin-top: 6px;
+        color: var(--dark-muted);
+    }
+
+    .hours-banner .hours-banner-price {
+        margin-top: 0;
+        color: var(--white);
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .hours-banner .btn {
+        flex: 0 0 auto;
+    }
+
     .hours-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .hours-card {
+        padding: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
     }
 
     .hours-card h3 {
@@ -633,53 +674,35 @@ const faqs = [
         font-size: 0.92rem;
     }
 
-    .hours-price {
-        display: flex;
-        align-items: center;
-        background: var(--black);
-        border-color: var(--black);
+    /* Takeover: text on the left, the steps on the right. */
+    .takeover-card {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 56px;
+        padding: 34px 36px;
     }
 
-    .hours-card.hours-price p {
+    .takeover-card .check-list {
         margin-top: 0;
-        color: var(--dark-muted);
     }
 
-    .hours-price strong {
-        display: block;
-        margin-block: 6px;
-        color: var(--white);
-        font-family: var(--font-heading);
-        font-size: 1.55rem;
-        font-weight: 800;
-        line-height: 1.1;
+    /* Not included: a plain card. */
+    .excluded-card {
+        padding: 40px 44px;
     }
 
-    /* Not included: a dark panel with the brand grid behind it. */
-    .excluded-panel {
-        position: relative;
-        overflow: hidden;
-        padding: clamp(32px, 5vw, 58px);
-        background: var(--black);
-        border-radius: var(--radius-xl);
+    /* Keep the section intro size inside the card. */
+    .excluded-card .section-head p {
+        margin-top: 0;
+        font-size: 1.04rem;
     }
 
-    .excluded-content {
-        position: relative;
-        z-index: 1;
+    .excluded-card .check {
+        color: var(--muted);
     }
 
-    .excluded-panel h2 {
-        color: var(--white);
-    }
-
-    .excluded-panel .section-head p,
-    .excluded-panel .check-list li {
-        color: var(--dark-muted);
-    }
-
-    .excluded-panel .check {
-        color: var(--accent);
+    .excluded-card .two-col-list {
+        row-gap: 16px;
     }
 
     .two-col-list {
@@ -707,30 +730,39 @@ const faqs = [
         margin-top: 32px;
     }
 
-    @media (max-width: 640px) {
-        .care-photo {
-            --photo-aspect: 16 / 9;
-        }
-    }
-
     @media (max-width: 980px) {
-        .static-grid,
         .hours-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .plans-detail-grid,
         .includes-grid,
-        .two-col-list {
+        .two-col-list,
+        .static-list,
+        .takeover-card {
             grid-template-columns: 1fr;
+        }
+
+        .static-list li:nth-last-child(2) {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hours-banner {
+            flex-direction: column;
+            align-items: flex-start;
         }
     }
 
     /* After the 980px block so it wins on phones. */
     @media (max-width: 640px) {
-        .static-grid,
         .hours-grid {
             grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hours-banner,
+        .takeover-card,
+        .excluded-card {
+            padding: 26px;
         }
     }
 </style>
