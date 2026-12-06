@@ -1,0 +1,96 @@
+---
+// What every Static plan includes: one card, two columns of icon rows.
+import TileIcon from './TileIcon.astro';
+import Globe from '@lucide/astro/icons/globe';
+import Activity from '@lucide/astro/icons/activity';
+import Mail from '@lucide/astro/icons/mail';
+import Cookie from '@lucide/astro/icons/cookie';
+import History from '@lucide/astro/icons/rotate-ccw-clock';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Wrench from '@lucide/astro/icons/wrench';
+import FileChartColumn from '@lucide/astro/icons/file-chart-column';
+import PencilLine from '@lucide/astro/icons/pencil-line';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
+
+interface Props {
+    // Set when related cards follow straight on underneath.
+    tightBottom?: boolean;
+}
+
+const { tightBottom = false } = Astro.props;
+
+const items = [
+    { icon: Globe, text: 'Hosting on a global network, with SSL' },
+    { icon: Activity, text: 'Uptime monitoring, with a response within 4 working hours if your site goes down' },
+    { icon: Mail, text: 'Contact forms with spam protection and reliable email delivery' },
+    { icon: Cookie, text: 'A cookie consent banner (where your site needs one), privacy policy, cookie policy and terms set up and kept up to date' },
+    { icon: History, text: 'Full version history: every version of your site is stored and can be restored' },
+    { icon: ShieldCheck, text: 'Quarterly security and dependency check, with a rebuild if needed' },
+    { icon: Wrench, text: 'If hosting or an update breaks something, we fix it free of charge' },
+    { icon: FileChartColumn, text: 'Quarterly summary report' },
+    { icon: PencilLine, text: "Edit your own pages and blog through a simple page editor, where it's set up for your site (edits you make yourself are free)" },
+    { icon: CircleQuestionMark, text: 'Quick how-to help by email' },
+];
+---
+
+<section class:list={['section', { 'static-tight': tightBottom }]} id="static">
+    <div class="container">
+        <div class="section-head">
+            <h2>What every Static plan includes</h2>
+            <p>Static sites are fast, secure and low maintenance because there's no WordPress or database to keep patched.</p>
+        </div>
+        <div class="card static-card">
+            <ul class="static-list">
+                {items.map((item) => (
+                    <li>
+                        <TileIcon icon={item.icon} size="sm" />
+                        <span>{item.text}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<style>
+    .static-tight {
+        padding-bottom: 14px;
+    }
+
+    .static-card {
+        padding: 8px 26px;
+    }
+
+    .static-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 40px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .static-list li {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-block: 16px;
+        color: var(--muted-strong);
+        font-size: 0.94rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .static-list li:nth-last-child(-n + 2) {
+        border-bottom: 0;
+    }
+
+    @media (max-width: 980px) {
+        .static-list {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .static-list li:nth-last-child(2) {
+            border-bottom: 1px solid var(--border);
+        }
+    }
+</style>

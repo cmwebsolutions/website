@@ -1,0 +1,74 @@
+---
+// "Moving your site to us": the fixed-price site takeover, text on the left and the steps on the right.
+import CheckItem from './CheckItem.astro';
+import { gbp, oneOffs } from '../../data/plans';
+
+interface Props {
+    // How the page refers to the client's plan: "plan" (Care) or "retainer".
+    planNoun: 'plan' | 'retainer';
+}
+
+const { planNoun } = Astro.props;
+const runsAsNormal = planNoun === 'plan' ? 'your Care plan runs' : 'your retainer runs';
+---
+
+<section class="section takeover-section" id="health-check">
+    <div class="container">
+        <div class="card takeover-card" id="takeover">
+            <div>
+                <h3>Moving your site to us</h3>
+                <p>If your website was built or hosted by someone else, we'll take it over properly before your {planNoun} starts.</p>
+                <p class="card-subhead"><strong>Site takeover: {gbp(oneOffs.takeover)}, fixed, one-off</strong></p>
+                <p>Then {runsAsNormal} as normal from the following month. Problems that were already there before the takeover are quoted separately.</p>
+            </div>
+            <ul class="check-list">
+                <CheckItem>Move your site to our managed UK hosting (if we're hosting it)</CheckItem>
+                <CheckItem>Review and tidy up plugins, and replace licences with the plan's premium tools where they fit</CheckItem>
+                <CheckItem>Set up daily off-site backups, uptime monitoring and update routines</CheckItem>
+                <CheckItem>Check everything works before and after the move</CheckItem>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Follows straight on from the section above. */
+    .takeover-section {
+        padding-top: 0;
+    }
+
+    .takeover-card {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 56px;
+        padding: 34px 36px;
+    }
+
+    .takeover-card p + p {
+        margin-top: 14px;
+    }
+
+    .card-subhead {
+        color: var(--black);
+    }
+
+    .takeover-card .check-list {
+        margin-top: 0;
+    }
+
+    @media (max-width: 980px) {
+        .takeover-card {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .takeover-card .check-list {
+            margin-top: 24px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .takeover-card {
+            padding: 26px;
+        }
+    }
+</style>

@@ -1,0 +1,29 @@
+---
+// "More than one website?": the extra-site prices, with each page's own wording around them.
+import CheckItem from './CheckItem.astro';
+import { gbp, extraSite } from '../../data/plans';
+
+interface Props {
+    intro: string;
+    // Paragraphs after the prices.
+    notes: string[];
+}
+
+const { intro, notes } = Astro.props;
+---
+
+<div class="card">
+    <h3>More than one website?</h3>
+    <p>{intro}</p>
+    <ul class="check-list">
+        <CheckItem>Each extra WordPress website: <strong class="nowrap">+{gbp(extraSite.wordpress)}/month</strong></CheckItem>
+        <CheckItem>Each extra static website: <strong class="nowrap">+{gbp(extraSite.static)}/month</strong></CheckItem>
+    </ul>
+    {notes.map((note) => <p>{note}</p>)}
+</div>
+
+<style>
+    .nowrap {
+        white-space: nowrap;
+    }
+</style>

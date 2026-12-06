@@ -1,0 +1,33 @@
+---
+// One line of a .check-list: a tick for what's included, a minus for what isn't.
+import CircleCheckBig from '@lucide/astro/icons/circle-check-big';
+import CircleMinus from '@lucide/astro/icons/circle-minus';
+
+interface Props {
+    icon?: 'check' | 'minus';
+}
+
+const { icon = 'check' } = Astro.props;
+---
+
+<li>
+    <span class:list={['check', { 'check-muted': icon === 'minus' }]}>
+        {icon === 'minus' ? <CircleMinus size={20} /> : <CircleCheckBig size={20} />}
+    </span>
+    <span class="check-text"><slot /></span>
+</li>
+
+<style>
+    .check-muted {
+        color: var(--muted);
+    }
+
+    .check-text :global(strong) {
+        color: var(--black);
+    }
+
+    .check-text :global(a) {
+        color: var(--primary);
+        text-decoration: underline;
+    }
+</style>

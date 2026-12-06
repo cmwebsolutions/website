@@ -1,0 +1,260 @@
+---
+import GradientText from '../../components/GradientText.astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FAQ from '../../components/FAQ.astro';
+import PlanTable from '../../components/PlanTable.astro';
+import PlansHero from '../../components/plans/PlansHero.astro';
+import CardGrid from '../../components/plans/CardGrid.astro';
+import MultiSiteCard from '../../components/plans/MultiSiteCard.astro';
+import PlanLinkCard from '../../components/plans/PlanLinkCard.astro';
+import CareIncludes from '../../components/plans/CareIncludes.astro';
+import HoursSection from '../../components/plans/HoursSection.astro';
+import TakeoverSection from '../../components/plans/TakeoverSection.astro';
+import NotIncludedSection from '../../components/plans/NotIncludedSection.astro';
+import AddOnsSection from '../../components/plans/AddOnsSection.astro';
+import LeavingSection from '../../components/plans/LeavingSection.astro';
+import PlansCta from '../../components/plans/PlansCta.astro';
+import CheckItem from '../../components/plans/CheckItem.astro';
+import Timer from '@lucide/astro/icons/timer';
+import Bell from '@lucide/astro/icons/bell';
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import FileText from '@lucide/astro/icons/file-text';
+import Hammer from '@lucide/astro/icons/hammer';
+import ArrowUpDown from '@lucide/astro/icons/arrow-up-down';
+import {
+    gbp,
+    rates,
+    oneOffs,
+    extraSite,
+    carePlan,
+    careGrowthPlan,
+    retainerTiers,
+    retainerPlan,
+    retainerComparison,
+    planPages,
+    websiteBuilds,
+} from '../../data/plans';
+
+const hours = retainerTiers.map((tier) => tier.hours);
+const sizesList = `${hours.slice(0, -1).join(', ')} and ${hours.at(-1)}`;
+const featuredTier = retainerTiers.find((tier) => tier.featured) ?? retainerTiers[0];
+// "3 months" → "3-month", as in "the 3-month minimum term".
+const minimumTermAdjective = retainerPlan.minimumTerm.replace(/ months?$/, '-month');
+
+const hoursPoints = [
+    { icon: CalendarDays, title: 'A monthly planning call', body: "At the start of each month we agree what's planned and how many hours it should take, so you know what's coming." },
+    { icon: Timer, title: 'Small requests, next working day', body: 'Quick edits fit around the planned work and are done the next working day. Time is tracked in 15-minute steps.' },
+    { icon: Bell, title: 'A heads-up at 80%', body: `We tell you when you've used 80% of the month's hours. You choose: pause, hold work until next month, or approve extra time at ${gbp(rates.hourly)}/hour.` },
+    { icon: FileText, title: 'A monthly report', body: 'Each month you see the hours included, the hours used and what the work was.' },
+    { icon: Hammer, title: 'Bigger work, spread across months', body: "A redesign or new feature is scoped up front, then scheduled across as many months as it needs, alongside the day-to-day. Anything over your hours is agreed with you first." },
+    { icon: ArrowUpDown, title: 'Change size as you go', body: `After the first ${retainerPlan.minimumTerm}, move between ${sizesList} hours with one month's notice. Hours are monthly and don't carry over.` },
+];
+
+const notIncluded = [
+    'Domain names, DNS and email hosting (mailboxes)',
+    'Third-party services, including fixing problems when a third-party service changes or stops working (for example booking tools, embeds, CRMs or external APIs)',
+    "Plugins or tools you've added yourself",
+    'Your server, if your site runs on your own hosting (unless you add Server care)',
+    "Fixing problems caused on your side, such as plugins you've installed, changes you've made, leaked passwords or access you've given to others",
+    'Problems that were already there when we took over your site',
+    'Premium plugin licences after you leave a plan',
+];
+
+const faqs = [
+    {
+        question: 'What counts as a fix, and what counts as a change?',
+        answer: "A fix is when something that was working has stopped working, and the cause is within our care: an update, a plugin or theme we manage, or the hosting. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. Changes come out of your retainer hours. Problems caused by a third-party service, by changes made on your side, or that were there before we took over the site are quoted separately. If fixes ever start taking more than about 30 minutes a month, we'll talk to you about why.",
+    },
+    {
+        question: 'Can I ask how to do things on my site?',
+        answer: 'Yes. Send us your "how do I…" questions and we\'ll reply with clear written steps, or simply make the change for you from your hours. If you\'d like to learn more, a training session can come out of your hours too.',
+    },
+    {
+        question: 'My site was built by someone else. Can you look after it?',
+        answer: `Yes. Taking it over is a one-off ${gbp(oneOffs.takeover)}, then your retainer runs as normal.`,
+    },
+    {
+        question: 'Do I pay more if I host my own site?',
+        answer: "No. Retainers cost the same either way, because most of the cost is the time spent looking after your site. If your site is on your own server, the server itself is your hosting company's responsibility, unless you add Server care.",
+    },
+    {
+        question: "Do you look after sites that aren't on WordPress?",
+        answer: "Yes. Sites built on other platforms can have a retainer too, with the care adapted to the platform (for example, package updates and licences instead of WordPress plugins). We'll confirm the price after a quick look at the site.",
+    },
+    {
+        question: 'Do you host email?',
+        answer: "No. Domains and email mailboxes stay with the providers you choose. We're happy to point your website's DNS records in the right place, and your website's own emails (such as form notifications) are delivered reliably, through our email delivery service or your own provider.",
+    },
+    {
+        question: 'What counts as a "small request"?',
+        answer: 'Anything that takes under about an hour: a text or image change, a new team member, a form tweak. On a retainer these are done the next working day. Bigger work goes into the monthly plan.',
+    },
+    {
+        question: 'What happens if I go over my hours?',
+        answer: `Nothing happens without your say-so. You'll get a heads-up at 80%. If a job needs more than the month's hours, we'll quote before we start, and extra hours are only worked with your approval at ${gbp(rates.hourly)}/hour. You can also spread the work over more than one month and use each month's hours.`,
+    },
+    {
+        question: 'Do unused hours carry over?',
+        answer: "No. Hours are for each calendar month. Because we plan the month with you, there's rarely time left over, and near the end of a quiet month we'll suggest useful ways to spend it. If your needs change, you can move to a different size with one month's notice.",
+    },
+    {
+        question: 'I have more than one website. Do I need a retainer for each?',
+        answer: `No. One retainer covers all your sites, and each extra site is added on: +${gbp(extraSite.wordpress)}/month for WordPress, +${gbp(extraSite.static)}/month for static. You get one monthly report and one Direct Debit, and your hours are shared across your sites. For example, an ${featuredTier.hours}-hour retainer with one extra WordPress site: ${gbp(featuredTier.price)} + ${gbp(extraSite.wordpress)} = ${gbp(featuredTier.price + extraSite.wordpress)}/month.`,
+    },
+    {
+        question: 'Can I change my retainer size?',
+        answer: `Yes. After the ${minimumTermAdjective} minimum term, move between ${sizesList} hours, or to a Care plan, with one month's notice.`,
+    },
+    {
+        question: 'Do you charge VAT?',
+        answer: "No. Ellveren isn't VAT registered, so the prices shown are what you pay.",
+    },
+];
+---
+
+<Layout
+    title="Website Retainer | Ellveren"
+    description={`Website retainers from ${gbp(retainerTiers[0].price)}/month: ${sizesList} hours of development each month, planned with you, with all the WordPress care included.`}
+    openGraph={{
+        basic: {
+            title: "Website Retainer | Ellveren",
+            type: "website",
+            image: "/og-image.png",
+        },
+        optional: {
+            siteName: "Ellveren",
+            locale: "en_GB",
+        },
+    }}
+    twitter={{
+        card: "summary_large_image",
+        site: "@ellveren",
+    }}
+>
+    <Header />
+    <main>
+        <PlansHero
+            breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Plans', href: '/plans' }, { label: 'Retainer' }]}
+            lead="A retainer gives you a set number of hours each month from the people who look after your site, with all the WordPress care included. We plan the work with you every month, so small requests get done quickly and bigger projects keep moving."
+            cta={{ label: 'Compare retainer sizes', href: '#plan-comparison' }}
+        >
+            Ongoing development, <GradientText>planned monthly</GradientText>
+        </PlansHero>
+
+        <section class="section" id="plan-comparison">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Choose your retainer size</h2>
+                    <p>Every size includes the same WordPress care and the same way of working. The only difference is how many hours you get each month.</p>
+                </div>
+
+                <PlanTable caption="Retainer sizes" featuredLabel="Usual starting point" {...retainerComparison} />
+
+                <CardGrid spaced>
+                    <MultiSiteCard
+                        intro="One retainer covers them all, with one monthly report and one Direct Debit. Each extra site for the same business is added on:"
+                        notes={[
+                            'Your monthly hours are shared across all your sites, and we plan them together.',
+                            'Same price whether we host a WordPress site or it runs on your own server. Static sites are hosted on the global network as part of the plan.',
+                        ]}
+                    />
+                    <div class="card">
+                        <h3>Not sure which size fits?</h3>
+                        <p>Most UK businesses start on {featuredTier.hours} hours: enough for the regular changes plus one piece of planned work each month. After the {minimumTermAdjective} minimum term, you can move up or down with one month's notice.</p>
+                        <p>Not on WordPress? Retainers cover other platforms too, with the care adapted to your site. Tell us what it runs on and we'll confirm the price.</p>
+                        <a href="/contact" class="btn btn-dark card-btn">Book a call</a>
+                    </div>
+                </CardGrid>
+
+                <div class="fewer-hours">
+                    <PlanLinkCard
+                        title="Need fewer hours each month?"
+                        text={`Our Care plans include the same WordPress care, from ${gbp(carePlan.price)}/month, with up to ${careGrowthPlan.hours} of changes.`}
+                        cta={{ label: 'See the Care plans', href: planPages.care.href }}
+                    />
+                </div>
+            </div>
+        </section>
+
+        <CareIncludes
+            heading="WordPress care, included in every retainer"
+            intro="Your hours go on making the site better. Keeping it secure, backed up and working is covered separately, so it never eats into them. For another platform, we adapt the same care to your site."
+        />
+
+        <HoursSection
+            heading="How retainer hours work"
+            intro="Each month we agree what's planned with you, then fit small requests around it. Use your hours for content edits, new pages, features, SEO tasks or advice: whatever is most useful that month."
+            bannerText={`Every retainer is the care at ${gbp(carePlan.price)}/month plus your hours at ${gbp(rates.perIncludedHour)} each, less than ${gbp(rates.hourly)}/hour one-off work.`}
+            cta={{ label: 'Compare retainer sizes', href: '#plan-comparison' }}
+            points={hoursPoints}
+        />
+
+        <TakeoverSection planNoun="retainer" />
+
+        <NotIncludedSection
+            intro="Where we can help with these, we'll agree it with you first: from your retainer hours, or as extra time."
+            items={notIncluded}
+        />
+
+        <AddOnsSection
+            descriptions={{
+                'SEO & GEO monthly': '3 hours of ongoing SEO and AI-search work each month, plus tools and a monthly report. More time in 3-hour blocks. Added to your retainer',
+            }}
+        />
+
+        <section class="section section-soft" id="other-work">
+            <div class="container">
+                <CardGrid>
+                    <div class="card">
+                        <h3>Other work</h3>
+                        <ul class="check-list">
+                            <CheckItem><strong>New websites:</strong> fixed price, from {gbp(websiteBuilds.businessFrom)}. See <a href="/websites">Websites</a>.</CheckItem>
+                            <CheckItem><strong>Hourly work:</strong> {gbp(rates.hourly)}/hour, tracked in 15-minute steps, 30-minute minimum per request. Batching small requests together keeps costs down.</CheckItem>
+                            <CheckItem><strong>Training:</strong> one-to-one help getting comfortable with your site, at {gbp(rates.hourly)}/hour.</CheckItem>
+                            <CheckItem><strong>Day rate:</strong> {gbp(rates.day)} (7.5 hours), half day {gbp(rates.halfDay)}, booked and paid in advance.</CheckItem>
+                            <CheckItem><strong>Larger defined projects</strong> (new websites, rebuilds, large features): fixed price, agreed before work starts, with any included hours taken into account.</CheckItem>
+                            <CheckItem><strong>Rush or out-of-hours work you request:</strong> {gbp(rates.rush)}/hour. Never charged when the problem was caused by our hosting, updates or mistakes.</CheckItem>
+                        </ul>
+                    </div>
+
+                    <div class="card" id="payment">
+                        <h3>Payment and terms</h3>
+                        <ul class="check-list">
+                            <CheckItem><strong>Your retainer is paid by Direct Debit</strong>, collected in advance on the 1st of each month.</CheckItem>
+                            <CheckItem><strong>Extra time and one-off work</strong> are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.</CheckItem>
+                            <CheckItem><strong>Minimum term:</strong> {retainerPlan.minimumTerm}. After that, your retainer runs monthly and you can cancel with one calendar month's notice. Add-ons follow the same terms.</CheckItem>
+                            <CheckItem><strong>Missed payments:</strong> payments are retried automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.</CheckItem>
+                            <CheckItem><strong>Prices are reviewed every April</strong>, with notice in March.</CheckItem>
+                            <CheckItem><strong>No VAT:</strong> Ellveren isn't VAT registered, so the prices shown are what you pay.</CheckItem>
+                        </ul>
+                        <p class="card-link">Full terms: <a href="/terms">Terms of service</a></p>
+                    </div>
+                </CardGrid>
+            </div>
+        </section>
+
+        <LeavingSection intro="You're never locked in after your minimum term.">
+            <CheckItem>You get a full backup of your site and instructions for pointing your domain at your new host, free of charge.</CheckItem>
+            <CheckItem>Prefer us to move it for you? An assisted move to your new host is <strong>{gbp(oneOffs.assistedMove)} per site</strong>, fixed.</CheckItem>
+            <CheckItem>Premium plugin licences and the cookie banner and policies provided under the plan are removed, so you'd set up your own.</CheckItem>
+            <CheckItem>Your content, images and brand assets are always yours.</CheckItem>
+        </LeavingSection>
+
+        <FAQ heading="FAQs" description="" questions={faqs} layout="columns" />
+
+        <PlansCta
+            heading="Not sure how many hours?"
+            text="Tell us what you'd like your site to do over the next few months, and we'll recommend the right number of hours. No obligation."
+            cta={{ label: 'Book a call', href: '/contact' }}
+        />
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    .fewer-hours {
+        margin-top: 14px;
+    }
+</style>

@@ -1,0 +1,34 @@
+---
+// The add-ons table. Each plan page lists only the add-ons that apply to it.
+import PlanTable from '../PlanTable.astro';
+import { addOns } from '../../data/plans';
+
+interface Props {
+    // Add-on names to leave out.
+    exclude?: string[];
+    // Replacement descriptions, by add-on name.
+    descriptions?: Record<string, string>;
+}
+
+const { exclude = [], descriptions = {} } = Astro.props;
+const rows = addOns
+    .filter((addOn) => !exclude.includes(addOn.name))
+    .map((addOn) => ({ label: addOn.name, cells: [addOn.price, descriptions[addOn.name] ?? addOn.description] }));
+---
+
+<section class="section" id="add-ons">
+    <div class="container">
+        <div class="section-head">
+            <h2>Add-ons</h2>
+        </div>
+        <PlanTable caption="Add-ons" columns={['Add-on', 'Price', 'What it is']} rows={rows} stackBy="row" />
+        <p class="table-note">Search advertising management is available for existing plan clients on request. Ask us for details.</p>
+    </div>
+</section>
+
+<style>
+    .table-note {
+        margin-top: 20px;
+        font-size: 0.94rem;
+    }
+</style>

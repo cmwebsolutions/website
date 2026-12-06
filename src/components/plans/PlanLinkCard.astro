@@ -1,0 +1,45 @@
+---
+// A short pointer to another plan page: title and a line of text, with a button on the right.
+interface Props {
+    title: string;
+    text: string;
+    cta: { label: string; href: string };
+}
+
+const { title, text, cta } = Astro.props;
+---
+
+<div class="card plan-link-card">
+    <div>
+        <h3>{title}</h3>
+        <p>{text}</p>
+    </div>
+    <a href={cta.href} class="btn btn-dark plan-link-btn">{cta.label}</a>
+</div>
+
+<style>
+    .plan-link-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .plan-link-card p {
+        margin-top: 6px;
+    }
+
+    .plan-link-btn {
+        flex: 0 0 auto;
+        min-height: 42px;
+        padding-inline: 18px;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+        .plan-link-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>

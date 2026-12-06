@@ -1,0 +1,46 @@
+---
+// Two cards side by side (one column on smaller screens).
+interface Props {
+    // Space above the grid, for when it follows a table.
+    spaced?: boolean;
+}
+
+const { spaced = false } = Astro.props;
+---
+
+<div class:list={['card-grid', { 'card-grid--spaced': spaced }]}>
+    <slot />
+</div>
+
+<style>
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        align-items: start;
+    }
+
+    .card-grid--spaced {
+        margin-top: 28px;
+    }
+
+    .card-grid :global(.card p + p),
+    .card-grid :global(.card .check-list + p) {
+        margin-top: 14px;
+    }
+
+    .card-grid :global(.card-btn) {
+        margin-top: 22px;
+    }
+
+    .card-grid :global(.card-link a) {
+        color: var(--primary);
+        text-decoration: underline;
+    }
+
+    @media (max-width: 980px) {
+        .card-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

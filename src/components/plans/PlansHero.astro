@@ -1,0 +1,71 @@
+---
+// Dark hero shared by the plan pages. The heading goes in the default slot (wrap the key phrase in GradientText).
+import HeroGrid from '../HeroGrid.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+
+interface Props {
+    breadcrumbs: { label: string; href?: string }[];
+    lead: string;
+    cta: { label: string; href: string };
+}
+
+const { breadcrumbs, lead, cta } = Astro.props;
+---
+
+<section class="section plans-hero">
+    <div class="plans-bg"><HeroGrid /></div>
+    <div class="container">
+        <Breadcrumbs items={breadcrumbs} />
+        <div class="plans-hero-content">
+            <h1><slot /></h1>
+            <p class="lead">{lead}</p>
+            <div class="hero-actions">
+                <a href={cta.href} class="btn btn-accent">{cta.label}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .plans-hero {
+        position: relative;
+        padding: 144px 0 100px;
+        color: var(--white);
+        overflow: hidden;
+    }
+
+    .plans-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(126, 168, 240, 0.3) 0%, transparent 100%),
+                    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(245, 111, 81, 0.12) 0%, transparent 100%),
+                    var(--black);
+        z-index: 0;
+    }
+
+    .plans-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .plans-hero-content h1 {
+        color: var(--white);
+        margin-inline: auto;
+    }
+
+    .plans-hero-content .lead {
+        color: var(--dark-muted);
+        margin-inline: auto;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 32px;
+    }
+</style>

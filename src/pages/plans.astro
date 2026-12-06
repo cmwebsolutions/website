@@ -1,24 +1,22 @@
 ---
 import GradientText from '../components/GradientText.astro';
-import HeroGrid from '../components/HeroGrid.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import FAQ from '../components/FAQ.astro';
 import PlanTable from '../components/PlanTable.astro';
-import CircleCheckBig from '@lucide/astro/icons/circle-check-big';
-import CircleMinus from '@lucide/astro/icons/circle-minus';
-import Globe from '@lucide/astro/icons/globe';
-import Activity from '@lucide/astro/icons/activity';
-import Mail from '@lucide/astro/icons/mail';
-import Cookie from '@lucide/astro/icons/cookie';
-import History from '@lucide/astro/icons/rotate-ccw-clock';
-import ShieldCheck from '@lucide/astro/icons/shield-check';
-import Wrench from '@lucide/astro/icons/wrench';
-import FileChartColumn from '@lucide/astro/icons/file-chart-column';
-import PencilLine from '@lucide/astro/icons/pencil-line';
-import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
+import PlansHero from '../components/plans/PlansHero.astro';
+import CardGrid from '../components/plans/CardGrid.astro';
+import MultiSiteCard from '../components/plans/MultiSiteCard.astro';
+import PlanLinkList from '../components/plans/PlanLinkList.astro';
+import CareIncludes from '../components/plans/CareIncludes.astro';
+import HoursSection from '../components/plans/HoursSection.astro';
+import TakeoverSection from '../components/plans/TakeoverSection.astro';
+import NotIncludedSection from '../components/plans/NotIncludedSection.astro';
+import AddOnsSection from '../components/plans/AddOnsSection.astro';
+import LeavingSection from '../components/plans/LeavingSection.astro';
+import PlansCta from '../components/plans/PlansCta.astro';
+import CheckItem from '../components/plans/CheckItem.astro';
 import Timer from '@lucide/astro/icons/timer';
 import Bell from '@lucide/astro/icons/bell';
 import CalendarDays from '@lucide/astro/icons/calendar-days';
@@ -32,86 +30,17 @@ import {
     extraSite,
     annualPrice,
     annualDiscountPercent,
-    staticPlan,
     carePlan,
     careSupportPlan,
-    planComparisonColumns,
-    planComparisonRows,
-    planComparisonFeatured,
-    planComparisonActions,
-    addOns,
+    careGrowthPlan,
+    retainerTiers,
+    careComparison,
+    planPages,
     websiteBuilds,
 } from '../data/plans';
 
-const addOnRows = addOns.map((addOn) => ({ label: addOn.name, cells: [addOn.price, addOn.description] }));
-
-
-const careIncludes = [
-    {
-        heading: 'Updates and security',
-        items: [
-            'Weekly updates to WordPress, your theme and plugins, with a visual check of your site after each update',
-            'Critical security patches applied the same day',
-            "Malware clean-up included on sites we host, unless it's caused on your side (for example a leaked password, a plugin you've added, or access you've given someone else)",
-        ],
-    },
-    {
-        heading: 'Fixes included',
-        items: [
-            'If something on your site that was working stops working, and the cause is within our care (WordPress, the plugins and theme we manage, or the hosting), we fix it at no extra cost',
-            'That includes anything an update breaks',
-        ],
-    },
-    {
-        heading: 'Monitoring',
-        items: [
-            'Uptime checked every 5 minutes',
-            'If your site goes down, we start on it within 4 working hours',
-        ],
-    },
-    {
-        heading: 'Backups',
-        items: [
-            'Daily backups kept for 30 days, stored with a separate provider from your hosting, so a problem with one never takes out both',
-            'Sites we host also get hourly backups from the hosting platform',
-        ],
-    },
-    {
-        heading: 'Hosting (if we host your site)',
-        items: ['Managed UK servers, with SSL included'],
-    },
-    {
-        heading: 'Cookie consent and policies',
-        items: ['A cookie consent banner, privacy policy, cookie policy and terms set up for your site and kept up to date'],
-    },
-    {
-        heading: "Premium tools, included while you're on the plan",
-        items: [
-            'A premium theme, speed optimisation, spam protection for your forms and comments, and a premium form builder, where your site uses them',
-            "Reliable delivery of your website's emails, such as form notifications: through our email delivery service, or we'll connect your own email provider",
-        ],
-    },
-    {
-        heading: 'Help and reporting',
-        items: [
-            'Quick how-to help: questions about using your site answered by email with clear written steps, so you can make changes yourself',
-            'A monthly email report covering updates, uptime, backups and anything we fixed',
-        ],
-    },
-];
-
-const staticIncludes = [
-    { icon: Globe, text: 'Hosting on a global network, with SSL' },
-    { icon: Activity, text: 'Uptime monitoring, with a response within 4 working hours if your site goes down' },
-    { icon: Mail, text: 'Contact forms with spam protection and reliable email delivery' },
-    { icon: Cookie, text: 'A cookie consent banner (where your site needs one), privacy policy, cookie policy and terms set up and kept up to date' },
-    { icon: History, text: 'Full version history: every version of your site is stored and can be restored' },
-    { icon: ShieldCheck, text: 'Quarterly security and dependency check, with a rebuild if needed' },
-    { icon: Wrench, text: 'If hosting or an update breaks something, we fix it free of charge' },
-    { icon: FileChartColumn, text: 'Quarterly summary report' },
-    { icon: PencilLine, text: "Edit your own pages and blog through a simple page editor, where it's set up for your site (edits you make yourself are free)" },
-    { icon: CircleQuestionMark, text: 'Quick how-to help by email' },
-];
+const retainerHours = retainerTiers.map((tier) => tier.hours);
+const retainerHoursList = `${retainerHours.slice(0, -1).join(', ')} or ${retainerHours.at(-1)}`;
 
 const hoursPoints = [
     { icon: Timer, title: 'Tracked in 15-minute steps', body: 'Every request counts towards your hours, including small edits.' },
@@ -123,7 +52,7 @@ const hoursPoints = [
 ];
 
 const notIncluded = [
-    "Content edits, new pages and new features on Care and Static plans, however small (on plans with hours, these come out of your included time; we'll happily explain how to make simple changes yourself)",
+    "Content edits, new pages and new features on the Care plan, however small (on Care + Support and Care + Growth, these come out of your included time; we'll happily explain how to make simple changes yourself)",
     'Domain names, DNS and email hosting (mailboxes)',
     'Third-party services, including fixing problems when a third-party service changes or stops working (for example booking tools, embeds, CRMs or external APIs)',
     "Plugins or tools you've added yourself",
@@ -140,7 +69,7 @@ const faqs = [
     },
     {
         question: 'What counts as a fix, and what counts as a change?',
-        answer: `A fix is when something that was working has stopped working, and the cause is within our care: an update, a plugin or theme we manage, or the hosting. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. On Care and Static, changes are ${gbp(rates.hourly)}/hour. On plans with hours, they come out of your included time. Problems caused by a third-party service, by changes made on your side, or that were there before we took over the site are quoted separately. If fixes ever start taking more than about 30 minutes a month, we'll talk to you about why.`,
+        answer: `A fix is when something that was working has stopped working, and the cause is within our care: an update, a plugin or theme we manage, or the hosting. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. On Care, changes are ${gbp(rates.hourly)}/hour. On Care + Support and Care + Growth, they come out of your included time. Problems caused by a third-party service, by changes made on your side, or that were there before we took over the site are quoted separately. If fixes ever start taking more than about 30 minutes a month, we'll talk to you about why.`,
     },
     {
         question: 'Can I ask how to do things on my site?',
@@ -177,11 +106,11 @@ const faqs = [
     },
     {
         question: 'I have more than one website. Do I need a plan for each?',
-        answer: `No. One plan covers all your sites. Your first site is on its normal plan (Care for WordPress, Static for a static site), and each extra site is added on: +${gbp(extraSite.wordpress)}/month for WordPress, +${gbp(extraSite.static)}/month for static. You get one monthly report and one Direct Debit, and on plans with hours, the hours are shared across your sites. Annual billing (${annualDiscountPercent}% off) applies to the whole plan on Care and Static. For example, one WordPress site and two static sites: ${gbp(carePlan.price)} + ${gbp(extraSite.static)} + ${gbp(extraSite.static)} = ${gbp(carePlan.price + extraSite.static * 2)}/month.`,
+        answer: `No. One plan covers all your sites. Your first WordPress site is on its Care plan, and each extra site is added on: +${gbp(extraSite.wordpress)}/month for WordPress, +${gbp(extraSite.static)}/month for static. You get one monthly report and one Direct Debit, and on Care + Support and Care + Growth, the hours are shared across your sites. Annual billing (${annualDiscountPercent}% off) applies to the whole plan on Care. For example, one WordPress site and two static sites: ${gbp(carePlan.price)} + ${gbp(extraSite.static)} + ${gbp(extraSite.static)} = ${gbp(carePlan.price + extraSite.static * 2)}/month.`,
     },
     {
         question: 'Can I switch plans?',
-        answer: "Yes, up or down, with one month's notice.",
+        answer: `Yes, up or down, with one month's notice. If you need more than ${careGrowthPlan.hours} a month, a Retainer gives you ${retainerHoursList}.`,
     },
     {
         question: 'Do you host email?',
@@ -196,7 +125,7 @@ const faqs = [
 
 <Layout
     title="Website Care Plans | Ellveren"
-    description={`WordPress and static website care plans from ${gbp(staticPlan.price)}/month. Weekly updates, same-day security patches, daily backups, monitoring, fixes and UK hosting included, with support hours when you need them.`}
+    description={`WordPress care plans from ${gbp(carePlan.price)}/month. Weekly updates, same-day security patches, daily backups, monitoring, fixes and UK hosting included, with support hours when you need them.`}
     openGraph={{
         basic: {
             title: "Website Care Plans | Ellveren",
@@ -215,554 +144,109 @@ const faqs = [
 >
     <Header />
     <main>
-        <section class="section plans-hero">
-            <div class="plans-bg"><HeroGrid /></div>
-            <div class="container">
-                <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Plans' }]} />
-                <div class="plans-hero-content">
-                    <h1>Website <GradientText>care plans</GradientText></h1>
-                    <p class="lead">Every plan keeps your website secure, up to date, backed up and monitored, and if something stops working, we fix it. If you need regular changes too, the plans with hours give you time each month from the people who look after your site.</p>
-                    <div class="hero-actions">
-                        <a href="#plan-comparison" class="btn btn-accent">See the plans</a>
-                        {/* Health check hidden for now.
-                        <a href="/contact?interest=health-check" class="btn btn-ghost">Get a free health check</a>
-                        */}
-                    </div>
-                </div>
-            </div>
-        </section>
+        <PlansHero
+            breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Plans' }]}
+            lead="Care plans for WordPress websites. Every plan keeps your site secure, up to date, backed up and monitored, and if something stops working, we fix it. Need regular changes too? Care + Support and Care + Growth include hours each month."
+            cta={{ label: 'See the plans', href: '#plan-comparison' }}
+        >
+            Website <GradientText>care plans</GradientText>
+        </PlansHero>
 
         <section class="section" id="plan-comparison">
             <div class="container">
                 <div class="section-head">
-                    <h2>Plan comparison</h2>
-                    <p>Every plan includes security, backups, monitoring and fixes. Here's what's different.</p>
+                    <h2>Compare Care plans</h2>
+                    <p>All three include security, backups, monitoring and fixes for your WordPress site. The difference is how much time you get for changes.</p>
                 </div>
 
-                <PlanTable
-                    caption="Plan comparison"
-                    columns={planComparisonColumns}
-                    rows={planComparisonRows}
-                    featuredIndex={planComparisonFeatured}
-                    actions={planComparisonActions}
-                />
+                <PlanTable caption="Plan comparison" {...careComparison} />
 
-                <div class="plans-detail-grid">
-                    <div class="card">
-                        <h3>More than one website?</h3>
-                        <p>One plan covers them all, with one monthly report and one Direct Debit. Your first site is on its normal plan, and each extra site for the same business is added on:</p>
-                        <ul class="check-list">
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Each extra WordPress website: <strong class="nowrap">+{gbp(extraSite.wordpress)}/month</strong></span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Each extra static website: <strong class="nowrap">+{gbp(extraSite.static)}/month</strong></span></li>
-                        </ul>
-                        <p>If you have both, the plan is based on a WordPress site. On plans with hours, the hours are shared across all your sites.</p>
-                        <p>Same price whether we host a WordPress site or it runs on your own server. Static sites are hosted on the global network as part of the plan.</p>
-                    </div>
-
-                    <div class="card">
-                        <h3>Not on WordPress?</h3>
-                        <p>The same plans cover other platforms too, with the care adapted to your site. Tell us what your site runs on and we'll confirm the price.</p>
-                        <p>Not sure which plan fits? Most UK businesses that want small changes each month start on Care + Support, and you can move up or down with one month's notice.</p>
-                        <a href="/contact" class="btn btn-dark card-btn">Book a call</a>
-                    </div>
-                </div>
+                <CardGrid spaced>
+                    <MultiSiteCard
+                        intro="One plan covers them all, with one monthly report and one Direct Debit. Your first site is on its normal plan, and each extra site for the same business is added on:"
+                        notes={[
+                            'If you have both, the plan is based on a WordPress site. On plans with hours, the hours are shared across all your sites.',
+                            'Same price whether we host a WordPress site or it runs on your own server.',
+                        ]}
+                    />
+                    <PlanLinkList
+                        title="Need a different plan?"
+                        intro="Care plans are for WordPress, and other platforms with the care adapted to your site. Two other plans have their own pages."
+                        links={[planPages.static, planPages.retainer]}
+                    />
+                </CardGrid>
             </div>
         </section>
 
-        <section class="section section-soft" id="care">
-            <div class="container">
-                <div class="section-head">
-                    <h2>What every Care plan includes (WordPress)</h2>
-                    <p>These are the WordPress details. For another platform, we adapt the same care to your site.</p>
-                </div>
-                <div class="includes-grid">
-                    {careIncludes.map((group) => (
-                        <article class="card">
-                            <h3>{group.heading}</h3>
-                            <ul class="check-list">
-                                {group.items.map((item) => (
-                                    <li><span class="check"><CircleCheckBig size={20} /></span><span>{item}</span></li>
-                                ))}
-                            </ul>
-                        </article>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <CareIncludes
+            heading="What every Care plan includes (WordPress)"
+            intro="These are the WordPress details. For another platform, we adapt the same care to your site."
+        />
 
-        <section class="section" id="static">
-            <div class="container">
-                <div class="section-head">
-                    <h2>What every Static plan includes</h2>
-                    <p>Static sites are fast, secure and low maintenance because there's no WordPress or database to keep patched.</p>
-                </div>
-                <div class="card static-card">
-                    <ul class="static-list">
-                        {staticIncludes.map((item) => (
-                            <li>
-                                <span class="tile-icon"><item.icon size={17} /></span>
-                                <span>{item.text}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-        </section>
+        <HoursSection
+            heading="How included hours work"
+            intro="Care + Support and Care + Growth include 2 or 4 hours each month. Use them for content edits, new pages, landing pages, small features, SEO tasks or advice: whatever is most useful."
+            bannerText={`Plans with hours cost less than ${gbp(rates.hourly)}/hour one-off work, and the care is always included on top.`}
+            cta={{ label: 'Compare plans with hours', href: '#plan-comparison' }}
+            points={hoursPoints}
+        />
 
-        <section class="section section-soft" id="hours">
-            <div class="container">
-                <div class="section-head">
-                    <h2>How included hours work</h2>
-                    <p>Care + Support, Care + Growth and Retainer plans include hours each month. Use them for content edits, new pages, landing pages, small features, SEO tasks or advice: whatever is most useful.</p>
-                </div>
-                <div class="hours-banner">
-                    <div>
-                        <p class="hours-banner-price">{gbp(rates.perIncludedHour)} per included hour</p>
-                        <p>Plans with hours cost less than {gbp(rates.hourly)}/hour one-off work, and the care is always included on top.</p>
-                    </div>
-                    <a href="#plan-comparison" class="btn btn-primary">Compare plans with hours</a>
-                </div>
-                <ul class="hours-grid">
-                    {hoursPoints.map((point) => (
-                        <li class="hours-card">
-                            <span class="tile-icon"><point.icon size={20} /></span>
-                            <h3>{point.title}</h3>
-                            <p>{point.body}</p>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        </section>
+        <TakeoverSection planNoun="plan" />
 
-        <section class="section" id="health-check">
-            <div class="container">
-                <div class="plans-detail-grid plans-detail-grid--single">
-                    {/* Health check hidden for now.
-                    <div class="card">
-                        <h3>Free website health check</h3>
-                        <p>Not sure what state your website is in? We'll take a look, free of charge.</p>
-                        <ul class="check-list">
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>A check of your site's security, plugins and updates, backups, speed and basic search setup</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>A short written summary of what we found, in plain English</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>A recommendation for the plan that fits, with no obligation</span></li>
-                        </ul>
-                        <a href="/contact?interest=health-check" class="btn btn-primary card-btn">Request a free health check</a>
-                    </div>
-                    */}
+        <NotIncludedSection
+            intro={`Where we can help with these, we'll quote first, at ${gbp(rates.hourly)}/hour or a fixed price.`}
+            items={notIncluded}
+        />
 
-                    <div class="card takeover-card" id="takeover">
-                        <div>
-                            <h3>Moving your site to us</h3>
-                            <p>If your website was built or hosted by someone else, we'll take it over properly before your plan starts.</p>
-                            <p class="card-subhead"><strong>Site takeover: {gbp(oneOffs.takeover)}, fixed, one-off</strong></p>
-                            <p>Then your Care plan runs as normal from the following month. Problems that were already there before the takeover are quoted separately.</p>
-                        </div>
-                        <ul class="check-list">
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Move your site to our managed UK hosting (if we're hosting it)</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Review and tidy up plugins, and replace licences with the plan's premium tools where they fit</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Set up daily off-site backups, uptime monitoring and update routines</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span>Check everything works before and after the move</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section section-soft" id="not-included">
-            <div class="container">
-                <div class="card excluded-card">
-                    <div class="section-head">
-                        <h2>Not included, or charged separately</h2>
-                        <p>Where we can help with these, we'll quote first, at {gbp(rates.hourly)}/hour or a fixed price.</p>
-                    </div>
-                    <ul class="check-list two-col-list">
-                        {notIncluded.map((item) => (
-                            <li><span class="check"><CircleMinus size={20} /></span><span>{item}</span></li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="add-ons">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Add-ons</h2>
-                </div>
-                <PlanTable
-                    caption="Add-ons"
-                    columns={['Add-on', 'Price', 'What it is']}
-                    rows={addOnRows}
-                    stackBy="row"
-                />
-                <p class="table-note">Search advertising management is available for existing plan clients on request. Ask us for details.</p>
-            </div>
-        </section>
+        <AddOnsSection />
 
         <section class="section section-soft" id="other-work">
             <div class="container">
-                <div class="plans-detail-grid">
+                <CardGrid>
                     <div class="card">
                         <h3>Other work</h3>
                         <ul class="check-list">
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>New websites:</strong> fixed price, from {gbp(websiteBuilds.businessFrom)}. See <a href="/websites">Websites</a>.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Hourly work:</strong> {gbp(rates.hourly)}/hour, tracked in 15-minute steps, 30-minute minimum per request. Batching small requests together keeps costs down.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Training:</strong> one-to-one help getting comfortable with your site, at {gbp(rates.hourly)}/hour.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Day rate:</strong> {gbp(rates.day)} (7.5 hours), half day {gbp(rates.halfDay)}, booked and paid in advance.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Larger defined projects</strong> (new websites, rebuilds, large features): fixed price, agreed before work starts, with any included hours taken into account.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Rush or out-of-hours work you request:</strong> {gbp(rates.rush)}/hour. Never charged when the problem was caused by our hosting, updates or mistakes.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Standard turnaround for one-off work:</strong> small requests within 3 working days; larger work scheduled.</span></li>
+                            <CheckItem><strong>New websites:</strong> fixed price, from {gbp(websiteBuilds.businessFrom)}. See <a href="/websites">Websites</a>.</CheckItem>
+                            <CheckItem><strong>Hourly work:</strong> {gbp(rates.hourly)}/hour, tracked in 15-minute steps, 30-minute minimum per request. Batching small requests together keeps costs down.</CheckItem>
+                            <CheckItem><strong>Training:</strong> one-to-one help getting comfortable with your site, at {gbp(rates.hourly)}/hour.</CheckItem>
+                            <CheckItem><strong>Day rate:</strong> {gbp(rates.day)} (7.5 hours), half day {gbp(rates.halfDay)}, booked and paid in advance.</CheckItem>
+                            <CheckItem><strong>Larger defined projects</strong> (new websites, rebuilds, large features): fixed price, agreed before work starts, with any included hours taken into account.</CheckItem>
+                            <CheckItem><strong>Rush or out-of-hours work you request:</strong> {gbp(rates.rush)}/hour. Never charged when the problem was caused by our hosting, updates or mistakes.</CheckItem>
+                            <CheckItem><strong>Standard turnaround for one-off work:</strong> small requests within 3 working days; larger work scheduled.</CheckItem>
                         </ul>
                     </div>
 
                     <div class="card" id="payment">
                         <h3>Payment and terms</h3>
                         <ul class="check-list">
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Monthly plans are paid by Direct Debit</strong>, collected in advance on the 1st of each month.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Extra time and one-off work</strong> are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Pay annually and save {annualDiscountPercent}%</strong> on Care ({gbp(annualPrice(carePlan.price))}/year) and Static ({gbp(annualPrice(staticPlan.price))}/year). Not available on plans with hours.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Minimum terms:</strong> none on Care and Static; 3 months on plans with hours. After that, plans run monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Missed payments:</strong> payments are retried automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Prices are reviewed every April</strong>, with notice in March.</span></li>
-                            <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>No VAT:</strong> Ellveren isn't VAT registered, so the prices shown are what you pay.</span></li>
+                            <CheckItem><strong>Monthly plans are paid by Direct Debit</strong>, collected in advance on the 1st of each month.</CheckItem>
+                            <CheckItem><strong>Extra time and one-off work</strong> are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.</CheckItem>
+                            <CheckItem><strong>Pay annually and save {annualDiscountPercent}%</strong> on Care ({gbp(annualPrice(carePlan.price))}/year). Not available on Care + Support or Care + Growth.</CheckItem>
+                            <CheckItem><strong>Minimum terms:</strong> none on Care; 3 months on Care + Support and Care + Growth. After that, plans run monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.</CheckItem>
+                            <CheckItem><strong>Missed payments:</strong> payments are retried automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.</CheckItem>
+                            <CheckItem><strong>Prices are reviewed every April</strong>, with notice in March.</CheckItem>
+                            <CheckItem><strong>No VAT:</strong> Ellveren isn't VAT registered, so the prices shown are what you pay.</CheckItem>
                         </ul>
                         <p class="card-link">Full terms: <a href="/terms">Terms of service</a></p>
                     </div>
-                </div>
+                </CardGrid>
             </div>
         </section>
 
-        <section class="section" id="leaving">
-            <div class="container">
-                <div class="section-head">
-                    <h2>If you leave</h2>
-                    <p>You're never locked in after your minimum term.</p>
-                </div>
-                <ul class="check-list two-col-list">
-                    <li><span class="check"><CircleCheckBig size={20} /></span><span>You get a full backup of your site (or your code repository for static sites) and instructions for pointing your domain at your new host, free of charge.</span></li>
-                    <li><span class="check"><CircleCheckBig size={20} /></span><span>Prefer us to move it for you? An assisted move to your new host is <strong>{gbp(oneOffs.assistedMove)} per site</strong>, fixed.</span></li>
-                    <li><span class="check"><CircleCheckBig size={20} /></span><span>Premium plugin licences and the cookie banner and policies provided under the plan are removed, so you'd set up your own.</span></li>
-                    <li><span class="check"><CircleCheckBig size={20} /></span><span>Your content, images and brand assets are always yours.</span></li>
-                </ul>
-            </div>
-        </section>
+        <LeavingSection intro="You're never locked in after your minimum term.">
+            <CheckItem>You get a full backup of your site (or your code repository for static sites) and instructions for pointing your domain at your new host, free of charge.</CheckItem>
+            <CheckItem>Prefer us to move it for you? An assisted move to your new host is <strong>{gbp(oneOffs.assistedMove)} per site</strong>, fixed.</CheckItem>
+            <CheckItem>Premium plugin licences and the cookie banner and policies provided under the plan are removed, so you'd set up your own.</CheckItem>
+            <CheckItem>Your content, images and brand assets are always yours.</CheckItem>
+        </LeavingSection>
 
         <FAQ heading="FAQs" description="" questions={faqs} layout="columns" />
 
-        <section class="section">
-            <div class="container">
-                <div class="cta-banner">
-                    <h2>Not sure which plan fits?</h2>
-                    <p>Tell us about your site and what you need from it, and we'll recommend the right plan.{/* Health check hidden for now: " Or start with a free health check." */} No obligation.</p>
-                    <a href="/contact" class="btn btn-accent cta-banner-btn">Get in touch</a>
-                </div>
-            </div>
-        </section>
+        <PlansCta
+            heading="Not sure which plan fits?"
+            text="Tell us about your site and what you need from it, and we'll recommend the right plan. No obligation."
+            cta={{ label: 'Get in touch', href: '/contact' }}
+        />
     </main>
     <Footer />
 </Layout>
-
-<style>
-    .plans-hero {
-        position: relative;
-        padding: 144px 0 100px;
-        color: var(--white);
-        overflow: hidden;
-    }
-
-    .plans-bg {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(126, 168, 240, 0.3) 0%, transparent 100%),
-                    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(245, 111, 81, 0.12) 0%, transparent 100%),
-                    var(--black);
-        z-index: 0;
-    }
-
-    .plans-hero-content {
-        position: relative;
-        z-index: 1;
-        max-width: 700px;
-        margin-inline: auto;
-        text-align: center;
-    }
-
-    .plans-hero-content h1 {
-        color: var(--white);
-        margin-inline: auto;
-    }
-
-    .plans-hero-content :global(.lead) {
-        color: var(--dark-muted);
-        margin-inline: auto;
-    }
-
-    .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 32px;
-    }
-
-    .table-note,
-    .section-note {
-        margin-top: 20px;
-        font-size: 0.94rem;
-    }
-
-    .plans-detail-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        margin-top: 28px;
-        align-items: start;
-    }
-
-    .plans-detail-grid--single {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #health-check .plans-detail-grid,
-    #other-work .plans-detail-grid {
-        margin-top: 0;
-    }
-
-    .plans-detail-grid .card p + p,
-    .plans-detail-grid .card .check-list + p {
-        margin-top: 14px;
-    }
-
-    .card-subhead {
-        color: var(--black);
-    }
-
-    .card-btn {
-        margin-top: 22px;
-    }
-
-    /* Takeover and exclusions follow straight on from the section above. */
-    #health-check,
-    #not-included {
-        padding-top: 0;
-    }
-
-    .card-link a,
-    .check-list a {
-        color: var(--primary);
-        text-decoration: underline;
-    }
-
-    .includes-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-    }
-
-    .check-list strong {
-        color: var(--black);
-    }
-
-    .nowrap {
-        white-space: nowrap;
-    }
-
-    /* Static plan: one card, two columns of icon rows. */
-    .static-card {
-        padding: 8px 26px;
-    }
-
-    .static-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 40px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    .static-list li {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding-block: 16px;
-        color: var(--muted-strong);
-        font-size: 0.94rem;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .static-list li:nth-last-child(-n + 2) {
-        border-bottom: 0;
-    }
-
-    .static-list .tile-icon {
-        flex: 0 0 auto;
-        width: 34px;
-        height: 34px;
-        border-radius: 11px;
-        box-shadow: none;
-    }
-
-    .tile-icon {
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-        color: var(--white);
-        background: var(--primary);
-        border-radius: 13px;
-        box-shadow: 0 0 0 5px rgba(4, 79, 200, 0.12);
-    }
-
-    .tile-icon :global(svg) {
-        display: block;
-    }
-
-    /* How included hours work: the price leads, then titled cards. */
-    .hours-banner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 32px;
-        margin-bottom: 14px;
-        padding: 30px 34px;
-        background: var(--black);
-        border-radius: var(--radius-md);
-    }
-
-    .hours-banner p {
-        margin-top: 6px;
-        color: var(--dark-muted);
-    }
-
-    .hours-banner .hours-banner-price {
-        margin-top: 0;
-        color: var(--white);
-        font-family: var(--font-heading);
-        font-size: 2rem;
-        font-weight: 800;
-        line-height: 1.1;
-    }
-
-    .hours-banner .btn {
-        flex: 0 0 auto;
-    }
-
-    .hours-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    .hours-card {
-        padding: 22px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-    }
-
-    .hours-card h3 {
-        margin-top: 18px;
-        font-size: 1.02rem;
-    }
-
-    .hours-card p {
-        margin-top: 8px;
-        font-size: 0.92rem;
-    }
-
-    /* Takeover: text on the left, the steps on the right. */
-    .takeover-card {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 56px;
-        padding: 34px 36px;
-    }
-
-    .takeover-card .check-list {
-        margin-top: 0;
-    }
-
-    /* Not included: a plain card. */
-    .excluded-card {
-        padding: 40px 44px;
-    }
-
-    /* Keep the section intro size inside the card. */
-    .excluded-card .section-head p {
-        margin-top: 0;
-        font-size: 1.04rem;
-    }
-
-    .excluded-card .check {
-        color: var(--muted);
-    }
-
-    .excluded-card .two-col-list {
-        row-gap: 16px;
-    }
-
-    .two-col-list {
-        grid-template-columns: repeat(2, 1fr);
-        column-gap: 36px;
-        margin-top: 0;
-    }
-
-    .cta-banner {
-        text-align: center;
-        max-width: 600px;
-        margin-inline: auto;
-    }
-
-    .cta-banner h2 {
-        margin-inline: auto;
-    }
-
-    .cta-banner p {
-        margin-top: 16px;
-        font-size: 1.04rem;
-    }
-
-    .cta-banner-btn {
-        margin-top: 32px;
-    }
-
-    @media (max-width: 980px) {
-        .hours-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .plans-detail-grid,
-        .includes-grid,
-        .two-col-list,
-        .static-list,
-        .takeover-card {
-            grid-template-columns: 1fr;
-        }
-
-        .static-list li:nth-last-child(2) {
-            border-bottom: 1px solid var(--border);
-        }
-
-        .hours-banner {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-    }
-
-    /* After the 980px block so it wins on phones. */
-    @media (max-width: 640px) {
-        .hours-grid {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .hours-banner,
-        .takeover-card,
-        .excluded-card {
-            padding: 26px;
-        }
-    }
-</style>

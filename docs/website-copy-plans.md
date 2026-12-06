@@ -18,11 +18,14 @@ Notes before publishing:
 - Updated 20 Nov 2026: **"we" instead of "I"** in all Ellveren body copy, including the Terms ("Ellveren", "we", "us"). **"One point of contact" removed** (Why Ellveren bullet, positioning sentence, homepage hero line), so the business doesn't read as too small for larger projects.
 - Updated 3 Dec 2026: **plans comparison is now a side-by-side table**; included hours can be used for any work, including new pages and landing pages; larger work is quoted with the month's hours taken into account; the Managed Website Plan's 1 hour stays for minor edits only.
 - Updated 5 Dec 2026: **content consistency pass.** Websites first, with bespoke web apps as a capability (portals are examples of web apps, not a separate category); paid advertising is no longer a headline service (SEO stays as a plan add-on). Audience line: "UK businesses of any size, and clients further afield". The Care plan is optional with builds (hosting still requires a plan). Copywriting and stock imagery are quoted separately. All plans include a cookie policy. `/services` is a short hub page. Brand names removed except WordPress. Client names in `/work` and testimonials are an approved exception. Landing pages are published from £1,200 on `/websites`.
+- Updated 6 Dec 2026 (later): **`/plans` split into three pages.** `/plans` now covers Care, Care + Support and Care + Growth only, with a "Need a different plan?" card linking to the new **`/plans/static`** (section 1a) and **`/plans/retainer`** (section 1b) pages. The Retainer page compares the 6, 8 and 10 hour sizes, with 8 hours as the usual starting point, and adds a monthly planning call. The "Most UK businesses… start on Care + Support" line is replaced on `/plans` by the plan links; the Retainer page says most start on 8 hours. The Static page has no site takeover section.
 - Updated 6 Dec 2026: **`/plans` redesign (from the Paraframe design review).** Comparison table has a "Most popular" Care + Support column and a button for each plan; Retainer tiers sit under its price. "How changes work" callout removed (the table and the hours section cover it). "Not on WordPress?" is now a card with a plan suggestion. Hours section leads with "£75 per included hour" and has six shorter cards. Third "Fixes included" bullet, the care photo and the extra-site rows in the add-ons table removed (extra sites stay in the "More than one website?" card and FAQ). New intro for "Not included".
 - Updated 5 Dec 2026: **homepage longevity claim softened.** "Some clients have been with us for over 10 years" became "Some of our clients have trusted us with their websites for years", pending a fuller team story on About.
 Pages:
 0. Brand lines and homepage hero
-1. Plans & what's included (`/plans`)
+1. Plans & what's included (`/plans`): Care plans
+1a. Static plan (`/plans/static`)
+1b. Retainer (`/plans/retainer`)
 2. Websites (`/websites`)
 3. Managed Website Plan (`/managed-website-plan`)
 4. Terms of service (`/terms`)
@@ -70,42 +73,43 @@ Clients include accountancy, insurance, recruitment and hospitality businesses. 
 ## 1. Plans & what's included (`/plans`)
  
 **Page title (SEO):** Website Care Plans | Ellveren
-**Meta description:** WordPress and static website care plans from £45/month. Weekly updates, same-day security patches, daily backups, monitoring, fixes and UK hosting included, with support hours when you need them.
+**Meta description:** WordPress care plans from £85/month. Weekly updates, same-day security patches, daily backups, monitoring, fixes and UK hosting included, with support hours when you need them.
  
 ### Hero
  
 # Website care plans
  
-Every plan keeps your website secure, up to date, backed up and monitored, and if something stops working, we fix it. If you need regular changes too, the plans with hours give you time each month from the people who look after your site.
+Care plans for WordPress websites. Every plan keeps your site secure, up to date, backed up and monitored, and if something stops working, we fix it. Need regular changes too? Care + Support and Care + Growth include hours each month.
  
 [See the plans] ~~[Get a free health check]~~
  
 ### Plan comparison
+
+## Compare Care plans
+All three include security, backups, monitoring and fixes for your WordPress site. The difference is how much time you get for changes.
  
-| | **Static** | **Care** | **Care + Support** | **Care + Growth** | **Retainer** |
-|---|---|---|---|---|---|
-| | | | **Most popular** | | |
-| **Price** | £45/month | £85/month | £235/month | £385/month | from £535/month<br>6, 8 or 10 hours: £535, £685 or £835 |
-| **Best for** | Static websites | WordPress websites | WordPress sites with regular changes | WordPress sites with ongoing improvements | Ongoing development and planned work |
-| **Included hours** | None | None | 2 hours | 4 hours | 6+ hours |
-| **Changes, new pages and landing pages** | Quoted at £80/hour | Quoted at £80/hour | Use your 2 hours, then £80/hour | Use your 4 hours, then £80/hour | Use your 6+ hours, then £80/hour |
-| **Small requests done within** | 3 working days | 3 working days | 2 working days | 2 working days | Next working day |
-| **Minimum term** | None | None | 3 months | 3 months | 3 months |
-| | [Choose] | [Choose] | [Choose] | [Choose] | [Book a call] |
+| | **Care** | **Care + Support** | **Care + Growth** |
+|---|---|---|---|
+| | | **Most popular** | |
+| **Price** | £85/month | £235/month | £385/month |
+| **Best for** | WordPress websites | WordPress sites with regular changes | WordPress sites with ongoing improvements |
+| **Included hours** | None | 2 hours | 4 hours |
+| **Changes, new pages and landing pages** | Quoted at £80/hour | Use your 2 hours, then £80/hour | Use your 4 hours, then £80/hour |
+| **Small requests done within** | 3 working days | 2 working days | 2 working days |
+| **Minimum term** | None | 3 months | 3 months |
+| | [Choose] | [Choose] | [Choose] |
 
 **More than one website?** One plan covers them all, with one monthly report and one Direct Debit. Your first site is on its normal plan, and each extra site for the same business is added on:
 - Each extra WordPress website: **+£65/month**
 - Each extra static website: **+£30/month**
 If you have both, the plan is based on a WordPress site. On plans with hours, the hours are shared across all your sites.
  
-Same price whether we host your site or it runs on your own server.
+Same price whether we host a WordPress site or it runs on your own server.
 
-**Not on WordPress?**
-The same plans cover other platforms too, with the care adapted to your site. Tell us what your site runs on and we'll confirm the price.
-
-Not sure which plan fits? Most UK businesses that want small changes each month start on Care + Support, and you can move up or down with one month's notice.
-
-[Book a call]
+**Need a different plan?**
+Care plans are for WordPress, and other platforms with the care adapted to your site. Two other plans have their own pages.
+- [**Static**: For static websites, from £45/month](/plans/static)
+- [**Retainer**: Ongoing development, 6 to 10 hours, from £535/month](/plans/retainer)
  
 ### What every Care plan includes (WordPress)
  
@@ -134,23 +138,9 @@ These are the WordPress details. For Statamic, Laravel or another platform, we a
 **Help and reporting**
 - Quick how-to help: questions about using your site answered by email with clear written steps, so you can make changes yourself
 - A monthly email report covering updates, uptime, backups and anything we fixed
-### What every Static plan includes
- 
-Static sites are fast, secure and low maintenance because there's no WordPress or database to keep patched.
- 
-- Hosting on Cloudflare's global network, with SSL
-- Uptime monitoring, with a response within 4 working hours if your site goes down
-- Contact forms with spam protection and reliable email delivery
-- A cookie consent banner (where your site needs one), privacy policy and terms set up and kept up to date (powered by GetTerms)
-- Full version history: every version of your site is stored and can be restored
-- Quarterly security and dependency check, with a rebuild if needed
-- If hosting or an update breaks something, we fix it free of charge
-- Quarterly summary report
-- Edit your own pages and blog through Sitepins, where it's set up for your site (edits you make yourself are free)
-- Quick how-to help by email
 ### How included hours work
  
-Care + Support, Care + Growth and Retainer plans include hours each month. Use them for content edits, new pages, landing pages, small features, SEO tasks or advice: whatever is most useful.
+Care + Support and Care + Growth include 2 or 4 hours each month. Use them for content edits, new pages, landing pages, small features, SEO tasks or advice: whatever is most useful.
 
 **£75 per included hour**
 Plans with hours cost less than £80/hour one-off work, and the care is always included on top.
@@ -188,7 +178,7 @@ Then your Care plan runs as normal from the following month. Problems that were 
 ### Not included, or charged separately
 
 Where we can help with these, we'll quote first, at £80/hour or a fixed price.
-- Content edits, new pages and new features on Care and Static plans, however small (on plans with hours, these come out of your included time; we'll happily explain how to make simple changes yourself)
+- Content edits, new pages and new features on the Care plan, however small (on Care + Support and Care + Growth, these come out of your included time; we'll happily explain how to make simple changes yourself)
 - Domain names, DNS and email hosting (mailboxes)
 - Third-party services, including fixing problems when a third-party service changes or stops working (for example booking tools, embeds, CRMs or external APIs)
 - Plugins or tools you've added yourself
@@ -220,8 +210,8 @@ Google Ads management is available for existing plan clients on request. Ask us 
  
 - **Monthly plans are paid by Direct Debit** (via GoCardless), collected in advance on the 1st of each month.
 - **Extra time and one-off work** are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.
-- **Pay annually and save 10%** on Care (£918/year) and Static (£486/year). Not available on plans with hours.
-- **Minimum terms:** none on Care and Static; 3 months on plans with hours. After that, plans run monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.
+- **Pay annually and save 10%** on Care (£918/year). Not available on Care + Support or Care + Growth.
+- **Minimum terms:** none on Care; 3 months on Care + Support and Care + Growth. After that, plans run monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.
 - **Missed payments:** GoCardless retries automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.
 - **Prices are reviewed every April**, with notice in March.
 - **No VAT:** Ellveren isn't VAT registered, so the prices shown are what you pay.
@@ -240,7 +230,7 @@ You're never locked in after your minimum term.
 Care covers the work that keeps your site safe and working: updates, security, backups, monitoring, and fixing anything that stops working. Keeping changes separate is what keeps the price at £85. If you want changes every month, Care + Support includes 2 hours for £235.
  
 **What counts as a fix, and what counts as a change?**
-A fix is when something that was working has stopped working, and the cause is within our care: an update, a plugin or theme we manage, or the hosting. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. On Care and Static, changes are £80/hour. On plans with hours, they come out of your included time. Problems caused by a third-party service, by changes made on your side, or that were there before we took over the site are quoted separately. If fixes ever start taking more than about 30 minutes a month, we'll talk to you about why.
+A fix is when something that was working has stopped working, and the cause is within our care: an update, a plugin or theme we manage, or the hosting. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. On Care, changes are £80/hour. On Care + Support and Care + Growth, they come out of your included time. Problems caused by a third-party service, by changes made on your side, or that were there before we took over the site are quoted separately. If fixes ever start taking more than about 30 minutes a month, we'll talk to you about why.
  
 **Can I ask how to do things on my site?**
 Yes. On every plan, send us your "how do I…" questions and we'll reply with clear written steps so you can make the change yourself. If questions regularly take more than about 30 minutes a month, we'll suggest a training session (£80/hour) or Care + Support, where we can make the changes for you.
@@ -250,6 +240,9 @@ Yes. ~~Start with a free health check so we both know what we're working with.~~
  
 **Do I pay more if I host my own site?**
 No. Plans cost the same either way, because most of the cost is the time spent looking after your site. If your site is on your own server, the server itself is your hosting company's responsibility, unless you add Server care.
+ 
+**Do you look after sites that aren't on WordPress?**
+Yes. Sites built on other platforms can go on the same plans, with the care adapted to the platform (for example, package updates and licences instead of WordPress plugins). We'll confirm the price after a quick look at the site.
  
 **Can you just host my site, without the care plan?**
 No. WordPress sites that aren't updated are the ones that get hacked, so every site we host is on a plan that keeps it updated and secure. If you only want hosting, a self-managed host will suit you better, and we're happy to help you move.
@@ -264,10 +257,10 @@ Nothing happens without your say-so. You'll get a heads-up at 80%. If a job need
 No. Hours are for each calendar month. Your plan pays for your site to be looked after every month, and for us to be there when something goes wrong; the included hours are on top of that. Near the end of a quiet month we'll suggest useful ways to spend any time left. For a bigger job, we can plan the work across more than one month, and if your needs change, you can move plans with one month's notice.
  
 **I have more than one website. Do I need a plan for each?**
-No. One plan covers all your sites. Your first site is on its normal plan (Care for WordPress, Static for a static site), and each extra site is added on: +£65/month for WordPress, +£30/month for static. You get one monthly report and one Direct Debit, and on plans with hours, the hours are shared across your sites. Annual billing (10% off) applies to the whole plan on Care and Static. For example, one WordPress site and two static sites: £85 + £30 + £30 = £145/month.
+No. One plan covers all your sites. Your first WordPress site is on its Care plan, and each extra site is added on: +£65/month for WordPress, +£30/month for static. You get one monthly report and one Direct Debit, and on Care + Support and Care + Growth, the hours are shared across your sites. Annual billing (10% off) applies to the whole plan on Care. For example, one WordPress site and two static sites: £85 + £30 + £30 = £145/month.
  
 **Can I switch plans?**
-Yes, up or down, with one month's notice.
+Yes, up or down, with one month's notice. If you need more than 4 hours a month, a Retainer gives you 6, 8 or 10.
  
 **Do you host email?**
 No. Domains and email mailboxes stay with the providers you choose. We're happy to point your website's DNS records in the right place, and on Care plans your website's own emails (such as form notifications) are delivered reliably, through our email delivery service or your own provider.
@@ -281,6 +274,284 @@ No. Ellveren isn't VAT registered, so the prices shown are what you pay.
 Tell us about your site and what you need from it, and we'll recommend the right plan. ~~Or start with a free health check.~~ No obligation.
  
 [Get in touch]
+ 
+---
+ 
+## 1a. Static plan (`/plans/static`)
+ 
+**Page title (SEO):** Static Website Care Plan | Ellveren
+**Meta description:** Care for static websites from £45/month: hosting, monitoring, forms, version history and quarterly security checks, with no minimum term.
+ 
+### Hero
+ 
+# Care for your static website.
+ 
+Hosting, monitoring, forms and version history for one simple monthly price. Static sites have no WordPress or database to keep patched, so there's less to go wrong and less to pay.
+ 
+[See the Static plan]
+ 
+### The Static plan
+ 
+One plan for static websites, with everything they need to stay fast, secure and online.
+ 
+**Static: £45/month**
+Or **£486/year** paid annually (Save 10%)
+For static websites, hosted on our global network as part of the plan.
+[Choose Static] [What's included]
+ 
+- **No included hours.** Edits you make yourself in the page editor are always free.
+- **Changes and new pages quoted at £80/hour.** We agree the price with you before any work starts.
+- **Small requests done within 3 working days.** Larger work is scheduled with you.
+- **No minimum term.** Cancel with one calendar month's notice.
+- **Extra static site +£30/month.** One plan, one report and one Direct Debit for all your sites.
+ 
+### What every Static plan includes
+ 
+Static sites are fast, secure and low maintenance because there's no WordPress or database to keep patched.
+ 
+- Hosting on a global network, with SSL
+- Uptime monitoring, with a response within 4 working hours if your site goes down
+- Contact forms with spam protection and reliable email delivery
+- A cookie consent banner (where your site needs one), privacy policy, cookie policy and terms set up and kept up to date
+- Full version history: every version of your site is stored and can be restored
+- Quarterly security and dependency check, with a rebuild if needed
+- If hosting or an update breaks something, we fix it free of charge
+- Quarterly summary report
+- Edit your own pages and blog through a simple page editor, where it's set up for your site (edits you make yourself are free)
+- Quick how-to help by email
+### Other plans
+ 
+**Got a WordPress site?** Care plans keep WordPress updated, backed up and secure, from £85/month. [See Care plans]
+ 
+**Need ongoing development?** A Retainer gives you 6 or more hours a month, from £535/month. [See Retainer]
+ 
+### Not included, or charged separately
+ 
+Where we can help with these, we'll quote first, at £80/hour or a fixed price.
+- Content edits, new pages and new features, however small. We're happy to explain how to make simple changes yourself in the page editor
+- Domain names, DNS and email hosting (mailboxes)
+- Third-party services, including fixing problems when one changes or stops working (for example booking tools, embeds, CRMs or external APIs)
+- Fixing problems caused on your side, such as changes you've made, leaked passwords or access you've given to others
+ 
+### Add-ons
+ 
+As on `/plans`, without Server care: privacy-friendly analytics, SEO & GEO audit and SEO & GEO monthly, with the same search advertising note.
+ 
+### Other work
+ 
+- **New websites:** fixed price, from £3,500. See [Websites](/websites).
+- **Hourly work:** £80/hour, tracked in 15-minute steps, 30-minute minimum per request. Batching small requests together keeps costs down.
+- **Training:** one-to-one help getting comfortable with your site, at £80/hour.
+- **Larger defined projects** (new websites, rebuilds, large features): fixed price, agreed before work starts.
+- **Rush or out-of-hours work you request:** £120/hour. Never charged when the problem was caused by our hosting, updates or mistakes.
+ 
+### Payment and terms
+ 
+- **Monthly plans are paid by Direct Debit**, collected in advance on the 1st of each month.
+- **Changes and one-off work** are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.
+- **Pay annually and save 10%:** £486/year, and the saving applies to any extra static sites too.
+- **No minimum term:** the plan runs monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.
+- **Missed payments:** payments are retried automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.
+- **Prices are reviewed every April**, with notice in March.
+- **No VAT:** Ellveren isn't VAT registered, so the prices shown are what you pay.
+Full terms: [Terms of service](/terms)
+ 
+### If you leave
+ 
+There's no minimum term, so you're never locked in.
+- You get your site's full code repository and instructions for pointing your domain at your new host, free of charge.
+- Prefer us to move it for you? An assisted move to your new host is **£120 per site**, fixed.
+- The cookie banner, policies and contact form service provided under the plan are removed, so you'd set up your own.
+- Your content, images and brand assets are always yours.
+ 
+### FAQs
+ 
+**Why is Static cheaper than Care?**
+A static site has no WordPress, plugins or database to keep patched, so there's far less to update and far less that can break. You get the care a static site needs, for a lower price.
+ 
+**What counts as a fix, and what counts as a change?**
+A fix is when something that was working has stopped working, and the cause is within our care: the hosting, a build or an update we made. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. Changes are quoted at £80/hour before we start.
+ 
+**Can I edit my site myself?**
+Yes, where a page editor is set up for your site you can update your own pages and blog at any time, and edits you make yourself are free.
+ 
+**Can I ask how to do things on my site?**
+Yes. Send us your "how do I…" questions and we'll reply with clear written steps. If questions regularly take more than about 30 minutes a month, we'll suggest a training session (£80/hour).
+ 
+**What counts as a "small request"?**
+Anything that takes under about an hour: a text or image change, a new team member, a form tweak. Small requests are done within 3 working days; bigger work is scheduled and agreed with you first.
+ 
+**I have more than one static site. Do I need a plan for each?**
+No. One Static plan covers them all: £45/month for your first site and +£30/month for each extra one, with one quarterly report and one Direct Debit. For example, three static sites are £45 + £30 + £30 = £105/month.
+ 
+**What if my site moves to WordPress, or I need more help?**
+You can move to a Care plan or a Retainer at any time, with one month's notice.
+ 
+**Do you host email?**
+No. Domains and email mailboxes stay with the providers you choose. We're happy to point your website's DNS records in the right place, and your contact forms' emails are delivered reliably as part of the plan.
+ 
+**Do you charge VAT?**
+No. Ellveren isn't VAT registered, so the prices shown are what you pay.
+ 
+### Closing call to action
+ 
+## Not sure Static is right?
+Tell us what your site runs on and what you need from it, and we'll recommend the right plan. No obligation.
+ 
+[Get in touch]
+ 
+---
+ 
+## 1b. Retainer (`/plans/retainer`)
+ 
+**Page title (SEO):** Website Retainer | Ellveren
+**Meta description:** Website retainers from £535/month: 6, 8 and 10 hours of development each month, planned with you, with all the WordPress care included.
+ 
+### Hero
+ 
+# Ongoing development, planned monthly
+ 
+A retainer gives you a set number of hours each month from the people who look after your site, with all the WordPress care included. We plan the work with you every month, so small requests get done quickly and bigger projects keep moving.
+ 
+[Compare retainer sizes]
+ 
+### Choose your retainer size
+ 
+Every size includes the same WordPress care and the same way of working. The only difference is how many hours you get each month.
+ 
+| | **6 hours**<br>Steady monthly changes | **8 hours**<br>Changes plus a project on the go<br>**Usual starting point** | **10 hours**<br>Larger projects alongside the day-to-day |
+|---|---|---|---|
+| **Price** | £535/month | £685/month | £835/month |
+| **Included hours each month** | 6 hours | 8 hours | 10 hours |
+| **Small requests done within** | Next working day | Next working day | Next working day |
+| **Planned work** | Scheduled with you each month | Scheduled with you each month | Scheduled with you each month |
+| **Extra time** | £80/hour | £80/hour | £80/hour |
+| **WordPress care** | All included | All included | All included |
+| **Minimum term** | 3 months | 3 months | 3 months |
+| | [Choose 6 hours] | [Choose 8 hours] | [Choose 10 hours] |
+ 
+**More than one website?** One retainer covers them all, with one monthly report and one Direct Debit. Each extra site for the same business is added on:
+- Each extra WordPress website: **+£65/month**
+- Each extra static website: **+£30/month**
+Your monthly hours are shared across all your sites, and we plan them together.
+ 
+Same price whether we host a WordPress site or it runs on your own server. Static sites are hosted on the global network as part of the plan.
+ 
+**Not sure which size fits?**
+Most UK businesses start on 8 hours: enough for the regular changes plus one piece of planned work each month. After the 3-month minimum term, you can move up or down with one month's notice.
+ 
+Not on WordPress? Retainers cover other platforms too, with the care adapted to your site. Tell us what it runs on and we'll confirm the price.
+ 
+[Book a call]
+ 
+**Need fewer hours each month?** Our Care plans include the same WordPress care, from £85/month, with up to 4 hours of changes. [See the Care plans]
+ 
+### WordPress care, included in every retainer
+ 
+Your hours go on making the site better. Keeping it secure, backed up and working is covered separately, so it never eats into them. For another platform, we adapt the same care to your site.
+ 
+(The care cards are the same as "What every Care plan includes" in section 1.)
+ 
+### How retainer hours work
+ 
+Each month we agree what's planned with you, then fit small requests around it. Use your hours for content edits, new pages, features, SEO tasks or advice: whatever is most useful that month.
+ 
+**£75 per included hour**
+Every retainer is the care at £85/month plus your hours at £75 each, less than £80/hour one-off work.
+[Compare retainer sizes]
+ 
+- **A monthly planning call.** At the start of each month we agree what's planned and how many hours it should take, so you know what's coming.
+- **Small requests, next working day.** Quick edits fit around the planned work and are done the next working day. Time is tracked in 15-minute steps.
+- **A heads-up at 80%.** We tell you when you've used 80% of the month's hours. You choose: pause, hold work until next month, or approve extra time at £80/hour.
+- **A monthly report.** Each month you see the hours included, the hours used and what the work was.
+- **Bigger work, spread across months.** A redesign or new feature is scoped up front, then scheduled across as many months as it needs, alongside the day-to-day. Anything over your hours is agreed with you first.
+- **Change size as you go.** After the first 3 months, move between 6, 8 and 10 hours with one month's notice. Hours are monthly and don't carry over.
+ 
+### Moving your site to us
+ 
+As in section 1, with "before your retainer starts" and "Then your retainer runs as normal from the following month."
+ 
+### Not included, or charged separately
+ 
+Where we can help with these, we'll agree it with you first: from your retainer hours, or as extra time.
+- Domain names, DNS and email hosting (mailboxes)
+- Third-party services, including fixing problems when a third-party service changes or stops working (for example booking tools, embeds, CRMs or external APIs)
+- Plugins or tools you've added yourself
+- Your server, if your site runs on your own hosting (unless you add Server care)
+- Fixing problems caused on your side, such as plugins you've installed, changes you've made, leaked passwords or access you've given to others
+- Problems that were already there when we took over your site
+- Premium plugin licences after you leave a plan
+ 
+### Add-ons
+ 
+As in section 1, with SEO & GEO monthly ending "Added to your retainer".
+ 
+### Other work
+ 
+As in section 1, without the "Standard turnaround for one-off work" line.
+ 
+### Payment and terms
+ 
+- **Your retainer is paid by Direct Debit**, collected in advance on the 1st of each month.
+- **Extra time and one-off work** are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.
+- **Minimum term:** 3 months. After that, your retainer runs monthly and you can cancel with one calendar month's notice. Add-ons follow the same terms.
+- **Missed payments:** payments are retried automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.
+- **Prices are reviewed every April**, with notice in March.
+- **No VAT:** Ellveren isn't VAT registered, so the prices shown are what you pay.
+Full terms: [Terms of service](/terms)
+ 
+### If you leave
+ 
+You're never locked in after your minimum term.
+- You get a full backup of your site and instructions for pointing your domain at your new host, free of charge.
+- Prefer us to move it for you? An assisted move to your new host is **£120 per site**, fixed.
+- Premium plugin licences and the cookie banner and policies provided under the plan are removed, so you'd set up your own.
+- Your content, images and brand assets are always yours.
+ 
+### FAQs
+ 
+**What counts as a fix, and what counts as a change?**
+A fix is when something that was working has stopped working, and the cause is within our care: an update, a plugin or theme we manage, or the hosting. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. Changes come out of your retainer hours. Problems caused by a third-party service, by changes made on your side, or that were there before we took over the site are quoted separately. If fixes ever start taking more than about 30 minutes a month, we'll talk to you about why.
+ 
+**Can I ask how to do things on my site?**
+Yes. Send us your "how do I…" questions and we'll reply with clear written steps, or simply make the change for you from your hours. If you'd like to learn more, a training session can come out of your hours too.
+ 
+**My site was built by someone else. Can you look after it?**
+Yes. Taking it over is a one-off £195, then your retainer runs as normal.
+ 
+**Do I pay more if I host my own site?**
+No. Retainers cost the same either way, because most of the cost is the time spent looking after your site. If your site is on your own server, the server itself is your hosting company's responsibility, unless you add Server care.
+ 
+**Do you look after sites that aren't on WordPress?**
+Yes. Sites built on other platforms can have a retainer too, with the care adapted to the platform (for example, package updates and licences instead of WordPress plugins). We'll confirm the price after a quick look at the site.
+ 
+**Do you host email?**
+No. Domains and email mailboxes stay with the providers you choose. We're happy to point your website's DNS records in the right place, and your website's own emails (such as form notifications) are delivered reliably, through our email delivery service or your own provider.
+ 
+**What counts as a "small request"?**
+Anything that takes under about an hour: a text or image change, a new team member, a form tweak. On a retainer these are done the next working day. Bigger work goes into the monthly plan.
+ 
+**What happens if I go over my hours?**
+Nothing happens without your say-so. You'll get a heads-up at 80%. If a job needs more than the month's hours, we'll quote before we start, and extra hours are only worked with your approval at £80/hour. You can also spread the work over more than one month and use each month's hours.
+ 
+**Do unused hours carry over?**
+No. Hours are for each calendar month. Because we plan the month with you, there's rarely time left over, and near the end of a quiet month we'll suggest useful ways to spend it. If your needs change, you can move to a different size with one month's notice.
+ 
+**I have more than one website. Do I need a retainer for each?**
+No. One retainer covers all your sites, and each extra site is added on: +£65/month for WordPress, +£30/month for static. You get one monthly report and one Direct Debit, and your hours are shared across your sites. For example, an 8-hour retainer with one extra WordPress site: £685 + £65 = £750/month.
+ 
+**Can I change my retainer size?**
+Yes. After the 3-month minimum term, move between 6, 8 and 10 hours, or to a Care plan, with one month's notice.
+ 
+**Do you charge VAT?**
+No. Ellveren isn't VAT registered, so the prices shown are what you pay.
+ 
+### Closing call to action
+ 
+## Not sure how many hours?
+Tell us what you'd like your site to do over the next few months, and we'll recommend the right number of hours. No obligation.
+ 
+[Book a call]
  
 ---
  

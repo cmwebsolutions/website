@@ -1,0 +1,224 @@
+---
+import GradientText from '../../components/GradientText.astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FAQ from '../../components/FAQ.astro';
+import PlansHero from '../../components/plans/PlansHero.astro';
+import PlanSummary from '../../components/plans/PlanSummary.astro';
+import StaticIncludes from '../../components/plans/StaticIncludes.astro';
+import CardGrid from '../../components/plans/CardGrid.astro';
+import PlanLinkCard from '../../components/plans/PlanLinkCard.astro';
+import NotIncludedSection from '../../components/plans/NotIncludedSection.astro';
+import AddOnsSection from '../../components/plans/AddOnsSection.astro';
+import LeavingSection from '../../components/plans/LeavingSection.astro';
+import PlansCta from '../../components/plans/PlansCta.astro';
+import CheckItem from '../../components/plans/CheckItem.astro';
+import Clock from '@lucide/astro/icons/clock';
+import PencilRuler from '@lucide/astro/icons/pencil-ruler';
+import Timer from '@lucide/astro/icons/timer';
+import CalendarCheck from '@lucide/astro/icons/calendar-check';
+import Layers from '@lucide/astro/icons/layers';
+import {
+    gbp,
+    rates,
+    oneOffs,
+    extraSite,
+    annualPrice,
+    annualDiscountPercent,
+    staticPlan,
+    carePlan,
+    retainerTiers,
+    retainerPlan,
+    planPages,
+    planPrice,
+    websiteBuilds,
+} from '../../data/plans';
+
+const staticAnnual = gbp(annualPrice(staticPlan.price));
+
+const facts = [
+    { icon: Clock, title: 'No included hours', note: 'Edits you make yourself in the page editor are always free.' },
+    { icon: PencilRuler, title: `Changes and new pages quoted at ${gbp(rates.hourly)}/hour`, note: 'We agree the price with you before any work starts.' },
+    { icon: Timer, title: `Small requests done within ${staticPlan.turnaround}`, note: 'Larger work is scheduled with you.' },
+    { icon: CalendarCheck, title: 'No minimum term', note: "Cancel with one calendar month's notice." },
+    { icon: Layers, title: `Extra static site +${gbp(extraSite.static)}/month`, note: 'One plan, one report and one Direct Debit for all your sites.' },
+];
+
+const notIncluded = [
+    "Content edits, new pages and new features, however small. We're happy to explain how to make simple changes yourself in the page editor",
+    'Domain names, DNS and email hosting (mailboxes)',
+    'Third-party services, including fixing problems when one changes or stops working (for example booking tools, embeds, CRMs or external APIs)',
+    "Fixing problems caused on your side, such as changes you've made, leaked passwords or access you've given to others",
+];
+
+const faqs = [
+    {
+        question: 'Why is Static cheaper than Care?',
+        answer: "A static site has no WordPress, plugins or database to keep patched, so there's far less to update and far less that can break. You get the care a static site needs, for a lower price.",
+    },
+    {
+        question: 'What counts as a fix, and what counts as a change?',
+        answer: `A fix is when something that was working has stopped working, and the cause is within our care: the hosting, a build or an update we made. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. Changes are quoted at ${gbp(rates.hourly)}/hour before we start.`,
+    },
+    {
+        question: 'Can I edit my site myself?',
+        answer: 'Yes, where a page editor is set up for your site you can update your own pages and blog at any time, and edits you make yourself are free.',
+    },
+    {
+        question: 'Can I ask how to do things on my site?',
+        answer: `Yes. Send us your "how do I…" questions and we'll reply with clear written steps. If questions regularly take more than about 30 minutes a month, we'll suggest a training session (${gbp(rates.hourly)}/hour).`,
+    },
+    {
+        question: 'What counts as a "small request"?',
+        answer: `Anything that takes under about an hour: a text or image change, a new team member, a form tweak. Small requests are done within ${staticPlan.turnaround}; bigger work is scheduled and agreed with you first.`,
+    },
+    {
+        question: 'I have more than one static site. Do I need a plan for each?',
+        answer: `No. One Static plan covers them all: ${gbp(staticPlan.price)}/month for your first site and +${gbp(extraSite.static)}/month for each extra one, with one quarterly report and one Direct Debit. For example, three static sites are ${gbp(staticPlan.price)} + ${gbp(extraSite.static)} + ${gbp(extraSite.static)} = ${gbp(staticPlan.price + extraSite.static * 2)}/month.`,
+    },
+    {
+        question: 'What if my site moves to WordPress, or I need more help?',
+        answer: "You can move to a Care plan or a Retainer at any time, with one month's notice.",
+    },
+    {
+        question: 'Do you host email?',
+        answer: "No. Domains and email mailboxes stay with the providers you choose. We're happy to point your website's DNS records in the right place, and your contact forms' emails are delivered reliably as part of the plan.",
+    },
+    {
+        question: 'Do you charge VAT?',
+        answer: "No. Ellveren isn't VAT registered, so the prices shown are what you pay.",
+    },
+];
+---
+
+<Layout
+    title="Static Website Care Plan | Ellveren"
+    description={`Care for static websites from ${gbp(staticPlan.price)}/month: hosting, monitoring, forms, version history and quarterly security checks, with no minimum term.`}
+    openGraph={{
+        basic: {
+            title: "Static Website Care Plan | Ellveren",
+            type: "website",
+            image: "/og-image.png",
+        },
+        optional: {
+            siteName: "Ellveren",
+            locale: "en_GB",
+        },
+    }}
+    twitter={{
+        card: "summary_large_image",
+        site: "@ellveren",
+    }}
+>
+    <Header />
+    <main>
+        <PlansHero
+            breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Plans', href: '/plans' }, { label: 'Static' }]}
+            lead="Hosting, monitoring, forms and version history for one simple monthly price. Static sites have no WordPress or database to keep patched, so there's less to go wrong and less to pay."
+            cta={{ label: 'See the Static plan', href: '#plan-summary' }}
+        >
+            Care for your <GradientText>static website</GradientText>.
+        </PlansHero>
+
+        <section class="section" id="plan-summary">
+            <div class="container">
+                <div class="section-head">
+                    <h2>The Static plan</h2>
+                    <p>One plan for static websites, with everything they need to stay fast, secure and online.</p>
+                </div>
+                <PlanSummary
+                    name={staticPlan.name}
+                    amount={gbp(staticPlan.price)}
+                    unit="/month"
+                    annual={{ price: `${staticAnnual}/year`, badge: `Save ${annualDiscountPercent}%` }}
+                    description="For static websites, hosted on our global network as part of the plan."
+                    cta={{ label: 'Choose Static', href: '/contact?interest=care' }}
+                    secondaryLink={{ label: "What's included", href: '#static' }}
+                    facts={facts}
+                />
+            </div>
+        </section>
+
+        <StaticIncludes tightBottom />
+
+        <section class="section other-plans" id="other-plans">
+            <div class="container">
+                <CardGrid>
+                    <PlanLinkCard
+                        title="Got a WordPress site?"
+                        text={`Care plans keep WordPress updated, backed up and secure, from ${gbp(carePlan.price)}/month.`}
+                        cta={{ label: 'See Care plans', href: planPages.care.href }}
+                    />
+                    <PlanLinkCard
+                        title="Need ongoing development?"
+                        text={`A Retainer gives you ${retainerTiers[0].hours} or more hours a month, ${planPrice(retainerPlan)}.`}
+                        cta={{ label: 'See Retainer', href: planPages.retainer.href }}
+                    />
+                </CardGrid>
+            </div>
+        </section>
+
+        <NotIncludedSection
+            intro={`Where we can help with these, we'll quote first, at ${gbp(rates.hourly)}/hour or a fixed price.`}
+            items={notIncluded}
+            tight={false}
+        />
+
+        <AddOnsSection exclude={['Server care']} />
+
+        <section class="section section-soft" id="other-work">
+            <div class="container">
+                <CardGrid>
+                    <div class="card">
+                        <h3>Other work</h3>
+                        <ul class="check-list">
+                            <CheckItem><strong>New websites:</strong> fixed price, from {gbp(websiteBuilds.businessFrom)}. See <a href="/websites">Websites</a>.</CheckItem>
+                            <CheckItem><strong>Hourly work:</strong> {gbp(rates.hourly)}/hour, tracked in 15-minute steps, 30-minute minimum per request. Batching small requests together keeps costs down.</CheckItem>
+                            <CheckItem><strong>Training:</strong> one-to-one help getting comfortable with your site, at {gbp(rates.hourly)}/hour.</CheckItem>
+                            <CheckItem><strong>Larger defined projects</strong> (new websites, rebuilds, large features): fixed price, agreed before work starts.</CheckItem>
+                            <CheckItem><strong>Rush or out-of-hours work you request:</strong> {gbp(rates.rush)}/hour. Never charged when the problem was caused by our hosting, updates or mistakes.</CheckItem>
+                        </ul>
+                    </div>
+
+                    <div class="card" id="payment">
+                        <h3>Payment and terms</h3>
+                        <ul class="check-list">
+                            <CheckItem><strong>Monthly plans are paid by Direct Debit</strong>, collected in advance on the 1st of each month.</CheckItem>
+                            <CheckItem><strong>Changes and one-off work</strong> are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.</CheckItem>
+                            <CheckItem><strong>Pay annually and save {annualDiscountPercent}%:</strong> {staticAnnual}/year, and the saving applies to any extra static sites too.</CheckItem>
+                            <CheckItem><strong>No minimum term:</strong> the plan runs monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.</CheckItem>
+                            <CheckItem><strong>Missed payments:</strong> payments are retried automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.</CheckItem>
+                            <CheckItem><strong>Prices are reviewed every April</strong>, with notice in March.</CheckItem>
+                            <CheckItem><strong>No VAT:</strong> Ellveren isn't VAT registered, so the prices shown are what you pay.</CheckItem>
+                        </ul>
+                        <p class="card-link">Full terms: <a href="/terms">Terms of service</a></p>
+                    </div>
+                </CardGrid>
+            </div>
+        </section>
+
+        <LeavingSection intro="There's no minimum term, so you're never locked in.">
+            <CheckItem>You get your site's full code repository and instructions for pointing your domain at your new host, free of charge.</CheckItem>
+            <CheckItem>Prefer us to move it for you? An assisted move to your new host is <strong>{gbp(oneOffs.assistedMove)} per site</strong>, fixed.</CheckItem>
+            <CheckItem>The cookie banner, policies and contact form service provided under the plan are removed, so you'd set up your own.</CheckItem>
+            <CheckItem>Your content, images and brand assets are always yours.</CheckItem>
+        </LeavingSection>
+
+        <FAQ heading="FAQs" description="" questions={faqs} layout="columns" />
+
+        <PlansCta
+            heading="Not sure Static is right?"
+            text="Tell us what your site runs on and what you need from it, and we'll recommend the right plan. No obligation."
+            cta={{ label: 'Get in touch', href: '/contact' }}
+        />
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    /* The pointers sit straight under the Static includes. */
+    .other-plans {
+        padding-top: 0;
+    }
+</style>

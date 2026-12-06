@@ -6,7 +6,9 @@
 - [Home](https://www.ellveren.com/) - Your website, in safe hands.
 - [Services](https://www.ellveren.com/services) - Websites, care plans, and web apps and integrations.
 - [Websites](https://www.ellveren.com/websites) - Fixed-price websites from £3,500. Business websites, integrated websites and web apps.
-- [Plans](https://www.ellveren.com/plans) - Monthly website care plans: Static £45/mo, Care £85/mo, Care + Support £235/mo, Care + Growth £385/mo, Retainer from £535/mo.
+- [Plans](https://www.ellveren.com/plans) - WordPress care plans: Care £85/mo, Care + Support £235/mo, Care + Growth £385/mo.
+- [Static plan](https://www.ellveren.com/plans/static) - Care for static websites: £45/mo, or £486/year paid annually.
+- [Retainer](https://www.ellveren.com/plans/retainer) - Ongoing development, planned monthly: 6 hours £535/mo, 8 hours £685/mo, 10 hours £835/mo.
 - [Managed Website Plan](https://www.ellveren.com/managed-website-plan) - Full-service website at £249/mo + £499 setup. Design, build, hosting, care and support.
 - [Work](https://www.ellveren.com/work) - Recent projects.
 - [About](https://www.ellveren.com/about) - Who we are and how we work.

@@ -1,0 +1,40 @@
+---
+// A Lucide icon on a blue rounded tile, as used across the plan pages.
+interface Props {
+    // A Lucide icon component, e.g. the default export of '@lucide/astro/icons/timer'.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    icon: any;
+    size?: 'md' | 'sm';
+}
+
+const { icon: Icon, size = 'md' } = Astro.props;
+---
+
+<span class:list={['tile-icon', `tile-icon--${size}`]}><Icon size={size === 'sm' ? 17 : 20} /></span>
+
+<style>
+    .tile-icon {
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        color: var(--white);
+        background: var(--primary);
+    }
+
+    .tile-icon--md {
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+        box-shadow: 0 0 0 5px rgba(4, 79, 200, 0.12);
+    }
+
+    .tile-icon--sm {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+    }
+
+    .tile-icon :global(svg) {
+        display: block;
+    }
+</style>

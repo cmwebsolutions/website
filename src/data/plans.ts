@@ -89,10 +89,18 @@ export const careGrowthPlan: Plan = {
     cta: choosePlan,
 };
 
-export const retainerTiers = [
-    { hours: 6, price: 535 },
-    { hours: 8, price: 685 },
-    { hours: 10, price: 835 },
+export interface RetainerTier {
+    hours: number;
+    price: number;
+    tagline: string;
+    // The usual starting point: highlighted in the retainer table.
+    featured?: boolean;
+}
+
+export const retainerTiers: RetainerTier[] = [
+    { hours: 6, price: 535, tagline: 'Steady monthly changes' },
+    { hours: 8, price: 685, tagline: 'Changes plus a project on the go', featured: true },
+    { hours: 10, price: 835, tagline: 'Larger projects alongside the day-to-day' },
 ];
 
 export const retainerPlan: Plan = {
@@ -107,11 +115,6 @@ export const retainerPlan: Plan = {
     cta: { label: 'Book a call', href: '/contact' },
 };
 
-// "a, b or c"
-const orList = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items.join(''));
-
-// "6, 8 or 10 hours: £535, £685 or £835"
-export const retainerTierLine = `${orList(retainerTiers.map((tier) => String(tier.hours)))} hours: ${orList(retainerTiers.map((tier) => gbp(tier.price)))}`;
 
 export const plans = [staticPlan, carePlan, careSupportPlan, careGrowthPlan, retainerPlan];
 
@@ -155,24 +158,111 @@ export const managedPlan = {
 
 export const managedPlanFirstYear = managedPlan.setup + managedPlan.monthly * managedPlan.minimumMonths;
 
-export const planComparisonColumns = ['', ...plans.map((plan) => plan.name)];
+// /plans compares the three Care plans. Static and Retainer have their own pages.
+export const carePlans = [carePlan, careSupportPlan, careGrowthPlan];
 
-export const planComparisonFeatured = plans.findIndex((plan) => plan.featured);
+export const careComparison = {
+    columns: ['', ...carePlans.map((plan) => plan.name)],
+    equalColumns: true,
+    featuredIndex: carePlans.findIndex((plan) => plan.featured),
+    actions: carePlans.map((plan) => ({ ...plan.cta, primary: Boolean(plan.featured) })),
+    rows: [
+        { label: 'Price', cells: carePlans.map(planPrice), emphasis: true },
+        { label: 'Best for', cells: carePlans.map((plan) => plan.for) },
+        { label: 'Included hours', cells: carePlans.map((plan) => plan.hours) },
+        { label: 'Changes, new pages and landing pages', cells: carePlans.map((plan) => plan.changes) },
+        { label: 'Small requests done within', cells: carePlans.map((plan) => plan.turnaround) },
+        { label: 'Minimum term', cells: carePlans.map((plan) => plan.minimumTerm) },
+    ],
+};
 
-export const planComparisonActions = plans.map((plan) => ({ ...plan.cta, primary: Boolean(plan.featured) }));
+// Each retainer is the Care plan plus its hours at the included-hour rate.
+for (const tier of retainerTiers) {
+    if (carePlan.price + tier.hours * rates.perIncludedHour !== tier.price) {
+        throw new Error(`Retainer ${tier.hours} hours: ${gbp(tier.price)} isn't Care plus ${tier.hours} × ${gbp(rates.perIncludedHour)}`);
+    }
+}
 
-export const planComparisonRows = [
-    {
-        label: 'Price',
-        cells: plans.map(planPrice),
-        notes: plans.map((plan) => (plan === retainerPlan ? retainerTierLine : undefined)),
-        emphasis: true,
+const retainerCells = (cell: string) => retainerTiers.map(() => cell);
+
+export const retainerComparison = {
+    columns: ['', ...retainerTiers.map((tier) => `${tier.hours} hours`)],
+    equalColumns: true,
+    subtitles: retainerTiers.map((tier) => tier.tagline),
+    featuredIndex: retainerTiers.findIndex((tier) => tier.featured),
+    actions: retainerTiers.map((tier) => ({ label: `Choose ${tier.hours} hours`, href: '/contact?interest=care', primary: Boolean(tier.featured) })),
+    rows: [
+        { label: 'Price', cells: retainerTiers.map((tier) => `${gbp(tier.price)}/month`), emphasis: true },
+        { label: 'Included hours each month', cells: retainerTiers.map((tier) => `${tier.hours} hours`) },
+        { label: 'Small requests done within', cells: retainerCells(retainerPlan.turnaround) },
+        { label: 'Planned work', cells: retainerCells('Scheduled with you each month') },
+        { label: 'Extra time', cells: retainerCells(`${gbp(rates.hourly)}/hour`) },
+        { label: 'WordPress care', cells: retainerCells('All included') },
+        { label: 'Minimum term', cells: retainerCells(retainerPlan.minimumTerm) },
+    ],
+};
+
+// Cross-links between the three plan pages.
+export const planPages = {
+    care: { href: '/plans', title: 'Care plans' },
+    static: { href: '/plans/static', title: 'Static', summary: `For static websites, from ${gbp(staticPlan.price)}/month` },
+    retainer: {
+        href: '/plans/retainer',
+        title: 'Retainer',
+        summary: `Ongoing development, ${retainerTiers[0].hours} to ${retainerTiers.at(-1)!.hours} hours, ${planPrice(retainerPlan)}`,
     },
-    { label: 'Best for', cells: plans.map((plan) => plan.for) },
-    { label: 'Included hours', cells: plans.map((plan) => plan.hours) },
-    { label: 'Changes, new pages and landing pages', cells: plans.map((plan) => plan.changes) },
-    { label: 'Small requests done within', cells: plans.map((plan) => plan.turnaround) },
-    { label: 'Minimum term', cells: plans.map((plan) => plan.minimumTerm) },
+};
+
+// What every Care plan (and every retainer) includes on a WordPress site.
+export const careIncludes = [
+    {
+        heading: 'Updates and security',
+        items: [
+            'Weekly updates to WordPress, your theme and plugins, with a visual check of your site after each update',
+            'Critical security patches applied the same day',
+            "Malware clean-up included on sites we host, unless it's caused on your side (for example a leaked password, a plugin you've added, or access you've given someone else)",
+        ],
+    },
+    {
+        heading: 'Fixes included',
+        items: [
+            'If something on your site that was working stops working, and the cause is within our care (WordPress, the plugins and theme we manage, or the hosting), we fix it at no extra cost',
+            'That includes anything an update breaks',
+        ],
+    },
+    {
+        heading: 'Monitoring',
+        items: ['Uptime checked every 5 minutes', 'If your site goes down, we start on it within 4 working hours'],
+    },
+    {
+        heading: 'Backups',
+        items: [
+            'Daily backups kept for 30 days, stored with a separate provider from your hosting, so a problem with one never takes out both',
+            'Sites we host also get hourly backups from the hosting platform',
+        ],
+    },
+    {
+        heading: 'Hosting (if we host your site)',
+        items: ['Managed UK servers, with SSL included'],
+    },
+    {
+        heading: 'Cookie consent and policies',
+        items: ['A cookie consent banner, privacy policy, cookie policy and terms set up for your site and kept up to date'],
+    },
+    {
+        heading: "Premium tools, included while you're on the plan",
+        items: [
+            'A premium theme, speed optimisation, spam protection for your forms and comments, and a premium form builder, where your site uses them',
+            "Reliable delivery of your website's emails, such as form notifications: through our email delivery service, or we'll connect your own email provider",
+        ],
+    },
+    {
+        heading: 'Help and reporting',
+        items: [
+            'Quick how-to help: questions about using your site answered by email with clear written steps, so you can make changes yourself',
+            'A monthly email report covering updates, uptime, backups and anything we fixed',
+        ],
+    },
 ];
 
 export const websiteComparisonColumns = ['', 'Business website', 'Integrated website', 'Web apps'];

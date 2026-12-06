@@ -1,0 +1,34 @@
+---
+// "If you leave". Put CheckItems in the default slot.
+interface Props {
+    intro: string;
+}
+
+const { intro } = Astro.props;
+---
+
+<section class="section" id="leaving">
+    <div class="container">
+        <div class="section-head">
+            <h2>If you leave</h2>
+            <p>{intro}</p>
+        </div>
+        <ul class="check-list two-col-list">
+            <slot />
+        </ul>
+    </div>
+</section>
+
+<style>
+    .two-col-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 36px;
+        margin-top: 0;
+    }
+
+    @media (max-width: 980px) {
+        .two-col-list {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

@@ -1,0 +1,62 @@
+---
+// "Not included, or charged separately": a plain card with a quiet two-column list.
+import CheckItem from './CheckItem.astro';
+
+interface Props {
+    intro: string;
+    items: string[];
+    // Set when it follows a section with content above it, so it sits close.
+    tight?: boolean;
+}
+
+const { intro, items, tight = true } = Astro.props;
+---
+
+<section class:list={['section section-soft', { 'not-included-tight': tight }]} id="not-included">
+    <div class="container">
+        <div class="card excluded-card">
+            <div class="section-head">
+                <h2>Not included, or charged separately</h2>
+                <p>{intro}</p>
+            </div>
+            <ul class="check-list two-col-list">
+                {items.map((item) => <CheckItem icon="minus">{item}</CheckItem>)}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<style>
+    .not-included-tight {
+        padding-top: 0;
+    }
+
+    .excluded-card {
+        padding: 40px 44px;
+    }
+
+    /* Keep the section intro size inside the card. */
+    .excluded-card .section-head p {
+        margin-top: 0;
+        font-size: 1.04rem;
+    }
+
+    .two-col-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 36px;
+        row-gap: 16px;
+        margin-top: 0;
+    }
+
+    @media (max-width: 980px) {
+        .two-col-list {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .excluded-card {
+            padding: 26px;
+        }
+    }
+</style>

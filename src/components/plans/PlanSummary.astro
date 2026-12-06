@@ -1,0 +1,189 @@
+---
+// A single plan at a glance: price and action on a dark panel, key facts beside it.
+import TileIcon from './TileIcon.astro';
+
+interface Fact {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    icon: any;
+    title: string;
+    note: string;
+}
+
+interface Props {
+    name: string;
+    // e.g. "£45"
+    amount: string;
+    // e.g. "/month"
+    unit: string;
+    // Shown under the price, with an optional accent badge.
+    annual?: { price: string; badge: string };
+    description: string;
+    cta: { label: string; href: string };
+    secondaryLink?: { label: string; href: string };
+    facts: Fact[];
+}
+
+const { name, amount, unit, annual, description, cta, secondaryLink, facts } = Astro.props;
+---
+
+<div class="summary-card">
+    <div class="summary-price">
+        <p class="summary-label">{name}</p>
+        <p class="summary-amount">{amount}<span class="summary-unit">{unit}</span></p>
+        {annual && (
+            <p class="summary-annual">
+                Or <strong>{annual.price}</strong> paid annually <span class="summary-badge">{annual.badge}</span>
+            </p>
+        )}
+        <p class="summary-for">{description}</p>
+        <div class="summary-actions">
+            <a href={cta.href} class="btn btn-primary">{cta.label}</a>
+            {secondaryLink && <a href={secondaryLink.href} class="summary-link">{secondaryLink.label}</a>}
+        </div>
+    </div>
+    <ul class="summary-facts">
+        {facts.map((fact) => (
+            <li>
+                <TileIcon icon={fact.icon} size="sm" />
+                <span>
+                    <strong>{fact.title}</strong>
+                    <span class="fact-note">{fact.note}</span>
+                </span>
+            </li>
+        ))}
+    </ul>
+</div>
+
+<style>
+    .summary-card {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+    }
+
+    .summary-price {
+        display: flex;
+        flex-direction: column;
+        padding: 40px 40px 36px;
+        color: var(--white);
+        background: var(--black);
+    }
+
+    .summary-label {
+        color: var(--dark-muted);
+        font-size: 0.86rem;
+        font-weight: 700;
+    }
+
+    .summary-amount {
+        margin-top: 14px;
+        color: var(--white);
+        font-family: var(--font-heading);
+        font-size: 3.6rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .summary-unit {
+        margin-left: 4px;
+        color: var(--dark-muted);
+        font-family: var(--font);
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+
+    .summary-annual {
+        margin-top: 14px;
+        color: var(--dark-muted);
+        font-size: 0.98rem;
+    }
+
+    .summary-annual strong {
+        color: var(--white);
+    }
+
+    .summary-badge {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 3px 10px;
+        color: var(--black);
+        background: var(--accent);
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        vertical-align: 1px;
+    }
+
+    .summary-for {
+        margin-top: 26px;
+        padding-top: 22px;
+        color: var(--dark-muted);
+        font-size: 0.98rem;
+        border-top: 1px solid var(--dark-border);
+    }
+
+    .summary-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 32px;
+    }
+
+    .summary-link {
+        padding: 0 10px;
+        color: var(--white);
+        font-size: 0.94rem;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--dark-muted);
+    }
+
+    .summary-facts {
+        display: grid;
+        margin: 0;
+        padding: 14px 40px;
+        list-style: none;
+    }
+
+    .summary-facts li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .summary-facts li:last-child {
+        border-bottom: 0;
+    }
+
+    .summary-facts strong {
+        display: block;
+        color: var(--black);
+        font-weight: 700;
+    }
+
+    .fact-note {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+        .summary-card {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .summary-price,
+        .summary-facts {
+            padding-inline: 26px;
+        }
+    }
+</style>
