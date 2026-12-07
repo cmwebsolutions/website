@@ -9,11 +9,11 @@ export interface Project {
 
 export const projects: Project[] = [
     {
-        title: "Heathrow Allied Health",
-        description: "A redesigned static website built for speed and security. Built with user privacy in mind: the map is opt-in rather than loaded automatically, analytics are privacy-first, and a form service is integrated for enquiries.",
-        label: "Healthcare",
+        title: "SAS DealSheets",
+        description: "A tech-first landing page built to launch DealSheets, SAS's new business intelligence product. Scroll-driven animations take visitors on a guided journey through the product, and the page is fully editable in WordPress so the client's marketing team can update it without developer support.",
+        label: "Product Launch",
         gradient: 3,
-        image: "/projects/HeathrowAlliedHealth.webp",
+        image: "/projects/dealsheets-landing-page.webp",
     },
     {
         title: "Aila Recruitment",
@@ -50,6 +50,13 @@ export const projects: Project[] = [
         label: "Credit Insurance",
         gradient: 5,
         image: "/projects/ukcreditinsurance.webp",
+    },
+    {
+        title: "Heathrow Allied Health",
+        description: "A redesigned static website built for speed and security. Built with user privacy in mind: the map is opt-in rather than loaded automatically, analytics are privacy-first, and a form service is integrated for enquiries.",
+        label: "Healthcare",
+        gradient: 3,
+        image: "/projects/HeathrowAlliedHealth.webp",
     },
     {
         title: "SAS Accountants",
