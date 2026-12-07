@@ -245,7 +245,7 @@ export const careIncludes = [
     },
     {
         heading: 'Hosting (if we host your site)',
-        items: ['Managed UK servers, with SSL included'],
+        items: ['Managed servers, with SSL included'],
     },
     {
         heading: 'Cookie consent and policies',

@@ -75,7 +75,7 @@ Clients include accountancy, insurance, recruitment and hospitality businesses. 
 ## 1. Plans & what's included (`/plans`)
  
 **Page title (SEO):** Website Care Plans | Ellveren
-**Meta description:** WordPress care plans from £85/month. Weekly updates, same-day security patches, daily backups, monitoring, fixes and UK hosting included, with support hours when you need them.
+**Meta description:** WordPress care plans from £85/month. Weekly updates, same-day security patches, daily backups, monitoring, fixes and hosting included, with support hours when you need them.
  
 ### Hero
  
@@ -131,7 +131,7 @@ These are the WordPress details. For Statamic, Laravel or another platform, we a
 - Daily backups kept for 30 days, stored with a separate provider from your hosting, so a problem with one never takes out both
 - Sites we host also get hourly backups from the hosting platform
 **Hosting** (if we host your site)
-- Managed UK servers, with SSL included
+- Managed servers, with SSL included
 **Cookie consent and policies**
 - A cookie consent banner, privacy policy, cookie policy and terms set up for your site and kept up to date (powered by GetTerms)
 **Premium tools, included while you're on the plan**
@@ -171,7 +171,7 @@ _(Free health check hidden for now, 18 Nov 2026. The struck-through wording is k
 If your website was built or hosted by someone else, we'll take it over properly before your plan starts.
  
 **Site takeover: £195, fixed, one-off**
-- Move your site to our managed UK hosting (if we're hosting it)
+- Move your site to our managed hosting (if we're hosting it)
 - Review and tidy up plugins, and replace licences with the plan's premium tools where they fit
 - Set up daily off-site backups, uptime monitoring and update routines
 - Check everything works before and after the move
@@ -298,7 +298,7 @@ One plan for static websites, with everything they need to stay fast, secure and
  
 **Static: £45/month**
 Or **£486/year** paid annually (Save 10%)
-For static websites, hosted on our global network as part of the plan.
+For static websites, with hosting included in the plan.
 [Choose Static] [What's included]
  
 - **No included hours.** If your site has a content editor, edits you make yourself are free.
@@ -311,7 +311,7 @@ For static websites, hosted on our global network as part of the plan.
  
 Static sites are fast, secure and low maintenance because there's no WordPress or database to keep patched.
  
-- Hosting on a global network, with SSL
+- Fast, secure hosting, with SSL
 - Uptime monitoring, with a response within 4 working hours if your site goes down
 - Contact forms with spam protection and reliable email delivery
 - A cookie consent banner (where your site needs one), privacy policy, cookie policy and terms set up and kept up to date
@@ -439,7 +439,7 @@ Every size includes the same WordPress care and the same way of working. The onl
 - Each extra static website: **+£30/month**
 Your monthly hours are shared across all your sites, and we plan them together.
  
-Same price whether we host a WordPress site or it runs on your own server. Static sites are hosted on the global network as part of the plan.
+Same price whether we host a WordPress site or it runs on your own server. Hosting for static sites is included in the plan.
  
 **Not sure which size fits?**
 Most UK businesses start on 8 hours: enough for the regular changes plus one piece of planned work each month. After the 3-month minimum term, you can move up or down with one month's notice.
@@ -683,7 +683,7 @@ A fast, professionally designed website with hosting, security, backups and mont
 - Contact form with spam protection
 - Built as a static site: no WordPress or plugins to patch, so it's faster and more secure
 **Every month**
-- Hosting on Cloudflare's global network, with SSL
+- Fast, secure hosting, with SSL
 - Uptime monitoring, with a response within 4 working hours if your site goes down
 - Full version history: any version of your site can be restored
 - Security and dependency checks, and free fixes if an update breaks something
