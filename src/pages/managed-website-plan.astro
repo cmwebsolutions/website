@@ -17,7 +17,7 @@ import {
     gbp,
     rates,
     staticPlan,
-    careSupportPlan,
+    staticSupportPlan,
     managedPlan,
     managedPlanFirstYear,
 } from '../data/plans';
@@ -48,7 +48,7 @@ const faqs = [
     },
     {
         question: 'What if I need more than an hour of edits in a month?',
-        answer: `Extra time is ${gbp(rates.hourly)}/hour, only with your approval. New pages, new components and larger changes are quoted separately. If you regularly need more, moving to Care + Support later is easy.`,
+        answer: `Extra time is ${gbp(rates.hourly)}/hour, only with your approval. New pages, new components and larger changes are quoted separately. If you regularly need more, moving to Static + Support later is easy.`,
     },
     {
         question: 'What does "you own it" mean?',
@@ -176,7 +176,7 @@ const faqs = [
                             <p>The website is yours. You can:</p>
                             <ul class="check-list">
                                 <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Keep it looked after</strong> on the Static plan at {gbp(staticPlan.price)}/month (hosting, security, monitoring, version history and quarterly checks; changes at {gbp(rates.hourly)}/hour)</span></li>
-                                <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Keep regular changes</strong> with Care + Support at {gbp(careSupportPlan.price)}/month (2 hours a month)</span></li>
+                                <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Keep regular changes</strong> with Static + Support at {gbp(staticSupportPlan.price)}/month (1 hour of changes a month)</span></li>
                                 <li><span class="check"><CircleCheckBig size={20} /></span><span><strong>Take it elsewhere.</strong> You get the full code and instructions for moving, free of charge</span></li>
                             </ul>
                         </div>

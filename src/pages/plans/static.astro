@@ -27,6 +27,7 @@ import {
     annualPrice,
     annualDiscountPercent,
     staticPlan,
+    staticSupportPlan,
     carePlan,
     retainerTiers,
     retainerPlan,
@@ -46,8 +47,15 @@ const facts = [
     { icon: Layers, title: `Extra static site +${gbp(extraSite.static)}/month`, note: 'One plan, one report and one Direct Debit for all your sites.' },
 ];
 
+const supportFacts = [
+    { icon: Clock, title: '1 hour a month for changes', note: "Text and image edits, new pages and small features, tracked in 15-minute steps. Unused time doesn't carry over." },
+    { icon: PencilRuler, title: `After your hour, ${gbp(rates.hourly)}/hour`, note: 'We agree the price with you before any larger work starts.' },
+    { icon: Timer, title: `Small requests done within ${staticSupportPlan.turnaround}`, note: 'Larger work is scheduled with you.' },
+    { icon: CalendarCheck, title: `${staticSupportPlan.minimumTerm.replace(' months', '-month')} minimum term`, note: "After that, cancel with one calendar month's notice." },
+];
+
 const notIncluded = [
-    "Content edits, new pages and new features, however small. If your site has a content editor, we're happy to explain how to make simple changes yourself",
+    "Content edits, new pages and new features, however small. If your site has a content editor, we're happy to explain how to make simple changes yourself (on Static + Support, these come out of your included hour first)",
     'Domain names, DNS and email hosting (mailboxes)',
     'Third-party services, including fixing problems when one changes or stops working (for example booking tools, embeds, CRMs or external APIs)',
     "Fixing problems caused on your side, such as changes you've made, leaked passwords or access you've given to others",
@@ -60,7 +68,11 @@ const faqs = [
     },
     {
         question: 'What counts as a fix, and what counts as a change?',
-        answer: `A fix is when something that was working has stopped working, and the cause is within our care: the hosting, a build or an update we made. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. Changes are quoted at ${gbp(rates.hourly)}/hour before we start.`,
+        answer: `A fix is when something that was working has stopped working, and the cause is within our care: the hosting, a build or an update we made. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. On Static, changes are quoted at ${gbp(rates.hourly)}/hour before we start. On Static + Support, they come out of your included hour.`,
+    },
+    {
+        question: 'Which Static plan do I need?',
+        answer: `Static suits sites that rarely change, or where you make edits yourself. If you'd like us to make changes most months, Static + Support includes an hour for ${gbp(staticSupportPlan.price)}. That's less than Static plus an hour at ${gbp(rates.hourly)}.`,
     },
     {
         question: 'Can I edit my site myself?',
@@ -126,7 +138,7 @@ const faqs = [
             <div class="container">
                 <div class="section-head">
                     <h2>The Static plan</h2>
-                    <p>One plan for static websites, with everything they need to stay fast, secure and online.</p>
+                    <p>Everything a static website needs to stay fast, secure and online.</p>
                 </div>
                 <PlanSummary
                     name={staticPlan.name}
@@ -141,7 +153,25 @@ const faqs = [
             </div>
         </section>
 
-        <StaticIncludes tightBottom />
+        <StaticIncludes />
+
+        <section class="section support-plan" id="static-support">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Want us to make your changes?</h2>
+                    <p>Static + Support is everything in Static, plus an hour of changes from us every month. Extra static sites are +{gbp(extraSite.static)}/month each and share your hour.</p>
+                </div>
+                <PlanSummary
+                    name={staticSupportPlan.name}
+                    amount={gbp(staticSupportPlan.price)}
+                    unit="/month"
+                    description="For static websites with regular changes."
+                    cta={{ label: 'Choose Static + Support', href: '/contact?interest=care' }}
+                    secondaryLink={{ label: "What's included", href: '#static' }}
+                    facts={supportFacts}
+                />
+            </div>
+        </section>
 
         <section class="section other-plans" id="other-plans">
             <div class="container">
@@ -194,8 +224,8 @@ const faqs = [
                         <ul class="check-list">
                             <CheckItem><strong>Monthly plans are paid by Direct Debit</strong>, collected in advance on the 1st of each month.</CheckItem>
                             <CheckItem><strong>Changes and one-off work</strong> are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.</CheckItem>
-                            <CheckItem><strong>Pay annually and save {annualDiscountPercent}%:</strong> {staticAnnual}/year, and the saving applies to any extra static sites too.</CheckItem>
-                            <CheckItem><strong>No minimum term:</strong> the plan runs monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.</CheckItem>
+                            <CheckItem><strong>Pay annually and save {annualDiscountPercent}% on Static:</strong> {staticAnnual}/year, and the saving applies to any extra static sites too. Not available on Static + Support.</CheckItem>
+                            <CheckItem><strong>Minimum terms:</strong> none on Static; {staticSupportPlan.minimumTerm} on Static + Support. After that, plans run monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.</CheckItem>
                             <CheckItem><strong>Missed payments:</strong> payments are retried automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.</CheckItem>
                             <CheckItem><strong>Prices are reviewed every April</strong>, with notice in March.</CheckItem>
                             <CheckItem><strong>No VAT:</strong> Ellveren isn't VAT registered, so the prices shown are what you pay.</CheckItem>
@@ -206,7 +236,7 @@ const faqs = [
             </div>
         </section>
 
-        <LeavingSection intro="There's no minimum term, so you're never locked in.">
+        <LeavingSection intro="You're never locked in after your minimum term.">
             <CheckItem>You get your site's full code repository (and your content editor account, if your site has one) and instructions for pointing your domain at your new host, free of charge.</CheckItem>
             <CheckItem>Prefer us to move it for you? An assisted move to your new host is <strong>{gbp(oneOffs.assistedMove)} per site</strong>, fixed.</CheckItem>
             <CheckItem>The cookie banner, policies and contact form service provided under the plan are removed, so you'd set up your own.</CheckItem>
@@ -225,7 +255,8 @@ const faqs = [
 </Layout>
 
 <style>
-    /* The pointers sit straight under the Static includes. */
+    /* Static + Support and the pointers follow on from the Static includes. */
+    .support-plan,
     .other-plans {
         padding-top: 0;
     }

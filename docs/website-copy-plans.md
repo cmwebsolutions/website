@@ -22,6 +22,8 @@ Notes before publishing:
 - Updated 6 Dec 2026: **spam protection and email delivery are plan features, not build features.** `/websites` no longer says a build includes them: the Business website card says they come with our plans, and the landing page FAQ just says "a contact form".
 - Updated 6 Dec 2026 (later): **`/plans` split into three pages.** `/plans` now covers Care, Care + Support and Care + Growth only, with a "Need a different plan?" card linking to the new **`/plans/static`** (section 1a) and **`/plans/retainer`** (section 1b) pages. The Retainer page compares the 6, 8 and 10 hour sizes, with 8 hours as the usual starting point, and adds a monthly planning call. The "Most UK businesses… start on Care + Support" line is replaced on `/plans` by the plan links; the Retainer page says most start on 8 hours. The Static page has no site takeover section, and points to the Managed Website Plan for clients who need a static site built.
 - Updated 6 Dec 2026: **`/plans` redesign (from the Paraframe design review).** Comparison table has a "Most popular" Care + Support column and a button for each plan; Retainer tiers sit under its price. "How changes work" callout removed (the table and the hours section cover it). "Not on WordPress?" is now a card with a plan suggestion. Hours section leads with "£75 per included hour" and has six shorter cards. Third "Fixes included" bullet, the care photo and the extra-site rows in the add-ons table removed (extra sites stay in the "More than one website?" card and FAQ). New intro for "Not included".
+- Updated 7 Dec 2026: **new Static + Support plan, £120/month.** 1 hour a month for changes (£75 per included hour, as on Care + Support), 2-working-day turnaround, 3-month minimum, no annual billing. Shown in its own "Want us to make your changes?" section on `/plans/static`, after "What every Static plan includes" (the Static card stays alone at the top), with matching payment, "If you leave" and FAQ lines. It replaces Care + Support as the "keep regular changes" option after 12 months on the Managed Website Plan. Terms 3.3 now excludes plans with included hours from annual billing.
+- Updated 7 Dec 2026: **no hosting network or location claims.** "Global network" and "UK hosting/servers" removed; hosting is described as included, not where it runs.
 - Updated 5 Dec 2026: **homepage longevity claim softened.** "Some clients have been with us for over 10 years" became "Some of our clients have trusted us with their websites for years", pending a fuller team story on About.
 Pages:
 0. Brand lines and homepage hero
@@ -294,7 +296,7 @@ Hosting, monitoring, forms and version history for one simple monthly price. Sta
  
 ### The Static plan
  
-One plan for static websites, with everything they need to stay fast, secure and online.
+Everything a static website needs to stay fast, secure and online.
  
 **Static: £45/month**
 Or **£486/year** paid annually (Save 10%)
@@ -321,6 +323,20 @@ Static sites are fast, secure and low maintenance because there's no WordPress o
 - Quarterly summary report
 - Edit your own pages and blog through a content editor, where it's set up for your site (edits you make yourself are free)
 - Quick how-to help by email
+
+### Want us to make your changes?
+ 
+Static + Support is everything in Static, plus an hour of changes from us every month. Extra static sites are +£30/month each and share your hour.
+ 
+**Static + Support: £120/month**
+For static websites with regular changes.
+[Choose Static + Support] [What's included]
+ 
+- **1 hour a month for changes.** Text and image edits, new pages and small features, tracked in 15-minute steps. Unused time doesn't carry over.
+- **After your hour, £80/hour.** We agree the price with you before any larger work starts.
+- **Small requests done within 2 working days.** Larger work is scheduled with you.
+- **3-month minimum term.** After that, cancel with one calendar month's notice.
+ 
 ### Other plans
  
 **Got a WordPress site?** Care plans keep WordPress updated, backed up and secure, from £85/month. [See Care plans]
@@ -332,7 +348,7 @@ Static sites are fast, secure and low maintenance because there's no WordPress o
 ### Not included, or charged separately
  
 Where we can help with these, we'll quote first, at £80/hour or a fixed price.
-- Content edits, new pages and new features, however small. If your site has a content editor, we're happy to explain how to make simple changes yourself
+- Content edits, new pages and new features, however small. If your site has a content editor, we're happy to explain how to make simple changes yourself (on Static + Support, these come out of your included hour first)
 - Domain names, DNS and email hosting (mailboxes)
 - Third-party services, including fixing problems when one changes or stops working (for example booking tools, embeds, CRMs or external APIs)
 - Fixing problems caused on your side, such as changes you've made, leaked passwords or access you've given to others
@@ -353,8 +369,8 @@ As on `/plans`, without Server care: privacy-friendly analytics, SEO & GEO audit
  
 - **Monthly plans are paid by Direct Debit**, collected in advance on the 1st of each month.
 - **Changes and one-off work** are invoiced monthly in arrears with a timesheet, paid by Direct Debit or within 14 days.
-- **Pay annually and save 10%:** £486/year, and the saving applies to any extra static sites too.
-- **No minimum term:** the plan runs monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.
+- **Pay annually and save 10% on Static:** £486/year, and the saving applies to any extra static sites too. Not available on Static + Support.
+- **Minimum terms:** none on Static; 3 months on Static + Support. After that, plans run monthly and you can cancel with one calendar month's notice. Add-ons follow the plan they're added to.
 - **Missed payments:** payments are retried automatically. If a payment is still unpaid after 14 days, work is paused. After 30 days, and only after 7 days' written notice, the service is suspended. Your site is never taken offline without warning.
 - **Prices are reviewed every April**, with notice in March.
 - **No VAT:** Ellveren isn't VAT registered, so the prices shown are what you pay.
@@ -362,7 +378,7 @@ Full terms: [Terms of service](/terms)
  
 ### If you leave
  
-There's no minimum term, so you're never locked in.
+You're never locked in after your minimum term.
 - You get your site's full code repository (and your content editor account, if your site has one) and instructions for pointing your domain at your new host, free of charge.
 - Prefer us to move it for you? An assisted move to your new host is **£120 per site**, fixed.
 - The cookie banner, policies and contact form service provided under the plan are removed, so you'd set up your own.
@@ -374,7 +390,10 @@ There's no minimum term, so you're never locked in.
 A static site has no WordPress, plugins or database to keep patched, so there's far less to update and far less that can break. You get the care a static site needs, for a lower price.
  
 **What counts as a fix, and what counts as a change?**
-A fix is when something that was working has stopped working, and the cause is within our care: the hosting, a build or an update we made. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. Changes are quoted at £80/hour before we start.
+A fix is when something that was working has stopped working, and the cause is within our care: the hosting, a build or an update we made. That's included. A change is anything new or different: new text or images, moving or restyling something, a new page or feature. On Static, changes are quoted at £80/hour before we start. On Static + Support, they come out of your included hour.
+ 
+**Which Static plan do I need?**
+Static suits sites that rarely change, or where you make edits yourself. If you'd like us to make changes most months, Static + Support includes an hour for £120. That's less than Static plus an hour at £80.
  
 **Can I edit my site myself?**
 Yes, where a content editor is set up for your site you can update your own pages and blog at any time, and edits you make yourself are free. If your site doesn't have one, we can add a content editor for your blog from £250 one-off, and quote for fuller page editing.
@@ -717,7 +736,7 @@ No VAT is added: Ellveren isn't VAT registered.
  
 The website is yours. You can:
 - **Keep it looked after** on the Static plan at £45/month (hosting, security, monitoring; changes at £80/hour)
-- **Keep regular changes** with Care + Support at £235/month (2 hours a month)
+- **Keep regular changes** with Static + Support at £120/month (1 hour of changes a month)
 - **Take it elsewhere.** You get the full code and instructions for moving, free of charge
 ### The small print, in plain English
  
@@ -732,7 +751,7 @@ The website is yours. You can:
 For most small business sites, static is faster, more secure and cheaper to look after, because there's no WordPress, database or plugins to keep patched. If you want to edit pages yourself, Sitepins gives you a simple editor.
  
 **What if I need more than an hour of edits in a month?**
-Extra time is £80/hour, only with your approval. New pages, new components and larger changes are quoted separately. If you regularly need more, moving to Care + Support later is easy.
+Extra time is £80/hour, only with your approval. New pages, new components and larger changes are quoted separately. If you regularly need more, moving to Static + Support later is easy.
  
 **What does "you own it" mean?**
 After 12 months, the design, code and content are yours. You can keep us looking after it, or take it anywhere you like.
@@ -776,7 +795,7 @@ These terms apply to all website care plans, website builds, add-ons and other w
 ### 3. Fees and payment
 3.1 Monthly plan fees are collected in advance by Direct Debit on the 1st of each month. A Direct Debit mandate is required for every plan.
 3.2 Hourly work and extra time are invoiced monthly in arrears with a timesheet, payable by Direct Debit or within 14 days of the invoice date.
-3.3 Annual billing (Care and Static plans only) is paid upfront for 12 months. Annual fees aren't refundable unless we end the service.
+3.3 Annual billing (the Care and Static plans only, not plans with included hours) is paid upfront for 12 months. Annual fees aren't refundable unless we end the service.
 3.4 Day and half-day bookings are paid in advance.
 3.5 Ellveren is not currently registered for VAT, so no VAT is charged. If Ellveren becomes VAT registered, we'll give you at least 30 days' written notice, and VAT will then be added at the standard rate to fees from the date of registration.
 3.6 Website builds are paid 50% on booking and 50% at launch. Projects over £8,000 are paid 40% on booking, 40% at an agreed milestone and 20% at launch. Paid scoping phases are paid in advance and credited against the build if it goes ahead. If launch is delayed for more than 30 days for reasons on your side, the final payment becomes due.

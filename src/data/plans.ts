@@ -55,6 +55,18 @@ export const staticPlan: Plan = {
     cta: choosePlan,
 };
 
+// Static plus 1 included hour, at the same £75 per included hour as Care + Support.
+export const staticSupportPlan: Plan = {
+    name: 'Static + Support',
+    price: 120,
+    for: 'Static websites with regular changes',
+    hours: '1 hour',
+    changes: useIncludedHours('1 hour'),
+    turnaround: '2 working days',
+    minimumTerm: '3 months',
+    cta: choosePlan,
+};
+
 export const carePlan: Plan = {
     name: 'Care',
     price: 85,
@@ -116,7 +128,7 @@ export const retainerPlan: Plan = {
 };
 
 
-export const plans = [staticPlan, carePlan, careSupportPlan, careGrowthPlan, retainerPlan];
+export const plans = [staticPlan, staticSupportPlan, carePlan, careSupportPlan, careGrowthPlan, retainerPlan];
 
 export const planPrice = (plan: Plan) => `${plan.priceFrom ? 'from ' : ''}${gbp(plan.price)}/month`;
 
