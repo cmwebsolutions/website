@@ -1,0 +1,328 @@
+---
+import GradientText from '../components/GradientText.astro';
+import HeroGrid from '../components/HeroGrid.astro';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Footer from '../components/Footer.astro';
+
+// Audit booking requests go to their own Formspree form.
+const formId = 'xyejjznq';
+---
+
+<Layout
+    title="Book a Call | Ellveren | Your Website Audit"
+    description="Have we sent you a website audit report? Get in touch to book some time with us. We'll go through the results and what to fix first."
+    noindex={true}
+    openGraph={{
+        basic: {
+            title: "Book a Call | Ellveren | Your Website Audit",
+            type: "website",
+            image: "/og-image.png",
+        },
+        optional: {
+            siteName: "Ellveren",
+            locale: "en_GB",
+        },
+    }}
+    twitter={{
+        card: "summary_large_image",
+        site: "@ellveren",
+    }}
+>
+    <Header />
+    <main>
+        <section class="section book-hero">
+            <div class="book-bg"><HeroGrid /></div>
+            <div class="container">
+                <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Book a call' }]} />
+                <div class="book-hero-content">
+                    <span class="eyebrow">Your website audit</span>
+                    <h1>Let's go through <GradientText>your audit</GradientText> together</h1>
+                    <p class="lead">Have we sent you a website audit report? Get in touch to book some time with us. We'll go through the results and what to fix first.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-soft">
+            <div class="container">
+                <div class="book-grid">
+                    <div class="book-form-wrap">
+                        <div data-fs-success>
+                            <strong>Thanks.</strong> We've got your request and will reply within 1 working day.
+                        </div>
+                        <div data-fs-error>
+                            <strong>Oops!</strong> Something went wrong. Please try again or email us directly.
+                        </div>
+                        <form id="book-form" class="book-form" data-form-id={formId}>
+                            <input type="hidden" name="_subject" value="Audit booking request" />
+                            <div class="form-row">
+                                <label class="form-label" for="email">Email</label>
+                                <input class="form-input" type="email" id="email" name="email" required autocomplete="email" placeholder="jane@example.com" />
+                                <span data-fs-error="email"></span>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-label" for="name">Name</label>
+                                <input class="form-input" type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Jane Smith" />
+                                <span data-fs-error="name"></span>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-label" for="phone">Phone</label>
+                                <input class="form-input" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="07700 900000" />
+                                <span data-fs-error="phone"></span>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-label" for="website">Website that was audited</label>
+                                <input class="form-input" type="text" inputmode="url" id="website" name="website" autocomplete="url" />
+                                <span data-fs-error="website"></span>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-label" for="message">Message</label>
+                                <textarea class="form-input form-textarea" id="message" name="message" rows="5"></textarea>
+                                <span data-fs-error="message"></span>
+                            </div>
+                            <button class="btn btn-accent form-submit" type="submit">Book a call</button>
+                            <p class="form-privacy">We'll only use your details to reply to your enquiry. See the <a href="/privacy">privacy policy</a>.</p>
+                        </form>
+                    </div>
+
+                    <aside class="book-info">
+                        <div class="book-info-card">
+                            <h3>Email</h3>
+                            <a href="mailto:hello@ellveren.com">hello@ellveren.com</a>
+                        </div>
+                        <div class="book-info-card">
+                            <h3>Phone</h3>
+                            <span>0330 229 6586</span>
+                        </div>
+                        <div class="book-info-card">
+                            <h3>Response time</h3>
+                            <span>Mon–Fri, 9am–5pm UK time</span>
+                            <span class="book-info-note">Usually within 1 business day</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    /* Matches the /contact page styles (scoped there, so repeated here). */
+    .book-hero {
+        position: relative;
+        padding: 144px 0 100px;
+        color: var(--white);
+        overflow: hidden;
+    }
+
+    .book-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(126, 168, 240, 0.3) 0%, transparent 100%),
+                    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(245, 111, 81, 0.12) 0%, transparent 100%),
+                    var(--black);
+        z-index: 0;
+    }
+
+    .book-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 620px;
+    }
+
+    .book-hero-content h1 {
+        color: var(--white);
+    }
+
+    .book-hero-content :global(.lead) {
+        color: var(--dark-muted);
+    }
+
+    .book-hero-content :global(.eyebrow) {
+        color: var(--accent);
+        background: rgba(245, 111, 81, 0.1);
+        border-color: rgba(245, 111, 81, 0.2);
+    }
+
+    .book-hero-content :global(.eyebrow)::before {
+        background: var(--accent);
+        box-shadow: 0 0 0 5px rgba(245, 111, 81, 0.18);
+    }
+
+    .book-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 48px;
+        align-items: start;
+    }
+
+    .book-form-wrap {
+        background: var(--surface);
+        padding: 36px 32px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+    }
+
+    .form-row {
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 700;
+        font-size: 0.92rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-soft);
+        font-size: 0.96rem;
+        color: var(--text);
+        outline: none;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .form-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(4, 79, 200, 0.1);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .form-submit {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .form-privacy {
+        margin-top: 14px;
+        font-size: 0.84rem;
+        text-align: center;
+    }
+
+    .form-privacy a {
+        color: var(--primary);
+        text-decoration: underline;
+    }
+
+    .book-info {
+        display: grid;
+        gap: 16px;
+    }
+
+    .book-info-card {
+        padding: 22px 24px;
+        background: var(--surface);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+    }
+
+    .book-info-card h3 {
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-bottom: 4px;
+    }
+
+    .book-info-card a {
+        font-weight: 700;
+        font-size: 1.02rem;
+        transition: color 180ms ease;
+    }
+
+    .book-info-card a:hover {
+        color: var(--primary);
+    }
+
+    .book-info-card span {
+        font-weight: 700;
+        font-size: 1.02rem;
+    }
+
+    .book-info-note {
+        display: block;
+        margin-top: 4px;
+        font-weight: 500;
+        font-size: 0.86rem;
+        color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+        .book-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .book-info {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .book-info {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    [data-fs-error] {
+        color: #dc3455;
+        font-size: 0.82rem;
+    }
+
+    input[aria-invalid='true'],
+    textarea[aria-invalid='true'] {
+        border-color: #dc3455;
+    }
+
+    [data-fs-success][data-fs-active] {
+        background: #d4edda;
+        color: #155724;
+        padding: 24px 20px;
+        border-radius: var(--radius-md);
+        font-size: 0.92rem;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        line-height: 1;
+
+        strong {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+    }
+
+    [data-fs-error=""][data-fs-active] {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 0.92rem;
+        margin-bottom: 16px;
+    }
+</style>
+
+<script>
+    import { initForm } from "@formspree/ajax";
+
+    const form = document.querySelector<HTMLFormElement>('#book-form');
+    const formId = form?.dataset.formId;
+
+    if (form && formId) {
+        initForm({
+            formElement: form,
+            formId,
+            onSuccess: () => {
+                form.style.display = 'none';
+            }
+        });
+    }
+</script>

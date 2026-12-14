@@ -910,6 +910,34 @@ Ellveren Ltd · Registered in England and Wales · Company number [number] · Re
  
 ---
  
+## 5a. Audit booking form (`/book`)
+
+Linked from the website audit PDF report. Not in the navigation, and set to noindex.
+
+**Eyebrow:** Your website audit
+**Heading:** Let's go through your audit together
+**Intro:** Have we sent you a website audit report? Get in touch to book some time with us. We'll go through the results and what to fix first.
+
+**Fields**
+
+| Field | Type | Required |
+|---|---|---|
+| Email | Email | Yes |
+| Name | Text | No |
+| Phone | Phone | No |
+| Website that was audited | URL | No |
+| Message | Textarea | No |
+
+**Privacy line under the button:** We'll only use your details to reply to your enquiry. See the [privacy policy](/privacy).
+
+**Button:** Book a call
+
+**Confirmation message:** Thanks. We've got your request and will reply within 1 working day.
+
+**Email subject (Formspree):** Audit booking request
+
+---
+
 ## 6. Launch checklist (before the notices go out)
  
 - [ ] **No VAT wording anywhere:** no "+ VAT", "exclude VAT" or VAT number. The VAT FAQ, payment section and terms 3.5 say Ellveren isn't VAT registered
