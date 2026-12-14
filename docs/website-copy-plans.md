@@ -866,7 +866,7 @@ Ellveren Ltd · Registered in England and Wales · Company number [number] · Re
 ## 5. Enquiry form (`/contact`)
  
 **Heading:** Let's talk about your website
-**Intro:** Tell us a little about what you need and we'll get back to you within 1 working day.
+**Intro:** Tell us a little about what you need and we'll get back to you.
  
 **Fields**
  
@@ -902,11 +902,11 @@ Ellveren Ltd · Registered in England and Wales · Company number [number] · Re
  
 **Button:** Send enquiry
  
-**Confirmation message:** Thanks, [name]. We've got your message and will reply within 1 working day.
+**Confirmation message:** Thanks, [name]. We've got your message and will get back to you.
  
 **Auto-reply email (optional):**
 > Subject: Thanks for getting in touch
-> Hi [name], thanks for your enquiry about [option]. We'll reply within 1 working day. In the meantime, you can see what's included in each plan here: ellveren.com/plans. Ciaran, Ellveren
+> Hi [name], thanks for your enquiry about [option]. We'll be in touch. In the meantime, you can see what's included in each plan here: ellveren.com/plans. Ciaran, Ellveren
  
 ---
  
@@ -932,7 +932,7 @@ Linked from the website audit PDF report. Not in the navigation, and set to noin
 
 **Button:** Book a call
 
-**Confirmation message:** Thanks. We've got your request and will reply within 1 working day.
+**Confirmation message:** Thanks. We've got your request and will get back to you.
 
 **Email subject (Formspree):** Audit booking request
 
