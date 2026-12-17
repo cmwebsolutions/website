@@ -60,6 +60,9 @@ import { projects } from '../data/projects';
                                 {p.partner && (
                                     <p class="work-partner">In partnership with <a href={p.partner.url} target="_blank" rel="noopener">{p.partner.name}</a></p>
                                 )}
+                                {p.url && (
+                                    <p class="work-link"><a href={p.url} target="_blank" rel="noopener" aria-label={`Visit the ${p.title} website (opens in a new tab)`}>Visit site <span aria-hidden="true">↗</span></a></p>
+                                )}
                             </div>
                         </article>
                     ))}
@@ -206,14 +209,21 @@ import { projects } from '../data/projects';
         color: var(--muted);
     }
 
-    .work-partner a {
+    .work-link {
+        margin-top: 8px;
+        font-size: 0.82rem;
+    }
+
+    .work-partner a,
+    .work-link a {
         color: var(--primary);
         font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 2px;
     }
 
-    .work-partner a:hover {
+    .work-partner a:hover,
+    .work-link a:hover {
         color: var(--black);
     }
 

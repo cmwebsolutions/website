@@ -4,6 +4,7 @@ export interface Project {
     label: string;
     gradient: number;
     image?: string;
+    url?: string;
     partner?: { name: string; url: string };
 }
 
@@ -14,6 +15,7 @@ export const projects: Project[] = [
         label: "Product Launch",
         gradient: 3,
         image: "/projects/dealsheets-landing-page.webp",
+	url: "https://sas-accountants.com/sas-x-dealsheets/",
     },
     {
         title: "Aila Recruitment",
@@ -21,6 +23,7 @@ export const projects: Project[] = [
         label: "Recruitment",
         gradient: 1,
         image: "/projects/ailarecruitment.webp",
+	url: "https://www.ailarecruitment.co.uk",
     },
     {
         title: "EOR International",
@@ -28,6 +31,7 @@ export const projects: Project[] = [
         label: "Corporate",
         gradient: 2,
         image: "/projects/eorinternational.webp",
+	url: "https://www.eorinternational.com",
     },
     {
         title: "JDC Scaffolding",
@@ -35,6 +39,7 @@ export const projects: Project[] = [
         label: "Trade",
         gradient: 4,
         image: "/projects/jdcscaffolding.webp",
+	url: "https://www.jdc-scaffolding.co.uk",
     },
     // {
     //     title: "Luton Jobs and Skills",
@@ -50,6 +55,7 @@ export const projects: Project[] = [
         label: "Credit Insurance",
         gradient: 5,
         image: "/projects/ukcreditinsurance.webp",
+	url: "https://ukcreditinsurance.com"
     },
     {
         title: "Heathrow Allied Health",
@@ -57,6 +63,7 @@ export const projects: Project[] = [
         label: "Healthcare",
         gradient: 3,
         image: "/projects/HeathrowAlliedHealth.webp",
+	url: "https://www.heathrowalliedhealth.co.uk/"
     },
     {
         title: "SAS Accountants",
@@ -64,6 +71,7 @@ export const projects: Project[] = [
         label: "Finance",
         gradient: 6,
         image: "/projects/sasaccountants.webp",
+	url: "https://sas-accountants.com"
     },
     {
         title: "SAS Micro",
@@ -71,6 +79,7 @@ export const projects: Project[] = [
         label: "Finance",
         gradient: 1,
         image: "/projects/sasmicro.webp",
+	url: "https://sas-micro.com" 
     },
     {
         title: "SAS Funding",
@@ -78,6 +87,7 @@ export const projects: Project[] = [
         label: "Finance",
         gradient: 2,
         image: "/projects/sasfunding.webp",
+	url: "https://sas-funding.com"
     },
     {
         title: "SAS Tax",
@@ -85,6 +95,7 @@ export const projects: Project[] = [
         label: "Finance",
         gradient: 3,
         image: "/projects/sastax.webp",
+	url: "https://sas-tax.com"
     },
     {
         title: "Select Tax And Accounts",
@@ -92,6 +103,7 @@ export const projects: Project[] = [
         label: "Finance",
         gradient: 4,
         image: "/projects/selecttaxandaccounts.webp",
+	url: "https://www.selecttaxandaccounts.co.uk"
     },
     {
         title: "Group Promotions",
@@ -115,6 +127,7 @@ export const projects: Project[] = [
         gradient: 2,
         image: "/projects/clarionsearch.webp",
         partner: { name: "Jane Kisnica", url: "https://www.janekisnica.com" },
+	url: "https://clarionsearch.co.uk"
     },
     {
         title: "Haley Bridge",
@@ -122,6 +135,7 @@ export const projects: Project[] = [
         label: "Recruitment",
         gradient: 3,
         image: "/projects/haleybridge.webp",
+	url: "https://haleybridge.com"
     },
     {
         title: "Monster Clearance",
@@ -129,6 +143,7 @@ export const projects: Project[] = [
         label: "Trade",
         gradient: 4,
         image: "/projects/monsterclearance.webp",
+	url: "https://monsterclearance.com"
     },
     {
         title: "29homes",
@@ -136,6 +151,7 @@ export const projects: Project[] = [
         label: "Real Estate",
         gradient: 5,
         image: "/projects/29homes.webp",
+	url: "https://29homes.co.uk"
     },
     {
         title: "Bijoux Brows",
@@ -158,6 +174,7 @@ export const projects: Project[] = [
         label: "Wellness",
         gradient: 2,
         image: "/projects/yogaforwellbeing.webp",
+	url: "https://yoga-for-wellbeing.co.uk"
     },
     {
         title: "KM4 HR",
@@ -172,6 +189,7 @@ export const projects: Project[] = [
         label: "Graphic Designer",
         gradient: 4,
         image: "/projects/janekisnica.webp",
+	url: "https://www.janekisnica.com"
     },
     {
         title: "Halny Tech Consulting",
@@ -179,13 +197,15 @@ export const projects: Project[] = [
         label: "Tech Consulting",
         gradient: 6,
         image: "/projects/halnytechconsulting.webp",
+	url: "https://consulting.halny.tech"
     },
     {
-        title: "KM4 Group",
-        description: "A static company holding website that sits above the KM4 HR brand. Built as a lightweight corporate presence for the wider group.",
-        label: "Group Marketing",
+        title: "TalentMatch HR",
+        description: "A redesign for TalentMatch HR, formerly KM4 Group, bringing their website in line with their new brand identity.",
+        label: "Human Resources",
         gradient: 5,
-        image: "/projects/km4recruitmentgroup.webp",
+        image: "/projects/talentmatchhr.webp",
+        url: "https://talentmatchhr.co.uk/",
     },
     {
         title: "DJ Carr",
@@ -193,6 +213,7 @@ export const projects: Project[] = [
         label: "DJ Services",
         gradient: 1,
         image: "/projects/djcarr.webp",
+	url: "https://djcarr.co.uk"
     },
     {
         title: "Blackbridge Advisory",
@@ -200,6 +221,7 @@ export const projects: Project[] = [
         label: "Business Advisory",
         gradient: 2,
         image: "/projects/blackbridgeadvisory.webp",
+	url: "https://blackbridgeadvisory.co.uk"
     },
     {
         title: "De-Havilland Advisory",
@@ -207,6 +229,7 @@ export const projects: Project[] = [
         label: "Business Advisory",
         gradient: 5,
         image: "/projects/de-havilland-advisory.webp",
+	url: "https://de-havillandadvisory.co.uk"
     },
     {
         title: "Brightgen",
